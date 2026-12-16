@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>铁路客车厂修招标中标情况（2016–2026）</title>
+<style>
+  :root{
+    --bg:#f3f5f8; --card:#ffffff; --ink:#0f172a; --ink2:#475569; --ink3:#94a3b8;
+    --line:#e2e8f0; --brand:#1e3a8a; --brand2:#3b82f6; --brand3:#93c5fd;
+    --amber:#f59e0b; --miss:#cbd5e1; --teal:#0f766e; --teal2:#5eead4;
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  header{
+    background:linear-gradient(135deg,#0b1f4b 0%,#1e3a8a 55%,#2563eb 100%);
+    color:#fff; padding:38px 0 34px; position:relative; overflow:hidden;
+  }
+  header::after{
+    content:""; position:absolute; right:-80px; top:-80px; width:320px; height:320px;
+    border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.14),rgba(255,255,255,0) 70%);
+  }
+  header h1{margin:0 0 10px; font-size:28px; font-weight:700; letter-spacing:.5px}
+  header p{margin:0; color:#c7d7f7; font-size:13.5px; max-width:820px}
+  .tagline{display:inline-block; margin-bottom:14px; padding:3px 10px; border:1px solid rgba(255,255,255,.35);
+    border-radius:999px; font-size:12px; color:#dbeafe; letter-spacing:1px}
+  main{padding:26px 0 10px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:22px 24px; margin-bottom:20px}
+  .card-h{display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:16px}
+  .card-h h2{margin:0; font-size:17px; font-weight:700}
+  .card-h .sub{color:var(--ink3); font-size:12.5px}
+
+  /* KPI */
+  .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:20px}
+  .kpi{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; box-shadow:var(--shadow)}
+  .kpi .k{font-size:12px; color:var(--ink2); margin-bottom:6px}
+  .kpi .v{font-size:26px; font-weight:700; color:var(--brand); font-variant-numeric:tabular-nums; line-height:1.2}
+  .kpi .v small{font-size:12px; font-weight:500; color:var(--ink2); margin-left:4px}
+  .kpi .n{font-size:11.5px; color:var(--ink3); margin-top:4px}
+
+  /* legend */
+  .legend{display:flex; flex-wrap:wrap; gap:16px; margin-top:10px; font-size:12px; color:var(--ink2)}
+  .legend i{display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px}
+  .lg-1{background:#1e3a8a}
+  .lg-2{background:#3b82f6}
+  .lg-t{background:var(--amber)}
+  .lg-m{background:#e2e8f0; border:1px dashed #94a3b8}
+
+  svg{display:block; width:100%; height:auto}
+
+  /* tabs */
+  .tabs{display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:16px; scrollbar-width:thin}
+  .tab{
+    flex:0 0 auto; border:1px solid var(--line); background:#fff; color:var(--ink2);
+    padding:7px 16px; border-radius:999px; cursor:pointer; font-size:13px; font-family:inherit;
+    transition:all .15s; white-space:nowrap;
+  }
+  .tab:hover{border-color:#bfdbfe; color:var(--brand)}
+  .tab.on{background:var(--brand); border-color:var(--brand); color:#fff; font-weight:600}
+  .tab .dot{display:inline-block; width:6px; height:6px; border-radius:50%; margin-left:6px; vertical-align:2px; background:#cbd5e1}
+  .tab.on .dot{background:#93c5fd}
+
+  /* round card */
+  .round{border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:14px; background:#fff}
+  .round:last-child{margin-bottom:0}
+  .round-h{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:4px}
+  .round-h .name{font-size:15px; font-weight:700}
+  .pill{font-size:11.5px; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--ink2); background:#f8fafc}
+  .pill.code{font-family:Consolas,"Courier New",monospace; letter-spacing:.2px}
+  .round-meta{display:flex; flex-wrap:wrap; gap:22px; margin:10px 0 12px; padding:10px 12px; background:#f8fafc; border-radius:10px; font-size:12.5px; color:var(--ink2)}
+  .round-meta b{color:var(--ink); font-weight:700; font-variant-numeric:tabular-nums}
+  .round-note{font-size:12.5px; color:var(--ink2); margin:0 0 10px}
+  .empty{padding:14px; border:1px dashed #cbd5e1; border-radius:10px; color:var(--ink2); font-size:13px; background:repeating-linear-gradient(135deg,#fafafa,#fafafa 8px,#f1f5f9 8px,#f1f5f9 16px)}
+
+  .block-title{font-size:13px; font-weight:700; color:var(--brand); margin:14px 0 8px; display:flex; align-items:center; gap:8px}
+  .block-title::before{content:""; width:3px; height:14px; background:var(--brand2); border-radius:2px}
+  .table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:10px}
+  table{border-collapse:collapse; width:100%; font-size:13px; min-width:560px}
+  th,td{padding:9px 12px; text-align:right; border-bottom:1px solid #eef2f6; white-space:nowrap; font-variant-numeric:tabular-nums}
+  th{background:#f8fafc; color:var(--ink2); font-weight:600; font-size:12px; letter-spacing:.2px}
+  th:first-child,td:first-child{text-align:center; width:44px; color:var(--ink3)}
+  th:nth-child(2),td:nth-child(2){text-align:left; font-weight:600; min-width:190px; white-space:normal}
+  th:nth-child(3),td:nth-child(3){text-align:center; color:var(--ink2); font-family:Consolas,"Courier New",monospace; font-size:12px}
+  tbody tr:hover{background:#f8fbff}
+  tbody tr:last-child td{border-bottom:none}
+  tfoot td{background:#f8fafc; font-weight:700; border-top:1px solid var(--line); border-bottom:none}
+  tfoot td:first-child{text-align:right; color:var(--ink2)}
+  tfoot td:nth-child(2){text-align:right}
+  .share{display:flex; align-items:center; gap:8px; justify-content:flex-end; min-width:120px}
+  .share .bar{width:70px; height:7px; background:#eef2f6; border-radius:4px; overflow:hidden; flex:0 0 auto}
+  .share .bar i{display:block; height:100%; background:linear-gradient(90deg,#3b82f6,#1e3a8a); border-radius:4px}
+  .share .num{font-size:12px; color:var(--ink2); width:44px; text-align:right}
+  tr.top td{background:#f5f9ff}
+  tr.top td:nth-child(2)::after{content:" 最高"; font-size:10.5px; font-weight:600; color:#1d4ed8; background:#dbeafe; padding:1px 6px; border-radius:999px; margin-left:8px; vertical-align:1px}
+  .muted{color:var(--ink3)}
+
+  /* ranking */
+  .rank{display:grid; grid-template-columns:200px 1fr; gap:10px 14px; align-items:center}
+  .rank .nm{font-size:13px; color:var(--ink); text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .rank .track{display:flex; align-items:center; gap:10px; min-width:0}
+  .rank .track .bararea{flex:1; min-width:0; display:flex; align-items:center; height:18px}
+  .rank .track .fill{height:18px; border-radius:0 5px 5px 0; background:linear-gradient(90deg,#1d4ed8,#60a5fa); min-width:2px}
+  .rank .track .val{font-size:12px; color:var(--ink2); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .rank .track .val b{color:var(--ink); font-size:13px}
+  .rank .track .val em{font-style:normal; color:var(--ink3); margin-left:6px}
+  .rank-cap{font-size:12px; color:var(--ink3); margin-top:14px; line-height:1.7}
+
+  /* notes */
+  .notes{font-size:13px; color:var(--ink2); line-height:1.85}
+  .notes h3{font-size:13.5px; color:var(--ink); margin:16px 0 6px}
+  .notes h3:first-child{margin-top:0}
+  .notes ol{margin:0; padding-left:20px}
+  .notes li{margin-bottom:4px}
+  .gap-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px}
+  .gap-box{border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:#fafbfd}
+  .gap-box .t{font-size:12.5px; font-weight:700; color:var(--ink); margin-bottom:4px}
+  .gap-box .d{font-size:12.5px; color:var(--ink2)}
+  .srcs{display:grid; grid-template-columns:1fr 1fr; gap:6px 20px; font-size:12.5px}
+  .srcs a{color:#1d4ed8; text-decoration:none; border-bottom:1px dotted #93c5fd}
+  .srcs a:hover{border-bottom-style:solid}
+  .srcs span{color:var(--ink2)}
+  footer{color:var(--ink3); font-size:12px; padding:8px 0 34px; text-align:center}
+
+  /* interactive links */
+  .card{scroll-margin-top:14px}
+  .ygroup{cursor:pointer}
+  .ygroup .hit{fill:transparent; transition:fill .15s}
+  .ygroup:hover .hit{fill:rgba(59,130,246,.07)}
+  .ygroup:hover .ylab{fill:#1d4ed8}
+  .ygroup:focus-visible{outline:2px solid #93c5fd; outline-offset:2px; border-radius:6px}
+  a.firm-link{color:inherit; text-decoration:none; border-bottom:1px dotted #cbd5e1; cursor:pointer}
+  a.firm-link:hover{color:#1d4ed8; border-bottom-color:#3b82f6}
+  .rank-item{display:contents; color:inherit; text-decoration:none; cursor:pointer}
+  .rank-item:hover .nm{color:#1d4ed8}
+  .rank-item:hover .fill{filter:brightness(1.08) saturate(1.1)}
+  .rank-item:focus-visible .nm{outline:2px solid #93c5fd; outline-offset:2px; border-radius:4px}
+  .divider{height:1px; background:var(--line); margin:20px 0 16px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px}
+  .chip{border:1px solid var(--line); background:#fff; color:var(--ink2); padding:6px 13px; border-radius:999px; font-size:12.5px; cursor:pointer; font-family:inherit; transition:all .15s; white-space:nowrap}
+  .chip:hover{border-color:#bfdbfe; color:var(--brand)}
+  .chip.on{background:#eff6ff; border-color:#3b82f6; color:#1d4ed8; font-weight:700}
+  .chip .c{display:inline-block; margin-left:5px; color:#64748b; font-weight:500; font-variant-numeric:tabular-nums}
+  .chip.on .c{color:#3b82f6}
+  .fp-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+  .fp-head .nm{font-size:16px; font-weight:700; color:var(--ink)}
+  .fp-head .hint{font-size:12px; color:var(--ink3)}
+  .fp-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:16px}
+  .fp-stat{background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:10px 12px}
+  .fp-stat .k{font-size:11.5px; color:var(--ink2); margin-bottom:2px}
+  .fp-stat .v{font-size:19px; font-weight:700; color:var(--brand); font-variant-numeric:tabular-nums; line-height:1.3}
+  .fp-stat .v small{font-size:11.5px; font-weight:500; color:var(--ink2); margin-left:3px}
+  .fp-chart{display:flex; align-items:flex-end; gap:10px; height:122px; padding:4px 4px 0; border-bottom:1px solid var(--line)}
+  .fp-col{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; min-width:0}
+  .fp-col .val{font-size:11px; color:var(--ink2); font-variant-numeric:tabular-nums; margin-bottom:4px; height:14px; white-space:nowrap}
+  .fp-col .b{width:68%; max-width:36px; background:linear-gradient(180deg,#60a5fa,#1d4ed8); border-radius:3px 3px 0 0}
+  .fp-col.zero .b{background:#e2e8f0}
+  .fp-x{display:flex; gap:10px; padding:0 4px; margin:5px 0 14px}
+  .fp-x span{flex:1; text-align:center; font-size:11.5px; color:var(--ink3); font-variant-numeric:tabular-nums}
+  table.ftable th:nth-child(1), table.ftable td:nth-child(1){text-align:center; width:64px; color:var(--ink); font-weight:600; font-family:inherit; font-size:13px}
+  table.ftable th:nth-child(2), table.ftable td:nth-child(2){text-align:center; font-weight:600; min-width:76px; white-space:nowrap; color:var(--ink); font-size:13px}
+  table.ftable th:nth-child(3), table.ftable td:nth-child(3){text-align:center; font-family:inherit; font-size:13px; color:var(--ink2)}
+  table.ftable th:nth-child(4), table.ftable td:nth-child(4){text-align:center; font-family:Consolas,"Courier New",monospace; font-size:12px; color:var(--ink2)}
+  table.ftable th:nth-child(5), table.ftable td:nth-child(5){text-align:left; font-weight:400; color:var(--ink2); font-size:12.5px; white-space:normal; min-width:190px}
+  table.ftable td:nth-child(6){font-weight:700}
+  .fp-note{font-size:12px; color:var(--ink3); margin-top:10px; line-height:1.7}
+
+  table.ftable{min-width:700px}
+  .scroll-hint{display:none; font-size:11.5px; color:var(--ink3); text-align:right; margin:-4px 0 8px}
+  .tabs,.chips{-webkit-overflow-scrolling:touch; scrollbar-width:none}
+  .tabs::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+  .table-wrap{-webkit-overflow-scrolling:touch}
+  .tab,.chip,.ygroup,.rank-item,.firm-link,a{-webkit-tap-highlight-color:transparent}
+  body{overflow-x:hidden}
+
+  @media (max-width:860px){
+    .kpis{grid-template-columns:repeat(2,1fr); gap:10px}
+    .rank{grid-template-columns:126px 1fr}
+    .gap-grid,.srcs{grid-template-columns:1fr}
+    .fp-stats{grid-template-columns:repeat(2,1fr)}
+    header h1{font-size:21px}
+    .card{padding:20px 18px}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 12px}
+    header{padding:26px 0 22px}
+    header h1{font-size:19px; line-height:1.35}
+    header p{font-size:12.5px; line-height:1.65}
+    .tagline{font-size:11px; margin-bottom:10px}
+    main{padding:16px 0 6px}
+    .card{padding:16px 13px; border-radius:12px; margin-bottom:14px}
+    .card-h{gap:6px; margin-bottom:12px}
+    .card-h h2{font-size:15.5px; line-height:1.4}
+    .card-h .sub{font-size:11.5px; line-height:1.55}
+    .kpi{padding:12px 13px; border-radius:10px}
+    .kpi .k{font-size:11.5px}
+    .kpi .v{font-size:21px}
+    .kpi .n{font-size:11px; line-height:1.45}
+    .legend{gap:7px 12px; font-size:11px}
+    .tabs{gap:6px; margin-bottom:10px}
+    .tab{padding:6px 12px; font-size:12.5px}
+    .round{padding:13px 11px; border-radius:10px}
+    .round-h .name{font-size:14px}
+    .pill{font-size:11px; padding:2px 7px}
+    .round-meta{gap:4px 16px; padding:9px 10px; font-size:12px; margin:9px 0 10px}
+    .round-note{font-size:12px}
+    .block-title{font-size:12.5px; margin:12px 0 6px}
+    .table-wrap{border-radius:8px}
+    table{min-width:540px; font-size:12.5px}
+    th,td{padding:8px 10px}
+    th:nth-child(2),td:nth-child(2){min-width:160px}
+    .share{min-width:96px; gap:5px}
+    .share .bar{width:44px}
+    .share .num{width:40px; font-size:11px}
+    .rank{grid-template-columns:104px 1fr; gap:9px 8px}
+    .rank .nm{font-size:11.5px; white-space:normal; line-height:1.35; text-align:right}
+    .rank .track{gap:6px}
+    .rank .track .val{display:flex; flex-direction:column; align-items:flex-start; line-height:1.25; font-size:10.5px; white-space:nowrap}
+    .rank .track .val b{font-size:11.5px}
+    .rank .track .val em{margin-left:0; font-size:10px}
+    .rank-cap{font-size:11.5px; line-height:1.65}
+    .divider{margin:16px 0 12px}
+    .chips{flex-wrap:nowrap; overflow-x:auto; margin:0 -13px 14px; padding:0 13px 6px}
+    .chip{font-size:12px; padding:6px 11px}
+    .fp-head{gap:2px 10px; margin-bottom:10px}
+    .fp-head .nm{font-size:15px}
+    .fp-head .hint{font-size:11.5px}
+    .fp-stats{gap:8px; margin-bottom:14px}
+    .fp-stat{padding:9px 10px}
+    .fp-stat .k{font-size:11px}
+    .fp-stat .v{font-size:17px}
+    .fp-stat .v small{font-size:10.5px}
+    .fp-chart{height:160px; gap:4px; padding:4px 0 0}
+    .fp-col .val{writing-mode:vertical-rl; transform:rotate(180deg); height:auto; margin-bottom:3px; font-size:9.5px; letter-spacing:.2px}
+    .fp-col .b{width:62%; max-width:22px}
+    .fp-x{gap:4px; padding:0}
+    .fp-x span{font-size:9.5px}
+    table.ftable{min-width:660px}
+    table.ftable th:nth-child(1),table.ftable td:nth-child(1){width:52px}
+    table.ftable th:nth-child(2),table.ftable td:nth-child(2){min-width:66px}
+    .fp-note{font-size:11.5px}
+    .notes{font-size:12.5px}
+    .notes h3{font-size:13px}
+    .gap-box{padding:10px 12px}
+    .srcs{font-size:12px}
+    .scroll-hint{display:block}
+    tr.top td:nth-child(2)::after{font-size:10px; padding:1px 5px; margin-left:4px}
+    footer{font-size:11px; padding:4px 0 26px}
+  }
+  @media (max-width:380px){
+    header h1{font-size:17.5px}
+    .kpi .v{font-size:19px}
+    .rank{grid-template-columns:96px 1fr}
+  }
+  @media print{
+    body{background:#fff}
+    .tabs{display:none}
+    .scroll-hint{display:none !important}
+    .year-panel{display:block !important; page-break-inside:avoid}
+    .card{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="tagline">国铁集团统一招标 · 客车厂修（A4/A5修）</span>
+    <h1>铁路客车厂修招标与中标情况（2016–2026）</h1>
+    <p>按年度、按标次（第一次／第二次）整理国铁集团（原中国铁路总公司）统一组织的铁路客车厂修招标数量与中标结果；金额未披露，仅呈现辆数与包号区间。数据截至 2026‑12‑16。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kpis" id="kpis"></section>
+
+  <section class="card">
+    <div class="card-h">
+      <h2>历年招标量：每年两次招标的中标辆数</h2>
+      <span class="sub">单位：辆 · 柱高＝该标次中标总量 · <b style="color:#1d4ed8">点击任一年份查看当年全部中标明细 ↓</b></span>
+    </div>
+    <div id="yearChart"></div>
+    <div class="legend">
+      <span><i class="lg-1"></i>第一次招标（有逐家明细）</span>
+      <span><i class="lg-2"></i>第二次招标（有逐家明细）</span>
+      <span><i class="lg-t"></i>仅检索到总量（无逐家明细）</span>
+      <span><i class="lg-m"></i>未检索到明细</span>
+    </div>
+  </section>
+
+  <section class="card" id="detailCard">
+    <div class="card-h">
+      <h2>年度明细：每标次的中标数量与中标单位</h2>
+      <span class="sub">点击年份切换，或点击中标单位名称查看该单位逐年明细</span>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="scroll-hint">← 左右滑动表格查看完整列 →</div>
+    <div id="panels"></div>
+  </section>
+
+  <section class="card" id="firmCard">
+    <div class="card-h">
+      <h2>按中标单位查询</h2>
+      <span class="sub">点击单位名称或下方标签，查看该单位逐年中标明细；仅统计有逐家明细的 11 个标次（合计 28,589 辆）</span>
+    </div>
+    <div class="rank" id="rank"></div>
+    <div class="rank-cap">
+      注：按企业主体归并——「中车四方车辆有限公司」与「青岛中车四方轨道车辆有限公司」为同一主体不同时期名称；「沈阳轨道车辆有限公司」「中国铁路沈阳局集团有限公司沈阳客车厂 / 沈阳轨道客车厂」为同一主体；「柳州机车车辆厂」与「柳州机车车辆有限公司」为同一主体。原始名称在各年度明细表中按公示原文保留。
+    </div>
+
+    <div class="divider"></div>
+    <div class="chips" id="chips"></div>
+    <div id="firmPanel"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <h2>数据口径、缺口与来源</h2>
+      <span class="sub">请先阅读口径再引用数字</span>
+    </div>
+    <div class="notes">
+      <h3>一、统计口径</h3>
+      <ol>
+        <li>统计对象为招标项目名称带「20XX年铁路客车厂修第X次招标项目」的国铁集团统一招标，标的为「符合入厂厂修（A4、A5）条件的铁路客车」，按辆计；不含各铁路局、合资铁路公司、邮政等自行组织的单独厂修采购。</li>
+        <li>年度以招标项目名称年份为准。第一次招标通常在上一年 11–12 月发布中标公示、年内开标；第二次招标通常在当年 6–7 月公示。</li>
+        <li>中标金额在历年公示中均为「***」未披露，因此本页不含金额数据。</li>
+        <li>2024 年起两个标段分别按速度级（160/140/120 km/h）与车型（25G/25T）分包；2025–2026 年公示细分为 160 km/h、140 km/h 两列，包号基本连续。</li>
+      </ol>
+
+      <h3>二、覆盖情况</h3>
+      <div class="gap-grid">
+        <div class="gap-box">
+          <div class="t">有完整逐家明细：11 个标次</div>
+          <div class="d">2018 年第二次、2019 年第一次／第二次、2020 年第一次、2021 年第二次、2024 年第一次／第二次、2025 年第一次／第二次、2026 年第一次／第二次。</div>
+        </div>
+        <div class="gap-box">
+          <div class="t">仅有总量、无逐家明细：2 个标次</div>
+          <div class="d">2016 年第二次（1,977 辆）、2017 年第一次（2,546 辆，报道称中车系企业占约 70%）。</div>
+        </div>
+        <div class="gap-box">
+          <div class="t">未检索到公开明细：9 个标次</div>
+          <div class="d">2016 年第一次、2017 年第二次、2018 年第一次、2020 年第二次、2021 年第一次、2022 年第一次／第二次、2023 年第一次／第二次。国铁采购平台历史公示多已下线或未被公开索引收录。</div>
+        </div>
+        <div class="gap-box">
+          <div class="t">引用提示</div>
+          <div class="d">个别媒体把「1985 辆」同时写在 2024 年第二次与 2026 年第二次报道中，经核对原公示表，1985 辆为 2026 年第二次数据；2024 年第二次实为 1,418＋76＝1,494 辆。</div>
+        </div>
+      </div>
+
+      <h3>三、主要来源（公开中标候选人公示及行业媒体转载）</h3>
+      <div class="srcs">
+        <span>2016 年第二次总量：<span>轨道世界（含货车 28,977 辆同批公布）</span></span>
+        <span>2017 年第一次总量：<span>行业研究报道（中车系 2,546 辆）</span></span>
+        <span>2018 年第二次：<a href="https://www.sohu.com/a/239727423_180330" target="_blank" rel="noopener">搜狐·轨道世界 2018‑07‑06</a></span>
+        <span>2019 年第一次：<a href="https://www.163.com/dy/article/E3J884H30511T04N.html" target="_blank" rel="noopener">网易·轨道世界 2018‑12‑21</a></span>
+        <span>2019 年第二次：<a href="https://k.sina.com.cn/article_1002429827_3bbfdd8301900k0zi.html" target="_blank" rel="noopener">新浪 2019</a></span>
+        <span>2020 年第一次：<a href="https://www.163.com/dy/article/F0T1RG7C0511T04N.html" target="_blank" rel="noopener">网易 2019‑12‑20</a></span>
+        <span>2021 年第二次：<span>国铁物资有限公司公示 2021‑06‑30（轨道世界转载）</span></span>
+        <span>2024 年第一次：<a href="https://m.yfbzb.com/inviteBid/detail/20231121_388335581.html" target="_blank" rel="noopener">乙方宝 2023‑11‑21</a></span>
+        <span>2024 年第二次：<span>公示 2024‑07‑01（招标编号 2024TKDXZB‑02）</span></span>
+        <span>2025 年第一次：<span>公示 2025‑01‑03（招标编号 2025TKDXZB‑01）</span></span>
+        <span>2025 年第二次：<a href="https://www.ecrrc.com/news/detail-30-37388.html" target="_blank" rel="noopener">e车网 2025‑07‑07</a></span>
+        <span>2026 年第一次：<span>公示 2025‑12‑31（轨道纵横转载）</span></span>
+        <span>2026 年第二次：<a href="https://beijing.jianyu360.cn/jybx/20260704_26070367212780.html" target="_blank" rel="noopener">北京招标网 2026‑07‑03</a></span>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>本页为公开信息整理，仅供学习研究；正式引用请以国铁采购平台（cg.95306.cn）原始公示为准。</footer>
+
+<script>
+/* ============ 数据 ============ */
+/* rows: [中标人, 中标包号, ...各列数量]；cols 为列名，数量合计由行内数字相加 */
+var YEARS = [
+  { y:2016, rounds:[
+    { seq:1, status:'none' },
+    { seq:2, status:'total', total:1977,
+      note:'公开报道：2016 年铁路客车厂修第二次招标，符合入厂厂修条件的铁路客车 1,977 辆（与 27,000 辆货车厂修同批公布）；未检索到逐家中标明细。' }
+  ]},
+  { y:2017, rounds:[
+    { seq:1, status:'total', total:2546,
+      note:'行业研究报道：2017 年第一次铁路客车厂修招标，中车下属企业中标 2,546 辆、约占 70%；未检索到逐家名单与包号。' },
+    { seq:2, status:'none' }
+  ]},
+  { y:2018, rounds:[
+    { seq:1, status:'none', note:'公示期为 2017‑12‑18 至 12‑20，公开索引中未获取到数量明细。' },
+    { seq:2, status:'detail', code:'2018TKDXZB-02', total:2596,
+      note:'评标结果公示期 2018‑07‑06 至 07‑09；标的：符合入厂厂修条件的铁路客车 2,596 辆。',
+      blocks:[{ cols:['中标数量（辆）'], rows:[
+        ['长春中车轨道车辆有限公司','1-407',407],
+        ['中车四方车辆有限公司','408-705',298],
+        ['中车南京浦镇车辆有限公司','706-951',246],
+        ['中车唐山机车车辆有限公司','952-1274',323],
+        ['中车成都机车车辆有限公司','1275-1636',362],
+        ['柳州机车车辆厂','1637-2021',385],
+        ['中车西安车辆有限公司','2022-2214',193],
+        ['中国铁路沈阳局集团有限公司沈阳客车厂','2215-2421',207],
+        ['广州铁道车辆有限公司','2422-2596',175]
+      ]}]}
+  ]},
+  { y:2019, rounds:[
+    { seq:1, status:'detail', code:'2019TKDXZB-01', total:4008,
+      note:'评标结果公示期 2018‑12‑21 至 12‑24；标的：符合入厂厂修条件的铁路客车 4,008 辆。',
+      blocks:[{ cols:['中标数量（辆）'], rows:[
+        ['长春中车轨道车辆有限公司','1-591',591],
+        ['中车四方车辆有限公司','592-1130',539],
+        ['中车南京浦镇车辆有限公司','1131-1480',350],
+        ['中车唐山机车车辆有限公司','1481-1901',421],
+        ['中车成都机车车辆有限公司','1902-2448',547],
+        ['柳州机车车辆有限公司','2449-3105',657],
+        ['中车西安车辆有限公司','3106-3436',331],
+        ['中国铁路沈阳局集团公司沈阳客车厂','3437-3735',299],
+        ['广州铁道车辆有限公司','3736-4008',273]
+      ]}]},
+    { seq:2, status:'detail', code:'2019TKDXZB-02', total:2515,
+      note:'评标结果公示 2019 年；标的：符合入厂厂修条件的铁路客车 2,515 辆。',
+      blocks:[{ cols:['中标数量（辆）'], rows:[
+        ['长春中车轨道车辆有限公司','1-384',384],
+        ['中车四方车辆有限公司','385-696',312],
+        ['中车南京浦镇车辆有限公司','697-970',274],
+        ['中车唐山机车车辆有限公司','971-1267',297],
+        ['中车成都机车车辆有限公司','1268-1574',307],
+        ['柳州机车车辆有限公司','1575-1923',349],
+        ['中车西安车辆有限公司','1924-2122',199],
+        ['沈阳轨道车辆有限公司','2123-2321',199],
+        ['广州铁道车辆有限公司','2322-2515',194]
+      ]}]}
+  ]},
+  { y:2020, rounds:[
+    { seq:1, status:'detail', code:'2020TKDXZB-01', total:4066,
+      note:'评标结果公示期 2019‑12‑20 至 12‑23；公示仅列中标数量，未列中标包号。',
+      blocks:[{ cols:['中标数量（辆）'], rows:[
+        ['长春中车轨道车辆有限公司',null,627],
+        ['中车四方车辆有限公司',null,447],
+        ['中车南京浦镇车辆有限公司',null,426],
+        ['中车唐山机车车辆有限公司',null,475],
+        ['中车成都机车车辆有限公司',null,566],
+        ['柳州机车车辆有限公司',null,669],
+        ['中车西安车辆有限公司',null,218],
+        ['沈阳轨道车辆有限公司',null,288],
+        ['广州铁道车辆有限公司',null,350]
+      ]}]},
+    { seq:2, status:'none' }
+  ]},
+  { y:2021, rounds:[
+    { seq:1, status:'none' },
+    { seq:2, status:'detail', code:'2021TKDXZB-02', total:1737,
+      note:'中标候选人公示 2021‑06‑30 至 07‑04；招标编号 2021TKDXZB‑02；投标人中标数量合计 1,737 辆。',
+      blocks:[{ cols:['中标数量（辆）'], rows:[
+        ['长春中车轨道车辆有限公司','1-249',249],
+        ['中车四方车辆有限公司','250-484',235],
+        ['中车南京浦镇车辆有限公司','485-639',155],
+        ['中车唐山机车车辆有限公司','640-838',199],
+        ['中车成都机车车辆有限公司','839-1082',244],
+        ['柳州机车车辆有限公司','1083-1361',279],
+        ['中车西安车辆有限公司','1362-1488',127],
+        ['沈阳轨道车辆有限公司','1489-1615',127],
+        ['广州铁道车辆有限公司','1616-1737',122]
+      ]}]}
+  ]},
+  { y:2022, rounds:[
+    { seq:1, status:'none', note:'确认存在《2022 年铁路客车厂修第一次招标项目》中标候选人公示（2021‑12‑30 发布），正文未被公开索引收录。' },
+    { seq:2, status:'none', note:'检索到 2022‑07‑08 至 07‑11 的评标结果公示线索，但未获取到逐家数量。' }
+  ]},
+  { y:2023, rounds:[
+    { seq:1, status:'none' },
+    { seq:2, status:'none' }
+  ]},
+  { y:2024, rounds:[
+    { seq:1, status:'detail', total:2619,
+      note:'中标候选人公示 2023‑11‑21 至 11‑24；分两个标段：第 1 标段按速度级（160/140/120 km/h）分包，第 2 标段按 25G/25T 车型分包。',
+      blocks:[
+        { title:'第 1 标段 · 按速度级分包（2,314 辆）', cols:['160km/h','140km/h','120km/h'], rows:[
+          ['长春中车轨道车辆有限公司','1-313',135,178,0],
+          ['青岛中车四方轨道车辆有限公司','314-624',100,211,0],
+          ['中车南京浦镇车辆有限公司','625-826',149,53,0],
+          ['中车唐山机车车辆有限公司','827-1096',115,155,0],
+          ['中车成都机车车辆有限公司','1097-1415',5,314,0],
+          ['柳州机车车辆有限公司','1416-1748',5,328,0],
+          ['中车西安车辆有限公司','1749-1880',5,127,0],
+          ['沈阳轨道车辆有限公司','1881-2114',0,234,0],
+          ['广州铁道车辆有限公司','2115-2314',0,0,200]
+        ]},
+        { title:'第 2 标段 · 按 25G / 25T 车型分包（305 辆）', cols:['25G','25T'], rows:[
+          ['长春中车轨道车辆有限公司','1-58',51,7],
+          ['青岛中车四方轨道车辆有限公司','59-93',26,9],
+          ['中车南京浦镇车辆有限公司','94-127',29,5],
+          ['中车唐山机车车辆有限公司','128-169',39,3],
+          ['中车成都机车车辆有限公司','170-207',36,2],
+          ['柳州机车车辆有限公司','208-251',40,4],
+          ['中车西安车辆有限公司','252-262',11,0],
+          ['沈阳轨道车辆有限公司','263-279',17,0],
+          ['广州铁道车辆有限公司','280-305',26,0]
+        ]}
+      ]},
+    { seq:2, status:'detail', code:'2024TKDXZB-02', total:1494,
+      note:'中标候选人公示 2024‑07‑01 至 07‑04；招标数量：第 1 标段 1,389 辆、第 2 标段 75 辆；中标合计 1,418＋76＝1,494 辆。',
+      blocks:[
+        { title:'第 1 标段 · 厂修（1,418 辆）', cols:['中标数量（辆）'], rows:[
+          ['长春中车轨道车辆有限公司','1-214',214],
+          ['青岛中车四方轨道车辆有限公司','215-398',184],
+          ['中车南京浦镇车辆有限公司','399-533',135],
+          ['中车唐山机车车辆有限公司','534-696',163],
+          ['中车成都机车车辆有限公司','697-896',200],
+          ['柳州机车车辆有限公司','897-1079',183],
+          ['中车西安车辆有限公司','1080-1159',80],
+          ['中国铁路沈阳局集团有限公司沈阳轨道客车厂','1160-1286',127],
+          ['广州铁道车辆有限公司','1287-1418',132]
+        ]},
+        { title:'第 2 标段 · 结合厂修实施硬座改硬（软）卧（76 辆）', cols:['25G','25T'], rows:[
+          ['长春中车轨道车辆有限公司','1-11',10,1],
+          ['青岛中车四方轨道车辆有限公司','12-16',4,1],
+          ['中车南京浦镇车辆有限公司','17-21',4,1],
+          ['中车唐山机车车辆有限公司','22-24',3,0],
+          ['中车成都机车车辆有限公司','25-41',15,2],
+          ['柳州机车车辆有限公司','42-55',13,1],
+          ['中车西安车辆有限公司','56-58',3,0],
+          ['中国铁路沈阳局集团有限公司沈阳轨道客车厂','59-66',7,1],
+          ['广州铁道车辆有限公司','67-76',9,1]
+        ]}
+      ]}
+  ]},
+  { y:2025, rounds:[
+    { seq:1, status:'detail', code:'2025TKDXZB-01', total:2829,
+      note:'中标候选人公示 2025‑01‑03 至 01‑06；招标数量 2,837 辆，中标合计 2,829 辆。',
+      blocks:[{ cols:['160km/h','140km/h'], rows:[
+        ['长春中车轨道车辆有限公司','1-260',150,110],
+        ['青岛中车四方轨道车辆有限公司','261-666',109,297],
+        ['中车南京浦镇车辆有限公司','667-997',122,209],
+        ['中车唐山机车车辆有限公司','998-1324',88,239],
+        ['中车成都机车车辆有限公司','1325-1745',136,285],
+        ['柳州机车车辆有限公司','1746-2112',75,292],
+        ['中车西安车辆有限公司','2113-2318',87,119],
+        ['中国铁路沈阳局集团有限公司沈阳轨道客车厂','2319-2605',57,230],
+        ['广州铁道车辆有限公司','2606-2829',97,127]
+      ]}]},
+    { seq:2, status:'detail', code:'2025TKDXZB-2', total:1835,
+      note:'中标候选人公示 2025‑07‑07 至 07‑10；标的：符合入厂厂修（A4、A5）条件的铁路客车 1,835 辆。',
+      blocks:[{ cols:['160km/h','140km/h'], rows:[
+        ['长春中车轨道车辆有限公司','1-225',74,151],
+        ['青岛中车四方轨道车辆有限公司','226-445',37,183],
+        ['中车南京浦镇车辆有限公司','446-629',44,140],
+        ['中车唐山机车车辆有限公司','630-806',54,123],
+        ['中车成都机车车辆有限公司','807-1077',68,203],
+        ['柳州机车车辆有限公司','1078-1332',61,194],
+        ['中车西安车辆有限公司','1333-1481',7,142],
+        ['中国铁路沈阳局集团有限公司沈阳轨道客车厂','1482-1683',7,195],
+        ['广州铁道车辆有限公司','1684-1835',7,145]
+      ]}]}
+  ]},
+  { y:2026, rounds:[
+    { seq:1, status:'detail', total:2905,
+      note:'中标候选人公示 2025‑12‑31 至 2026‑01‑04；公示摘要未显示招标编号；中标合计 2,905 辆。',
+      blocks:[{ cols:['160km/h','140km/h'], rows:[
+        ['长春中车轨道车辆有限公司','1-392',141,251],
+        ['青岛中车四方轨道车辆有限公司','393-688',120,176],
+        ['中车南京浦镇车辆有限公司','689-960',112,160],
+        ['中车唐山机车车辆有限公司','961-1294',98,236],
+        ['中车成都机车车辆有限公司','1295-1699',127,278],
+        ['柳州机车车辆有限公司','1700-2094',105,290],
+        ['中车西安车辆有限公司','2095-2340',72,174],
+        ['中国铁路沈阳局集团有限公司沈阳轨道客车厂','2341-2636',67,229],
+        ['广州铁道车辆有限公司','2637-2905',72,197]
+      ]}]},
+    { seq:2, status:'detail', code:'2026-GTWZ-FW-TKDXZB-2', total:1985,
+      note:'中标候选人公示 2026‑07‑03 至 07‑06；标的：符合入厂厂修（A4、A5）条件的铁路客车 1,985 辆。',
+      blocks:[{ cols:['160km/h','140km/h'], rows:[
+        ['长春中车轨道车辆有限公司','1-258',85,173],
+        ['青岛中车四方轨道车辆有限公司','259-479',61,164],
+        ['中车南京浦镇车辆有限公司','480-712',104,122],
+        ['中车唐山机车车辆有限公司','713-932',52,165],
+        ['中车成都机车车辆有限公司','933-1222',94,195],
+        ['柳州机车车辆有限公司','1223-1485',75,187],
+        ['中车西安车辆有限公司','1486-1623',5,138],
+        ['中国铁路沈阳局集团有限公司沈阳轨道客车厂','1624-1792',5,172],
+        ['广州铁道车辆有限公司','1793-1985',5,183]
+      ]}]}
+  ]}
+];
+
+var SEQ_NAME = {1:'第一次招标', 2:'第二次招标'};
+
+function fmt(n){ return n.toLocaleString('zh-CN'); }
+
+/* 行合计：块内各列相加 */
+function rowSum(r){ var s=0; for(var i=2;i<r.length;i++){ s += (typeof r[i]==='number'? r[i] : 0); } return s; }
+function blockTotal(b){ var s=0; b.rows.forEach(function(r){ s += rowSum(r); }); return s; }
+function roundTotal(rd){
+  if(rd.status==='detail'){ var s=0; rd.blocks.forEach(function(b){ s += blockTotal(b); }); return s; }
+  if(rd.status==='total') return rd.total;
+  return null;
+}
+
+/* ============ 厂家索引（按企业主体归并）与逐条明细索引 ============ */
+function canonName(n){
+  if(n.indexOf('四方')>=0) return '青岛中车四方轨道车辆有限公司';
+  if(n.indexOf('柳州')>=0) return '柳州机车车辆有限公司';
+  if(n.indexOf('沈阳')>=0) return '中国铁路沈阳局集团沈阳轨道客车厂';
+  return n;
+}
+var FIRMS=[], NAME2IDX={}, DETAIL_ROUNDS=[], GRAND_TOTAL=0;
+(function buildIndex(){
+  var agg={};
+  YEARS.forEach(function(Y){ Y.rounds.forEach(function(rd){
+    if(rd.status!=='detail') return;
+    rd.blocks.forEach(function(b){
+      DETAIL_ROUNDS.push({year:Y.y, seq:rd.seq, block:b});
+      b.rows.forEach(function(r){
+        var v=rowSum(r), k=canonName(r[0]);
+        agg[k]=(agg[k]||0)+v; GRAND_TOTAL+=v;
+      });
+    });
+  });});
+  Object.keys(agg).sort(function(a,b){ return agg[b]-agg[a]; }).forEach(function(n,i){
+    FIRMS.push({name:n, total:agg[n]});
+    NAME2IDX[n]=i;
+  });
+})();
+function firmLink(orig){
+  var idx=NAME2IDX[canonName(orig)];
+  if(idx===undefined) return orig;
+  return '<a class="firm-link" href="#firm-'+idx+'" data-firm="'+idx+'" title="点击查看该单位逐年中标明细">'+orig+'</a>';
+}
+
+/* ============ KPI ============ */
+(function(){
+  var detailRounds=0, knownRounds=0, noneRounds=0, detailVehicles=0, totalOnly=0;
+  YEARS.forEach(function(Y){ Y.rounds.forEach(function(rd){
+    if(rd.status==='detail'){ detailRounds++; detailVehicles += roundTotal(rd); }
+    else if(rd.status==='total'){ knownRounds++; totalOnly += rd.total; }
+    else noneRounds++;
+  });});
+  var html = ''
+   + '<div class="kpi"><div class="k">统计年度</div><div class="v">11<small>年（2016–2026）</small></div><div class="n">共 22 个标次（每年两次）</div></div>'
+   + '<div class="kpi"><div class="k">有逐家明细的标次</div><div class="v">' + detailRounds + '<small>个</small></div><div class="n">中标合计 ' + fmt(detailVehicles) + ' 辆</div></div>'
+   + '<div class="kpi"><div class="k">仅检索到总量的标次</div><div class="v">' + knownRounds + '<small>个</small></div><div class="n">合计 ' + fmt(totalOnly) + ' 辆</div></div>'
+   + '<div class="kpi"><div class="k">未检索到明细的标次</div><div class="v">' + noneRounds + '<small>个</small></div><div class="n">集中在 2016–2018、2020–2023 年</div></div>';
+  document.getElementById('kpis').innerHTML = html;
+})();
+
+/* ============ 年度柱状图（桌面 / 手机两套尺寸） ============ */
+function drawYearChart(){
+  var mobile = (window.innerWidth || 1024) < 640;
+  var W = mobile ? 360 : 1120, H = mobile ? 344 : 400;
+  var padL = mobile ? 36 : 58, padR = mobile ? 6 : 22, padT = mobile ? 34 : 30, padB = mobile ? 38 : 48;
+  var plotW = W - padL - padR, plotH = H - padT - padB;
+  var yMax = 4500, ticks = [0, 1000, 2000, 3000, 4000];
+  var n = YEARS.length, gw = plotW / n;
+  var bw = mobile ? 11 : 26, gap = mobile ? 3 : 8;
+  var tickF = mobile ? 9.5 : 11.5, yearF = mobile ? 11 : 13, valF = mobile ? 9 : 11.5;
+  function r1(v){ return Math.round(v * 10) / 10; }
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="历年铁路客车厂修中标数量柱状图">';
+  s += '<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f8fafc"/><line x1="0" y1="0" x2="0" y2="6" stroke="#cbd5e1" stroke-width="2"/></pattern></defs>';
+  ticks.forEach(function(t){
+    var y = r1(padT + plotH - (t / yMax) * plotH);
+    s += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="' + (t === 0 ? '#cbd5e1' : '#eef2f6') + '" stroke-width="1"/>';
+    s += '<text x="' + (padL - (mobile ? 5 : 10)) + '" y="' + (y + 3.5) + '" text-anchor="end" font-size="' + tickF + '" fill="#94a3b8">' + fmt(t) + '</text>';
+  });
+  YEARS.forEach(function(Y, i){
+    var gx = padL + i * gw, cx = gx + gw / 2;
+    s += '<g class="ygroup" data-y="' + Y.y + '" tabindex="0" role="button" aria-label="' + Y.y + '年，点击查看当年全部中标明细">';
+    s += '<rect class="hit" x="' + r1(gx + 1) + '" y="' + (padT - 24) + '" width="' + r1(gw - 2) + '" height="' + r1(plotH + padB + 22) + '" rx="6"/>';
+    s += '<text class="ylab" x="' + r1(cx) + '" y="' + (H - (mobile ? 13 : 18)) + '" text-anchor="middle" font-size="' + yearF + '" font-weight="600" fill="#334155">' + Y.y + '</text>';
+    Y.rounds.forEach(function(rd, j){
+      var v = roundTotal(rd);
+      var x = cx - bw - gap / 2 + j * (bw + gap);
+      var bh = v ? (v / yMax) * plotH : (mobile ? 16 : 26);
+      var y = padT + plotH - bh;
+      var fill, extra = '';
+      if(rd.status === 'detail'){ fill = (j === 0) ? '#1e3a8a' : '#3b82f6'; }
+      else if(rd.status === 'total'){ fill = '#f59e0b'; }
+      else { fill = 'url(#hatch)'; extra = ' stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"'; }
+      s += '<rect x="' + r1(x) + '" y="' + r1(y) + '" width="' + bw + '" height="' + r1(bh) + '" rx="3" fill="' + fill + '"' + extra + '/>';
+      if(v){
+        if(mobile){
+          s += '<text transform="rotate(-90 ' + r1(x + bw / 2) + ' ' + r1(y - 4) + ')" x="' + r1(x + bw / 2) + '" y="' + r1(y - 4) + '" text-anchor="start" font-size="' + valF + '" font-weight="600" fill="' + (rd.status === 'total' ? '#b45309' : '#1e3a8a') + '">' + fmt(v) + '</text>';
+        } else {
+          s += '<text x="' + r1(x + bw / 2) + '" y="' + r1(y - 7) + '" text-anchor="middle" font-size="' + valF + '" font-weight="600" fill="' + (rd.status === 'total' ? '#b45309' : '#1e3a8a') + '">' + fmt(v) + '</text>';
+        }
+      } else {
+        s += '<text x="' + r1(x + bw / 2) + '" y="' + r1(y - (mobile ? 4 : 7)) + '" text-anchor="middle" font-size="' + (mobile ? 9.5 : 12) + '" fill="#94a3b8">—</text>';
+      }
+    });
+    s += '</g>';
+  });
+  s += '</svg>';
+  document.getElementById('yearChart').innerHTML = s;
+}
+drawYearChart();
+(function(){
+  var wasMobile = (window.innerWidth || 1024) < 640, timer = null;
+  window.addEventListener('resize', function(){
+    clearTimeout(timer);
+    timer = setTimeout(function(){
+      var m = (window.innerWidth || 1024) < 640;
+      if(m !== wasMobile){ wasMobile = m; drawYearChart(); }
+    }, 120);
+  });
+})();
+
+/* ============ 年度切换与明细 ============ */
+function shareCell(v, total){
+  var pct = total ? (v/total*100) : 0;
+  return '<div class="share"><div class="bar"><i style="width:'+pct.toFixed(1)+'%"></i></div><div class="num">'+pct.toFixed(1)+'%</div></div>';
+}
+function renderBlock(b){
+  var multi = b.cols.length>1;
+  var bTotal = blockTotal(b);
+  var html = '';
+  if(b.title) html += '<div class="block-title">'+b.title+'</div>';
+  html += '<div class="table-wrap"><table><thead><tr><th>序</th><th>中标人</th><th>中标包号</th>';
+  b.cols.forEach(function(c){ html += '<th>'+c+'</th>'; });
+  if(multi) html += '<th>合计</th>';
+  html += '<th>占标段比例</th></tr></thead><tbody>';
+  var maxV = -1; b.rows.forEach(function(r){ maxV = Math.max(maxV, rowSum(r)); });
+  b.rows.forEach(function(r, idx){
+    var sum = rowSum(r);
+    html += '<tr'+(sum===maxV?' class="top"':'')+'><td>'+(idx+1)+'</td><td>'+firmLink(r[0])+'</td><td>'+(r[1]?r[1]:'—')+'</td>';
+    for(var k=0;k<b.cols.length;k++){
+      var val = r[2+k];
+      html += '<td>'+(val?fmt(val):'<span class="muted">—</span>')+'</td>';
+    }
+    if(multi) html += '<td><b>'+fmt(sum)+'</b></td>';
+    html += '<td>'+shareCell(sum, bTotal)+'</td></tr>';
+  });
+  html += '</tbody><tfoot><tr><td colspan="2">合计</td><td>—</td>';
+  for(var k=0;k<b.cols.length;k++){
+    var colSum = 0; b.rows.forEach(function(r){ colSum += (r[2+k]||0); });
+    html += '<td>'+fmt(colSum)+'</td>';
+  }
+  if(multi) html += '<td>'+fmt(bTotal)+'</td>';
+  html += '<td>100%</td></tr></tfoot></table></div>';
+  return html;
+}
+function renderRound(rd, year){
+  var name = year + ' 年铁路客车厂修' + SEQ_NAME[rd.seq];
+  var html = '<div class="round"><div class="round-h"><span class="name">'+name+'</span>';
+  if(rd.code) html += '<span class="pill code">'+rd.code+'</span>';
+  if(rd.status==='detail') html += '<span class="pill">有逐家明细</span>';
+  else if(rd.status==='total') html += '<span class="pill">仅总量</span>';
+  else html += '<span class="pill">未检索到明细</span>';
+  html += '</div>';
+  if(rd.note) html += '<p class="round-note">'+rd.note+'</p>';
+  if(rd.status==='none'){
+    html += '<div class="empty">该标次的公开中标公示未检索到，无法给出招标数量与中标单位。</div>';
+  } else if(rd.status==='total'){
+    html += '<div class="round-meta"><span>中标总量：<b>'+fmt(rd.total)+' 辆</b></span><span>逐家中标明细：<b>未公开 / 未检索到</b></span></div>';
+  } else {
+    var t = roundTotal(rd);
+    html += '<div class="round-meta"><span>中标合计：<b>'+fmt(t)+' 辆</b></span>'
+         + '<span>中标单位：<b>'+rd.blocks[0].rows.length+' 家</b></span>'
+         + '<span>标段数：<b>'+rd.blocks.length+' 个</b></span></div>';
+    rd.blocks.forEach(function(b){ html += renderBlock(b); });
+  }
+  html += '</div>';
+  return html;
+}
+/* ============ 查询路由：按年份 / 按厂家 ============ */
+var HASH_LOCK = false;
+function setHash(h){
+  HASH_LOCK = true;
+  try{ history.replaceState(null, '', h); }catch(e){ location.hash = h; }
+  setTimeout(function(){ HASH_LOCK = false; }, 0);
+}
+function scrollToCard(id){
+  var el = document.getElementById(id);
+  if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function goYear(y, opts){
+  opts = opts || {};
+  var target = null;
+  document.querySelectorAll('#tabs .tab').forEach(function(t){
+    var on = (t.getAttribute('data-y') === String(y));
+    t.classList.toggle('on', on);
+    if(on) target = t;
+  });
+  document.querySelectorAll('.year-panel').forEach(function(p){
+    p.style.display = (p.getAttribute('data-y') === String(y)) ? 'block' : 'none';
+  });
+  if(target && target.scrollIntoView) target.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+  if(opts.hash !== false) setHash('#year-' + y);
+  if(opts.scroll) scrollToCard('detailCard');
+}
+
+function segLabel(b){
+  if(!b.title) return '全标段';
+  var m = b.title.match(/第\s*\d+\s*标段/);
+  return m ? m[0] : '全标段';
+}
+function detailText(b, r){
+  if(b.cols.length === 1) return '<span class="muted">—（公示未分车型）</span>';
+  var parts = [];
+  b.cols.forEach(function(c, i){ var v = r[2+i] || 0; if(v > 0) parts.push(c + ' ' + fmt(v)); });
+  return parts.join(' · ') || '—';
+}
+function renderFirmPanel(idx){
+  var f = FIRMS[idx];
+  var rows = [];
+  DETAIL_ROUNDS.forEach(function(d){
+    d.block.rows.forEach(function(r){
+      if(canonName(r[0]) === f.name) rows.push({year:d.year, seq:d.seq, block:d.block, r:r, v:rowSum(r)});
+    });
+  });
+  var total = 0, best = null, seen = {}, byYear = {};
+  rows.forEach(function(o){
+    total += o.v;
+    seen[o.year + '-' + o.seq] = 1;
+    byYear[o.year] = (byYear[o.year] || 0) + o.v;
+    if(!best || o.v > best.v) best = o;
+  });
+  var roundsN = Object.keys(seen).length;
+  var ymax = 0;
+  YEARS.forEach(function(Y){ ymax = Math.max(ymax, byYear[Y.y] || 0); });
+  var cols = YEARS.map(function(Y){
+    var v = byYear[Y.y] || 0;
+    var h = v ? Math.max(3, Math.round(v / ymax * 84)) : 2;
+    return '<div class="fp-col' + (v ? '' : ' zero') + '" title="' + Y.y + '年：' + (v ? fmt(v) + ' 辆' : '无逐家明细') + '">'
+         + '<div class="val">' + (v ? fmt(v) : '') + '</div>'
+         + '<div class="b" style="height:' + h + 'px"></div></div>';
+  }).join('');
+  var xlab = YEARS.map(function(Y){ return '<span>' + Y.y + '</span>'; }).join('');
+  var trs = rows.map(function(o){
+    return '<tr><td>' + o.year + '</td><td>' + SEQ_NAME[o.seq] + '</td><td>' + segLabel(o.block) + '</td>'
+         + '<td>' + (o.r[1] || '—') + '</td><td>' + detailText(o.block, o.r) + '</td>'
+         + '<td><b>' + fmt(o.v) + '</b></td><td>' + shareCell(o.v, blockTotal(o.block)) + '</td></tr>';
+  }).join('');
+  var bestStat = best
+    ? '<div class="fp-stat"><div class="k">单次最高中标</div><div class="v">' + fmt(best.v) + '<small>辆 · ' + best.year + ' ' + SEQ_NAME[best.seq] + '</small></div></div>'
+    : '';
+  return '<div class="fp-head"><span class="nm">' + f.name + '</span><span class="hint">共 ' + rows.length + ' 条中标记录 · 覆盖 ' + roundsN + ' 个标次</span></div>'
+       + '<div class="fp-stats">'
+       +   '<div class="fp-stat"><div class="k">累计中标（有明细标次）</div><div class="v">' + fmt(total) + '<small>辆</small></div></div>'
+       +   '<div class="fp-stat"><div class="k">占全部明细中标量</div><div class="v">' + (total / GRAND_TOTAL * 100).toFixed(1) + '<small>%</small></div></div>'
+       +   '<div class="fp-stat"><div class="k">涉及标次</div><div class="v">' + roundsN + '<small>个</small></div></div>'
+       +   bestStat
+       + '</div>'
+       + '<div class="fp-chart">' + cols + '</div><div class="fp-x">' + xlab + '</div>'
+       + '<div class="scroll-hint">← 左右滑动表格查看完整列 →</div>'
+       + '<div class="table-wrap"><table class="ftable"><thead><tr><th>年度</th><th>标次</th><th>标段</th><th>中标包号</th><th>分车型数量</th><th>合计（辆）</th><th>占标段比例</th></tr></thead><tbody>' + trs + '</tbody></table></div>'
+       + '<div class="fp-note">仅统计有逐家明细的 11 个标次；2016 年第二次、2017 年第一次仅有总量（无逐家明细），2016 年第一次、2017 年第二次、2018 年第一次、2020 年第二次、2021 年第一次、2022 年第一/二次、2023 年第一/二次未检索到公开明细，均未计入。</div>';
+}
+function showFirm(idx, opts){
+  opts = opts || {};
+  if(!FIRMS[idx]) idx = 0;
+  document.getElementById('firmPanel').innerHTML = renderFirmPanel(idx);
+  document.querySelectorAll('#chips .chip').forEach(function(c){
+    c.classList.toggle('on', +c.getAttribute('data-firm') === idx);
+  });
+  if(opts.hash !== false) setHash('#firm-' + idx);
+  if(opts.scroll) scrollToCard('firmCard');
+}
+
+(function(){
+  // 年度标签与面板
+  var tabs = '', panels = '';
+  YEARS.forEach(function(Y, i){
+    var hasDetail = Y.rounds.some(function(r){ return r.status === 'detail'; });
+    tabs += '<button class="tab' + (i === 0 ? ' on' : '') + '" data-y="' + Y.y + '">' + Y.y + '<span class="dot"></span></button>';
+    panels += '<div class="year-panel" data-y="' + Y.y + '" style="display:' + (i === 0 ? 'block' : 'none') + '">';
+    if(!hasDetail){
+      panels += '<div class="empty" style="margin-bottom:12px">' + Y.y + ' 年两次招标均未检索到逐家中标明细，仅以下可确认信息。</div>';
+    }
+    Y.rounds.forEach(function(rd){ panels += renderRound(rd, Y.y); });
+    panels += '</div>';
+  });
+  document.getElementById('tabs').innerHTML = tabs;
+  document.getElementById('panels').innerHTML = panels;
+
+  // 厂家标签
+  function chipName(n){
+    return n.replace('中国铁路沈阳局集团', '沈阳局 ').replace('有限公司', '').replace('股份', '');
+  }
+  document.getElementById('chips').innerHTML = FIRMS.map(function(f, i){
+    return '<button class="chip" type="button" data-firm="' + i + '" title="' + f.name + '">' + chipName(f.name) + '<span class="c">' + fmt(f.total) + '</span></button>';
+  }).join('');
+
+  // 累计排名（可点击）
+  var max = FIRMS.length ? FIRMS[0].total : 1;
+  var rankHtml = '';
+  FIRMS.forEach(function(f, i){
+    rankHtml += '<a class="rank-item" href="#firm-' + i + '" data-firm="' + i + '" title="查看 ' + f.name + ' 逐年中标明细">'
+      + '<div class="nm">' + f.name + '</div>'
+      + '<div class="track"><div class="bararea"><div class="fill" style="width:' + (f.total / max * 100).toFixed(2) + '%"></div></div>'
+      + '<div class="val"><b>' + fmt(f.total) + '</b> 辆<em>' + (f.total / GRAND_TOTAL * 100).toFixed(1) + '%</em></div></div></a>';
+  });
+  document.getElementById('rank').innerHTML = rankHtml;
+
+  // 事件绑定
+  document.getElementById('tabs').addEventListener('click', function(e){
+    var btn = e.target.closest('.tab'); if(!btn) return;
+    goYear(+btn.getAttribute('data-y'), {scroll:false});
+  });
+  document.getElementById('chips').addEventListener('click', function(e){
+    var btn = e.target.closest('.chip'); if(!btn) return;
+    showFirm(+btn.getAttribute('data-firm'), {scroll:false});
+  });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[data-firm]'); if(!a) return;
+    e.preventDefault();
+    showFirm(+a.getAttribute('data-firm'), {scroll:true});
+  });
+  var yc = document.getElementById('yearChart');
+  yc.addEventListener('click', function(e){
+    var g = e.target.closest('.ygroup'); if(!g) return;
+    goYear(+g.getAttribute('data-y'), {scroll:true});
+  });
+  yc.addEventListener('keydown', function(e){
+    if(e.key !== 'Enter' && e.key !== ' ') return;
+    var g = e.target.closest('.ygroup'); if(!g) return;
+    e.preventDefault();
+    goYear(+g.getAttribute('data-y'), {scroll:true});
+  });
+
+  // 初始状态与 URL hash 定位（#year-2025 / #firm-3 可直接分享）
+  goYear(2016, {hash:false});
+  showFirm(0, {hash:false});
+  function applyHash(){
+    var h = location.hash || '';
+    var mY = h.match(/^#year-(\d{4})$/);
+    if(mY && YEARS.some(function(Y){ return Y.y === +mY[1]; })){ goYear(+mY[1], {hash:false, scroll:true}); return; }
+    var mF = h.match(/^#firm-(\d+)$/);
+    if(mF && FIRMS[+mF[1]]){ showFirm(+mF[1], {hash:false, scroll:true}); }
+  }
+  setTimeout(applyHash, 0);
+  window.addEventListener('hashchange', function(){ if(HASH_LOCK) return; applyHash(); });
+})();
+</script>
+</body>
+</html>
