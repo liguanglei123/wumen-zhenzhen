@@ -179,6 +179,41 @@
   .tab,.chip,.ygroup,.rank-item,.firm-link,a{-webkit-tap-highlight-color:transparent}
   body{overflow-x:hidden}
 
+  /* screens & bottom nav (mobile) */
+  .screen{display:none}
+  .screen.active{display:block; animation:fadeIn .18s ease}
+  @keyframes fadeIn{from{opacity:.35; transform:translateY(4px)} to{opacity:1; transform:none}}
+  .nav{display:flex; gap:8px; margin:0 0 16px; flex-wrap:wrap}
+  .nav-btn{display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:#fff; color:var(--ink2); padding:7px 15px; border-radius:999px; font-size:13px; font-family:inherit; cursor:pointer; transition:all .15s; -webkit-tap-highlight-color:transparent}
+  .nav-btn .ico{display:inline-flex; width:16px; height:16px}
+  .nav-btn .ico svg{width:16px; height:16px; display:block}
+  .nav-btn:hover{border-color:#bfdbfe; color:var(--brand)}
+  .nav-btn.on{background:var(--brand); border-color:var(--brand); color:#fff; font-weight:600}
+  .home-lead{display:none}
+  .quick{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:0 0 20px}
+  .quick-btn{display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-family:inherit; font-size:13.5px; font-weight:600; color:var(--ink); cursor:pointer; box-shadow:var(--shadow); text-align:left; transition:all .15s; -webkit-tap-highlight-color:transparent}
+  .quick-btn small{display:block; font-weight:400; font-size:11.5px; color:var(--ink3); margin-top:2px; line-height:1.5}
+  .quick-btn .arr{color:#3b82f6; font-size:20px; line-height:1; flex:0 0 auto}
+  .quick-btn:hover{border-color:#93c5fd; box-shadow:0 6px 18px rgba(37,99,235,.12)}
+
+  /* mobile winner cards (only ≤640px) */
+  .m-only{display:none}
+  .m-list{display:flex; flex-direction:column; gap:8px}
+  .mrow{border:1px solid var(--line); border-radius:10px; padding:10px 12px 9px; background:#fff}
+  .mrow.top{border-color:#bfdbfe; background:#f5f9ff}
+  .mhead{display:flex; align-items:baseline; gap:8px}
+  .mi{flex:0 0 auto; width:18px; font-size:11px; color:var(--ink3); font-variant-numeric:tabular-nums}
+  .mname{flex:1; min-width:0; font-size:13.5px; font-weight:600; line-height:1.4}
+  .mtot{flex:0 0 auto; font-size:15px; font-weight:700; color:var(--brand); font-variant-numeric:tabular-nums}
+  .mtot small{font-size:10.5px; font-weight:500; color:var(--ink2); margin-left:1px}
+  .mbadge{display:inline-block; font-size:10px; font-weight:600; color:#1d4ed8; background:#dbeafe; padding:0 6px; border-radius:999px; margin-left:5px; vertical-align:1.5px; white-space:nowrap}
+  .msub{font-size:11.5px; color:var(--ink2); margin:4px 0 0 26px; line-height:1.5}
+  .mtypes{font-size:11.5px; color:var(--ink2); margin:2px 0 0 26px; line-height:1.55}
+  .mbar{height:5px; background:#eef2f6; border-radius:3px; overflow:hidden; margin:7px 0 0 26px}
+  .mbar i{display:block; height:100%; background:linear-gradient(90deg,#3b82f6,#1e3a8a); border-radius:3px}
+  .mfoot{display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--ink2); margin:2px 2px 0; padding-top:8px; border-top:1px dashed var(--line)}
+  .mfoot b{color:var(--ink); font-size:13.5px; font-variant-numeric:tabular-nums}
+
   @media (max-width:860px){
     .kpis{grid-template-columns:repeat(2,1fr); gap:10px}
     .rank{grid-template-columns:126px 1fr}
@@ -258,10 +293,41 @@
     .kpi .v{font-size:19px}
     .rank{grid-template-columns:96px 1fr}
   }
+  /* 手机端：多界面 + 底部导航 + 卡片列表 */
+  @media (max-width:640px){
+    html{scroll-behavior:auto}
+    header{padding:16px 0 14px}
+    header h1{font-size:17px; margin:0; letter-spacing:0}
+    .tagline, header p{display:none}
+    main{padding:12px 0 6px}
+    body{padding-bottom:76px}
+    .nav{
+      position:fixed; left:0; right:0; bottom:0; z-index:60; margin:0;
+      display:grid; grid-template-columns:repeat(4,1fr); gap:2px; flex-wrap:nowrap;
+      background:rgba(255,255,255,.97); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+      border-top:1px solid var(--line); border-radius:0;
+      padding:5px 6px calc(5px + env(safe-area-inset-bottom));
+      box-shadow:0 -6px 18px rgba(15,23,42,.09);
+    }
+    .nav-btn{flex-direction:column; justify-content:center; gap:2px; border:0; background:transparent; border-radius:10px; padding:5px 0 4px; font-size:11px; font-weight:500; min-height:50px; color:var(--ink2)}
+    .nav-btn.on{background:#eff6ff; color:#1d4ed8; font-weight:700}
+    .nav-btn .ico, .nav-btn .ico svg{width:20px; height:20px}
+    .home-lead{display:block; font-size:12px; color:var(--ink2); background:#fff; border:1px solid var(--line); border-radius:10px; padding:9px 12px; margin-bottom:12px; line-height:1.6}
+    .quick{grid-template-columns:1fr; gap:8px; margin-bottom:14px}
+    .quick-btn{padding:11px 13px; font-size:13px}
+    .kpis{margin-bottom:14px}
+    .scroll-hint{display:none !important}
+    .d-only{display:none !important}
+    .m-only{display:block}
+    .m-list.m-only{display:flex}
+    .round{margin-bottom:0}
+    .fp-head{margin-bottom:8px}
+    .notes{padding-bottom:2px}
+  }
   @media print{
     body{background:#fff}
-    .tabs{display:none}
-    .scroll-hint{display:none !important}
+    .tabs,.nav,.quick{display:none}
+    .screen{display:block !important}
     .year-panel{display:block !important; page-break-inside:avoid}
     .card{box-shadow:none}
   }
@@ -277,9 +343,19 @@
 </header>
 
 <main class="wrap">
-  <section class="kpis" id="kpis"></section>
+  <nav class="nav" id="nav" aria-label="页面切换">
+    <button class="nav-btn on" type="button" data-screen="home" aria-current="page"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span><span>概览</span></button>
+    <button class="nav-btn" type="button" data-screen="year"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span>年度明细</span></button>
+    <button class="nav-btn" type="button" data-screen="firm"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6 4V9l6 4V4h6v17z"/><path d="M3 21h18"/></svg></span><span>厂家查询</span></button>
+    <button class="nav-btn" type="button" data-screen="about"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></svg></span><span>说明</span></button>
+  </nav>
 
-  <section class="card">
+  <!-- 界面 1：概览 -->
+  <section class="screen active" data-screen="home" id="s-home">
+    <div class="home-lead">数据截至 2026‑12‑16。点柱状图里的年份可直接进入「年度明细」；底部四个标签可切换界面。</div>
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
     <div class="card-h">
       <h2>历年招标量：每年两次招标的中标辆数</h2>
       <span class="sub">单位：辆 · 柱高＝该标次中标总量 · <b style="color:#1d4ed8">点击任一年份查看当年全部中标明细 ↓</b></span>
@@ -291,34 +367,44 @@
       <span><i class="lg-t"></i>仅检索到总量（无逐家明细）</span>
       <span><i class="lg-m"></i>未检索到明细</span>
     </div>
+    </section>
+
+    <div class="quick">
+      <button class="quick-btn" type="button" data-go="year"><span>按年度看明细<small>选择 2016–2026 任一年份，查看当年两次招标全部中标单位</small></span><span class="arr">›</span></button>
+      <button class="quick-btn" type="button" data-go="firm"><span>按厂家查中标<small>选择单位，查看该单位逐年中标数量、包号与份额</small></span><span class="arr">›</span></button>
+      <button class="quick-btn" type="button" data-go="about"><span>数据口径与缺口<small>引用数字前请先阅读统计口径、缺口与来源</small></span><span class="arr">›</span></button>
+    </div>
   </section>
 
-  <section class="card" id="detailCard">
+  <!-- 界面 2：年度明细 -->
+  <section class="card screen" data-screen="year" id="detailCard">
     <div class="card-h">
-      <h2>年度明细：每标次的中标数量与中标单位</h2>
-      <span class="sub">点击年份切换，或点击中标单位名称查看该单位逐年明细</span>
+      <h2>年度明细：每标次中标数量与中标单位</h2>
+      <span class="sub">点年份标签切换；点中标单位名称查该单位逐年明细</span>
     </div>
     <div class="tabs" id="tabs"></div>
-    <div class="scroll-hint">← 左右滑动表格查看完整列 →</div>
     <div id="panels"></div>
   </section>
 
-  <section class="card" id="firmCard">
+  <!-- 界面 3：厂家查询 -->
+  <section class="card screen" data-screen="firm" id="firmCard">
     <div class="card-h">
       <h2>按中标单位查询</h2>
-      <span class="sub">点击单位名称或下方标签，查看该单位逐年中标明细；仅统计有逐家明细的 11 个标次（合计 28,589 辆）</span>
+      <span class="sub">点单位标签切换；仅统计有逐家明细的 11 个标次（合计 28,589 辆）</span>
     </div>
+    <div class="chips" id="chips"></div>
+    <div id="firmPanel"></div>
+
+    <div class="divider"></div>
+    <div class="block-title">累计承接量排名（点击单位切换）</div>
     <div class="rank" id="rank"></div>
     <div class="rank-cap">
       注：按企业主体归并——「中车四方车辆有限公司」与「青岛中车四方轨道车辆有限公司」为同一主体不同时期名称；「沈阳轨道车辆有限公司」「中国铁路沈阳局集团有限公司沈阳客车厂 / 沈阳轨道客车厂」为同一主体；「柳州机车车辆厂」与「柳州机车车辆有限公司」为同一主体。原始名称在各年度明细表中按公示原文保留。
     </div>
-
-    <div class="divider"></div>
-    <div class="chips" id="chips"></div>
-    <div id="firmPanel"></div>
   </section>
 
-  <section class="card">
+  <!-- 界面 4：说明 -->
+  <section class="card screen" data-screen="about" id="aboutCard">
     <div class="card-h">
       <h2>数据口径、缺口与来源</h2>
       <span class="sub">请先阅读口径再引用数字</span>
@@ -713,11 +799,13 @@ function renderBlock(b){
   var bTotal = blockTotal(b);
   var html = '';
   if(b.title) html += '<div class="block-title">'+b.title+'</div>';
-  html += '<div class="table-wrap"><table><thead><tr><th>序</th><th>中标人</th><th>中标包号</th>';
+  var maxV = -1; b.rows.forEach(function(r){ maxV = Math.max(maxV, rowSum(r)); });
+
+  /* 桌面端：表格 */
+  html += '<div class="d-only"><div class="table-wrap"><table><thead><tr><th>序</th><th>中标人</th><th>中标包号</th>';
   b.cols.forEach(function(c){ html += '<th>'+c+'</th>'; });
   if(multi) html += '<th>合计</th>';
   html += '<th>占标段比例</th></tr></thead><tbody>';
-  var maxV = -1; b.rows.forEach(function(r){ maxV = Math.max(maxV, rowSum(r)); });
   b.rows.forEach(function(r, idx){
     var sum = rowSum(r);
     html += '<tr'+(sum===maxV?' class="top"':'')+'><td>'+(idx+1)+'</td><td>'+firmLink(r[0])+'</td><td>'+(r[1]?r[1]:'—')+'</td>';
@@ -734,7 +822,25 @@ function renderBlock(b){
     html += '<td>'+fmt(colSum)+'</td>';
   }
   if(multi) html += '<td>'+fmt(bTotal)+'</td>';
-  html += '<td>100%</td></tr></tfoot></table></div>';
+  html += '<td>100%</td></tr></tfoot></table></div></div>';
+
+  /* 手机端：卡片列表（无需横向滑动） */
+  html += '<div class="m-only m-list">';
+  b.rows.forEach(function(r, idx){
+    var sum = rowSum(r), pct = bTotal ? sum/bTotal*100 : 0, isTop = (sum===maxV);
+    var types = [];
+    if(multi){
+      b.cols.forEach(function(c, i){ var v = r[2+i] || 0; if(v>0) types.push(c+' '+fmt(v)); });
+    }
+    html += '<div class="mrow'+(isTop?' top':'')+'">'
+         +  '<div class="mhead"><span class="mi">'+(idx+1)+'</span><span class="mname">'+firmLink(r[0])+(isTop?'<span class="mbadge">最高</span>':'')+'</span><span class="mtot">'+fmt(sum)+'<small>辆</small></span></div>'
+         +  '<div class="msub">包号 '+(r[1]?r[1]:'—')+' · 占标段 '+pct.toFixed(1)+'%</div>'
+         +  (types.length ? '<div class="mtypes">'+types.join(' · ')+'</div>' : '')
+         +  '<div class="mbar"><i style="width:'+pct.toFixed(1)+'%"></i></div>'
+         +  '</div>';
+  });
+  html += '<div class="mfoot"><span>合计（'+(b.title?segLabel(b):'全标段')+'）</span><b>'+fmt(bTotal)+' 辆</b></div>';
+  html += '</div>';
   return html;
 }
 function renderRound(rd, year){
@@ -771,8 +877,27 @@ function scrollToCard(id){
   var el = document.getElementById(id);
   if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'start'});
 }
+var SCREENS = ['home','year','firm','about'];
+function showScreen(name, opts){
+  opts = opts || {};
+  if(SCREENS.indexOf(name) < 0) name = 'home';
+  document.querySelectorAll('.screen').forEach(function(s){
+    s.classList.toggle('active', s.getAttribute('data-screen') === name);
+  });
+  document.querySelectorAll('#nav .nav-btn').forEach(function(b){
+    var on = (b.getAttribute('data-screen') === name);
+    b.classList.toggle('on', on);
+    if(on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  if(opts.hash !== false) setHash('#' + name);
+  if(!opts.keepScroll){
+    try{ window.scrollTo({top:0, behavior:'auto'}); }catch(e){ window.scrollTo(0, 0); }
+  }
+  return name;
+}
 function goYear(y, opts){
   opts = opts || {};
+  if(!opts.keepScreen) showScreen('year', {hash:false, keepScroll:true});
   var target = null;
   document.querySelectorAll('#tabs .tab').forEach(function(t){
     var on = (t.getAttribute('data-y') === String(y));
@@ -829,6 +954,19 @@ function renderFirmPanel(idx){
          + '<td>' + (o.r[1] || '—') + '</td><td>' + detailText(o.block, o.r) + '</td>'
          + '<td><b>' + fmt(o.v) + '</b></td><td>' + shareCell(o.v, blockTotal(o.block)) + '</td></tr>';
   }).join('');
+  var cards = rows.map(function(o, i){
+    var bt = blockTotal(o.block), pct = bt ? o.v / bt * 100 : 0;
+    var types = [];
+    if(o.block.cols.length > 1){
+      o.block.cols.forEach(function(c, k){ var v = o.r[2+k] || 0; if(v > 0) types.push(c + ' ' + fmt(v)); });
+    }
+    return '<div class="mrow">'
+         + '<div class="mhead"><span class="mi">' + (i+1) + '</span><span class="mname">' + o.year + ' 年 · ' + SEQ_NAME[o.seq] + '</span><span class="mtot">' + fmt(o.v) + '<small>辆</small></span></div>'
+         + '<div class="msub">' + segLabel(o.block) + ' · 包 ' + (o.r[1] || '—') + ' · 占标段 ' + pct.toFixed(1) + '%</div>'
+         + (types.length ? '<div class="mtypes">' + types.join(' · ') + '</div>' : '')
+         + '<div class="mbar"><i style="width:' + pct.toFixed(1) + '%"></i></div>'
+         + '</div>';
+  }).join('');
   var bestStat = best
     ? '<div class="fp-stat"><div class="k">单次最高中标</div><div class="v">' + fmt(best.v) + '<small>辆 · ' + best.year + ' ' + SEQ_NAME[best.seq] + '</small></div></div>'
     : '';
@@ -840,13 +978,15 @@ function renderFirmPanel(idx){
        +   bestStat
        + '</div>'
        + '<div class="fp-chart">' + cols + '</div><div class="fp-x">' + xlab + '</div>'
-       + '<div class="scroll-hint">← 左右滑动表格查看完整列 →</div>'
-       + '<div class="table-wrap"><table class="ftable"><thead><tr><th>年度</th><th>标次</th><th>标段</th><th>中标包号</th><th>分车型数量</th><th>合计（辆）</th><th>占标段比例</th></tr></thead><tbody>' + trs + '</tbody></table></div>'
+       + '<div class="d-only"><div class="scroll-hint">← 左右滑动表格查看完整列 →</div>'
+       + '<div class="table-wrap"><table class="ftable"><thead><tr><th>年度</th><th>标次</th><th>标段</th><th>中标包号</th><th>分车型数量</th><th>合计（辆）</th><th>占标段比例</th></tr></thead><tbody>' + trs + '</tbody></table></div></div>'
+       + '<div class="m-only m-list">' + cards + '</div>'
        + '<div class="fp-note">仅统计有逐家明细的 11 个标次；2016 年第二次、2017 年第一次仅有总量（无逐家明细），2016 年第一次、2017 年第二次、2018 年第一次、2020 年第二次、2021 年第一次、2022 年第一/二次、2023 年第一/二次未检索到公开明细，均未计入。</div>';
 }
 function showFirm(idx, opts){
   opts = opts || {};
   if(!FIRMS[idx]) idx = 0;
+  if(!opts.keepScreen) showScreen('firm', {hash:false, keepScroll:true});
   document.getElementById('firmPanel').innerHTML = renderFirmPanel(idx);
   document.querySelectorAll('#chips .chip').forEach(function(c){
     c.classList.toggle('on', +c.getAttribute('data-firm') === idx);
@@ -891,6 +1031,13 @@ function showFirm(idx, opts){
   document.getElementById('rank').innerHTML = rankHtml;
 
   // 事件绑定
+  document.getElementById('nav').addEventListener('click', function(e){
+    var btn = e.target.closest('.nav-btn'); if(!btn) return;
+    showScreen(btn.getAttribute('data-screen'));
+  });
+  document.querySelectorAll('.quick-btn[data-go]').forEach(function(b){
+    b.addEventListener('click', function(){ showScreen(b.getAttribute('data-go')); });
+  });
   document.getElementById('tabs').addEventListener('click', function(e){
     var btn = e.target.closest('.tab'); if(!btn) return;
     goYear(+btn.getAttribute('data-y'), {scroll:false});
@@ -917,14 +1064,16 @@ function showFirm(idx, opts){
   });
 
   // 初始状态与 URL hash 定位（#year-2025 / #firm-3 可直接分享）
-  goYear(2016, {hash:false});
-  showFirm(0, {hash:false});
+  goYear(2016, {hash:false, keepScreen:true});
+  showFirm(0, {hash:false, keepScreen:true});
   function applyHash(){
     var h = location.hash || '';
+    if(!h || h === '#' || h === '#home'){ showScreen('home', {hash:false, keepScroll:true}); return; }
+    if(h === '#year' || h === '#firm' || h === '#about'){ showScreen(h.slice(1), {hash:false, keepScroll:true}); return; }
     var mY = h.match(/^#year-(\d{4})$/);
-    if(mY && YEARS.some(function(Y){ return Y.y === +mY[1]; })){ goYear(+mY[1], {hash:false, scroll:true}); return; }
+    if(mY && YEARS.some(function(Y){ return Y.y === +mY[1]; })){ goYear(+mY[1], {hash:false}); return; }
     var mF = h.match(/^#firm-(\d+)$/);
-    if(mF && FIRMS[+mF[1]]){ showFirm(+mF[1], {hash:false, scroll:true}); }
+    if(mF && FIRMS[+mF[1]]){ showFirm(+mF[1], {hash:false}); }
   }
   setTimeout(applyHash, 0);
   window.addEventListener('hashchange', function(){ if(HASH_LOCK) return; applyHash(); });
