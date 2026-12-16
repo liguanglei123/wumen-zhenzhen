@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>铁路客车厂修招标中标情况（2016–2026）</title>
+<title>铁路客车厂修招标中标情况（2024–2026）</title>
 <style>
   :root{
     --bg:#f3f5f8; --card:#ffffff; --ink:#0f172a; --ink2:#475569; --ink3:#94a3b8;
@@ -337,8 +337,8 @@
 <header>
   <div class="wrap">
     <span class="tagline">国铁集团统一招标 · 客车厂修（A4/A5修）</span>
-    <h1>铁路客车厂修招标与中标情况（2016–2026）</h1>
-    <p>按年度、按标次（第一次／第二次）整理国铁集团（原中国铁路总公司）统一组织的铁路客车厂修招标数量与中标结果；金额未披露，仅呈现辆数与包号区间。数据截至 2026‑12‑16。</p>
+    <h1>铁路客车厂修招标与中标情况（2024–2026）</h1>
+    <p>按年度、按标次（第一次／第二次）整理国铁集团统一组织的铁路客车厂修招标数量与中标结果；仅收录 2024 年及以后年度（2024–2026 共 3 个年度、6 个标次）。金额未披露，仅呈现辆数与包号区间。数据截至 2026‑12‑16。</p>
   </div>
 </header>
 
@@ -352,25 +352,24 @@
 
   <!-- 界面 1：概览 -->
   <section class="screen active" data-screen="home" id="s-home">
-    <div class="home-lead">数据截至 2026‑12‑16。点柱状图里的年份可直接进入「年度明细」；底部四个标签可切换界面。</div>
+    <div class="home-lead">数据截至 2026‑12‑16，仅收录 2024–2026 年。点柱状图里的年份可直接进入「年度明细」；底部四个标签可切换界面。</div>
     <section class="kpis" id="kpis"></section>
 
     <section class="card">
     <div class="card-h">
-      <h2>历年招标量：每年两次招标的中标辆数</h2>
+      <h2>2024–2026 年招标量：每年两次招标的中标辆数</h2>
       <span class="sub">单位：辆 · 柱高＝该标次中标总量 · <b style="color:#1d4ed8">点击任一年份查看当年全部中标明细 ↓</b></span>
     </div>
     <div id="yearChart"></div>
     <div class="legend">
-      <span><i class="lg-1"></i>第一次招标（有逐家明细）</span>
-      <span><i class="lg-2"></i>第二次招标（有逐家明细）</span>
-      <span><i class="lg-t"></i>仅检索到总量（无逐家明细）</span>
-      <span><i class="lg-m"></i>未检索到明细</span>
+      <span><i class="lg-1"></i>第一次招标</span>
+      <span><i class="lg-2"></i>第二次招标</span>
+      <span>六个标次均有逐家明细，合计 13,667 辆</span>
     </div>
     </section>
 
     <div class="quick">
-      <button class="quick-btn" type="button" data-go="year"><span>按年度看明细<small>选择 2016–2026 任一年份，查看当年两次招标全部中标单位</small></span><span class="arr">›</span></button>
+      <button class="quick-btn" type="button" data-go="year"><span>按年度看明细<small>选择 2024–2026 任一年份，查看当年两次招标全部中标单位</small></span><span class="arr">›</span></button>
       <button class="quick-btn" type="button" data-go="firm"><span>按厂家查中标<small>选择单位，查看该单位逐年中标数量、包号与份额</small></span><span class="arr">›</span></button>
       <button class="quick-btn" type="button" data-go="about"><span>数据口径与缺口<small>引用数字前请先阅读统计口径、缺口与来源</small></span><span class="arr">›</span></button>
     </div>
@@ -390,7 +389,7 @@
   <section class="card screen" data-screen="firm" id="firmCard">
     <div class="card-h">
       <h2>按中标单位查询</h2>
-      <span class="sub">点单位标签切换；仅统计有逐家明细的 11 个标次（合计 28,589 辆）</span>
+      <span class="sub">点单位标签切换；2024–2026 年 6 个标次均有逐家明细（合计 13,667 辆）</span>
     </div>
     <div class="chips" id="chips"></div>
     <div id="firmPanel"></div>
@@ -412,6 +411,7 @@
     <div class="notes">
       <h3>一、统计口径</h3>
       <ol>
+        <li>本页仅收录 2024 年及以后年度：2024、2025、2026 三个年度共 6 个标次（每年第一次、第二次），6 个标次均已取得逐家中标明细。</li>
         <li>统计对象为招标项目名称带「20XX年铁路客车厂修第X次招标项目」的国铁集团统一招标，标的为「符合入厂厂修（A4、A5）条件的铁路客车」，按辆计；不含各铁路局、合资铁路公司、邮政等自行组织的单独厂修采购。</li>
         <li>年度以招标项目名称年份为准。第一次招标通常在上一年 11–12 月发布中标公示、年内开标；第二次招标通常在当年 6–7 月公示。</li>
         <li>中标金额在历年公示中均为「***」未披露，因此本页不含金额数据。</li>
@@ -421,16 +421,12 @@
       <h3>二、覆盖情况</h3>
       <div class="gap-grid">
         <div class="gap-box">
-          <div class="t">有完整逐家明细：11 个标次</div>
-          <div class="d">2018 年第二次、2019 年第一次／第二次、2020 年第一次、2021 年第二次、2024 年第一次／第二次、2025 年第一次／第二次、2026 年第一次／第二次。</div>
+          <div class="t">有完整逐家明细：6 个标次（13,667 辆）</div>
+          <div class="d">2024 年第一次（2,619 辆）、2024 年第二次（1,494 辆）、2025 年第一次（2,829 辆）、2025 年第二次（1,835 辆）、2026 年第一次（2,905 辆）、2026 年第二次（1,985 辆）。</div>
         </div>
         <div class="gap-box">
-          <div class="t">仅有总量、无逐家明细：2 个标次</div>
-          <div class="d">2016 年第二次（1,977 辆）、2017 年第一次（2,546 辆，报道称中车系企业占约 70%）。</div>
-        </div>
-        <div class="gap-box">
-          <div class="t">未检索到公开明细：9 个标次</div>
-          <div class="d">2016 年第一次、2017 年第二次、2018 年第一次、2020 年第二次、2021 年第一次、2022 年第一次／第二次、2023 年第一次／第二次。国铁采购平台历史公示多已下线或未被公开索引收录。</div>
+          <div class="t">标次数量</div>
+          <div class="d">3 个年度 × 每年两次招标 ＝ 6 个标次；有逐家明细 6 个，仅有总量 0 个，未检索到 0 个。</div>
         </div>
         <div class="gap-box">
           <div class="t">引用提示</div>
@@ -440,13 +436,6 @@
 
       <h3>三、主要来源（公开中标候选人公示及行业媒体转载）</h3>
       <div class="srcs">
-        <span>2016 年第二次总量：<span>轨道世界（含货车 28,977 辆同批公布）</span></span>
-        <span>2017 年第一次总量：<span>行业研究报道（中车系 2,546 辆）</span></span>
-        <span>2018 年第二次：<a href="https://www.sohu.com/a/239727423_180330" target="_blank" rel="noopener">搜狐·轨道世界 2018‑07‑06</a></span>
-        <span>2019 年第一次：<a href="https://www.163.com/dy/article/E3J884H30511T04N.html" target="_blank" rel="noopener">网易·轨道世界 2018‑12‑21</a></span>
-        <span>2019 年第二次：<a href="https://k.sina.com.cn/article_1002429827_3bbfdd8301900k0zi.html" target="_blank" rel="noopener">新浪 2019</a></span>
-        <span>2020 年第一次：<a href="https://www.163.com/dy/article/F0T1RG7C0511T04N.html" target="_blank" rel="noopener">网易 2019‑12‑20</a></span>
-        <span>2021 年第二次：<span>国铁物资有限公司公示 2021‑06‑30（轨道世界转载）</span></span>
         <span>2024 年第一次：<a href="https://m.yfbzb.com/inviteBid/detail/20231121_388335581.html" target="_blank" rel="noopener">乙方宝 2023‑11‑21</a></span>
         <span>2024 年第二次：<span>公示 2024‑07‑01（招标编号 2024TKDXZB‑02）</span></span>
         <span>2025 年第一次：<span>公示 2025‑01‑03（招标编号 2025TKDXZB‑01）</span></span>
@@ -463,100 +452,6 @@
 /* ============ 数据 ============ */
 /* rows: [中标人, 中标包号, ...各列数量]；cols 为列名，数量合计由行内数字相加 */
 var YEARS = [
-  { y:2016, rounds:[
-    { seq:1, status:'none' },
-    { seq:2, status:'total', total:1977,
-      note:'公开报道：2016 年铁路客车厂修第二次招标，符合入厂厂修条件的铁路客车 1,977 辆（与 27,000 辆货车厂修同批公布）；未检索到逐家中标明细。' }
-  ]},
-  { y:2017, rounds:[
-    { seq:1, status:'total', total:2546,
-      note:'行业研究报道：2017 年第一次铁路客车厂修招标，中车下属企业中标 2,546 辆、约占 70%；未检索到逐家名单与包号。' },
-    { seq:2, status:'none' }
-  ]},
-  { y:2018, rounds:[
-    { seq:1, status:'none', note:'公示期为 2017‑12‑18 至 12‑20，公开索引中未获取到数量明细。' },
-    { seq:2, status:'detail', code:'2018TKDXZB-02', total:2596,
-      note:'评标结果公示期 2018‑07‑06 至 07‑09；标的：符合入厂厂修条件的铁路客车 2,596 辆。',
-      blocks:[{ cols:['中标数量（辆）'], rows:[
-        ['长春中车轨道车辆有限公司','1-407',407],
-        ['中车四方车辆有限公司','408-705',298],
-        ['中车南京浦镇车辆有限公司','706-951',246],
-        ['中车唐山机车车辆有限公司','952-1274',323],
-        ['中车成都机车车辆有限公司','1275-1636',362],
-        ['柳州机车车辆厂','1637-2021',385],
-        ['中车西安车辆有限公司','2022-2214',193],
-        ['中国铁路沈阳局集团有限公司沈阳客车厂','2215-2421',207],
-        ['广州铁道车辆有限公司','2422-2596',175]
-      ]}]}
-  ]},
-  { y:2019, rounds:[
-    { seq:1, status:'detail', code:'2019TKDXZB-01', total:4008,
-      note:'评标结果公示期 2018‑12‑21 至 12‑24；标的：符合入厂厂修条件的铁路客车 4,008 辆。',
-      blocks:[{ cols:['中标数量（辆）'], rows:[
-        ['长春中车轨道车辆有限公司','1-591',591],
-        ['中车四方车辆有限公司','592-1130',539],
-        ['中车南京浦镇车辆有限公司','1131-1480',350],
-        ['中车唐山机车车辆有限公司','1481-1901',421],
-        ['中车成都机车车辆有限公司','1902-2448',547],
-        ['柳州机车车辆有限公司','2449-3105',657],
-        ['中车西安车辆有限公司','3106-3436',331],
-        ['中国铁路沈阳局集团公司沈阳客车厂','3437-3735',299],
-        ['广州铁道车辆有限公司','3736-4008',273]
-      ]}]},
-    { seq:2, status:'detail', code:'2019TKDXZB-02', total:2515,
-      note:'评标结果公示 2019 年；标的：符合入厂厂修条件的铁路客车 2,515 辆。',
-      blocks:[{ cols:['中标数量（辆）'], rows:[
-        ['长春中车轨道车辆有限公司','1-384',384],
-        ['中车四方车辆有限公司','385-696',312],
-        ['中车南京浦镇车辆有限公司','697-970',274],
-        ['中车唐山机车车辆有限公司','971-1267',297],
-        ['中车成都机车车辆有限公司','1268-1574',307],
-        ['柳州机车车辆有限公司','1575-1923',349],
-        ['中车西安车辆有限公司','1924-2122',199],
-        ['沈阳轨道车辆有限公司','2123-2321',199],
-        ['广州铁道车辆有限公司','2322-2515',194]
-      ]}]}
-  ]},
-  { y:2020, rounds:[
-    { seq:1, status:'detail', code:'2020TKDXZB-01', total:4066,
-      note:'评标结果公示期 2019‑12‑20 至 12‑23；公示仅列中标数量，未列中标包号。',
-      blocks:[{ cols:['中标数量（辆）'], rows:[
-        ['长春中车轨道车辆有限公司',null,627],
-        ['中车四方车辆有限公司',null,447],
-        ['中车南京浦镇车辆有限公司',null,426],
-        ['中车唐山机车车辆有限公司',null,475],
-        ['中车成都机车车辆有限公司',null,566],
-        ['柳州机车车辆有限公司',null,669],
-        ['中车西安车辆有限公司',null,218],
-        ['沈阳轨道车辆有限公司',null,288],
-        ['广州铁道车辆有限公司',null,350]
-      ]}]},
-    { seq:2, status:'none' }
-  ]},
-  { y:2021, rounds:[
-    { seq:1, status:'none' },
-    { seq:2, status:'detail', code:'2021TKDXZB-02', total:1737,
-      note:'中标候选人公示 2021‑06‑30 至 07‑04；招标编号 2021TKDXZB‑02；投标人中标数量合计 1,737 辆。',
-      blocks:[{ cols:['中标数量（辆）'], rows:[
-        ['长春中车轨道车辆有限公司','1-249',249],
-        ['中车四方车辆有限公司','250-484',235],
-        ['中车南京浦镇车辆有限公司','485-639',155],
-        ['中车唐山机车车辆有限公司','640-838',199],
-        ['中车成都机车车辆有限公司','839-1082',244],
-        ['柳州机车车辆有限公司','1083-1361',279],
-        ['中车西安车辆有限公司','1362-1488',127],
-        ['沈阳轨道车辆有限公司','1489-1615',127],
-        ['广州铁道车辆有限公司','1616-1737',122]
-      ]}]}
-  ]},
-  { y:2022, rounds:[
-    { seq:1, status:'none', note:'确认存在《2022 年铁路客车厂修第一次招标项目》中标候选人公示（2021‑12‑30 发布），正文未被公开索引收录。' },
-    { seq:2, status:'none', note:'检索到 2022‑07‑08 至 07‑11 的评标结果公示线索，但未获取到逐家数量。' }
-  ]},
-  { y:2023, rounds:[
-    { seq:1, status:'none' },
-    { seq:2, status:'none' }
-  ]},
   { y:2024, rounds:[
     { seq:1, status:'detail', total:2619,
       note:'中标候选人公示 2023‑11‑21 至 11‑24；分两个标段：第 1 标段按速度级（160/140/120 km/h）分包，第 2 标段按 25G/25T 车型分包。',
@@ -715,17 +610,17 @@ function firmLink(orig){
 
 /* ============ KPI ============ */
 (function(){
-  var detailRounds=0, knownRounds=0, noneRounds=0, detailVehicles=0, totalOnly=0;
+  var detailRounds=0, knownRounds=0, noneRounds=0, detailVehicles=0, totalOnly=0, best=null;
   YEARS.forEach(function(Y){ Y.rounds.forEach(function(rd){
-    if(rd.status==='detail'){ detailRounds++; detailVehicles += roundTotal(rd); }
+    if(rd.status==='detail'){ detailRounds++; var t = roundTotal(rd); detailVehicles += t; if(!best || t > best.v) best = {v:t, y:Y.y, seq:rd.seq}; }
     else if(rd.status==='total'){ knownRounds++; totalOnly += rd.total; }
     else noneRounds++;
   });});
   var html = ''
-   + '<div class="kpi"><div class="k">统计年度</div><div class="v">11<small>年（2016–2026）</small></div><div class="n">共 22 个标次（每年两次）</div></div>'
+   + '<div class="kpi"><div class="k">统计年度</div><div class="v">' + YEARS.length + '<small>年（' + YEARS[0].y + '–' + YEARS[YEARS.length-1].y + '）</small></div><div class="n">共 ' + (detailRounds + knownRounds + noneRounds) + ' 个标次（每年两次）</div></div>'
    + '<div class="kpi"><div class="k">有逐家明细的标次</div><div class="v">' + detailRounds + '<small>个</small></div><div class="n">中标合计 ' + fmt(detailVehicles) + ' 辆</div></div>'
-   + '<div class="kpi"><div class="k">仅检索到总量的标次</div><div class="v">' + knownRounds + '<small>个</small></div><div class="n">合计 ' + fmt(totalOnly) + ' 辆</div></div>'
-   + '<div class="kpi"><div class="k">未检索到明细的标次</div><div class="v">' + noneRounds + '<small>个</small></div><div class="n">集中在 2016–2018、2020–2023 年</div></div>';
+   + '<div class="kpi"><div class="k">单次最高中标</div><div class="v">' + fmt(best.v) + '<small>辆</small></div><div class="n">' + best.y + ' 年' + SEQ_NAME[best.seq] + '</div></div>'
+   + '<div class="kpi"><div class="k">涉及中标单位</div><div class="v">' + FIRMS.length + '<small>家</small></div><div class="n">按企业主体归并统计</div></div>';
   document.getElementById('kpis').innerHTML = html;
 })();
 
@@ -735,7 +630,10 @@ function drawYearChart(){
   var W = mobile ? 360 : 1120, H = mobile ? 344 : 400;
   var padL = mobile ? 36 : 58, padR = mobile ? 6 : 22, padT = mobile ? 34 : 30, padB = mobile ? 38 : 48;
   var plotW = W - padL - padR, plotH = H - padT - padB;
-  var yMax = 4500, ticks = [0, 1000, 2000, 3000, 4000];
+  var maxV = 0;
+  YEARS.forEach(function(Y){ Y.rounds.forEach(function(rd){ var v = roundTotal(rd); if(v && v > maxV) maxV = v; }); });
+  var step = 1000, yMax = Math.max(step, Math.ceil((maxV + 1) / step) * step), ticks = [];
+  for(var tv = 0; tv <= yMax; tv += step) ticks.push(tv);
   var n = YEARS.length, gw = plotW / n;
   var bw = mobile ? 11 : 26, gap = mobile ? 3 : 8;
   var tickF = mobile ? 9.5 : 11.5, yearF = mobile ? 11 : 13, valF = mobile ? 9 : 11.5;
@@ -981,7 +879,7 @@ function renderFirmPanel(idx){
        + '<div class="d-only"><div class="scroll-hint">← 左右滑动表格查看完整列 →</div>'
        + '<div class="table-wrap"><table class="ftable"><thead><tr><th>年度</th><th>标次</th><th>标段</th><th>中标包号</th><th>分车型数量</th><th>合计（辆）</th><th>占标段比例</th></tr></thead><tbody>' + trs + '</tbody></table></div></div>'
        + '<div class="m-only m-list">' + cards + '</div>'
-       + '<div class="fp-note">仅统计有逐家明细的 11 个标次；2016 年第二次、2017 年第一次仅有总量（无逐家明细），2016 年第一次、2017 年第二次、2018 年第一次、2020 年第二次、2021 年第一次、2022 年第一/二次、2023 年第一/二次未检索到公开明细，均未计入。</div>';
+       + '<div class="fp-note">仅统计有逐家明细的标次；本页收录的 2024–2026 年 6 个标次均有逐家明细，全部计入。</div>';
 }
 function showFirm(idx, opts){
   opts = opts || {};
@@ -1064,7 +962,7 @@ function showFirm(idx, opts){
   });
 
   // 初始状态与 URL hash 定位（#year-2025 / #firm-3 可直接分享）
-  goYear(2016, {hash:false, keepScreen:true});
+  goYear(2024, {hash:false, keepScreen:true});
   showFirm(0, {hash:false, keepScreen:true});
   function applyHash(){
     var h = location.hash || '';
