@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b1f4b">
-<title>青岛中车四方 · 铁路客车厂修中标分析（2024–2026）</title>
+<title>青岛中车四方 · 铁路客车厂修招标与中标分析（2024–2026）</title>
 <style>
   :root{
     --bg:#f1f4f9; --card:#ffffff; --ink:#0b1a33; --ink2:#475569; --ink3:#7e8da3;
@@ -74,8 +74,9 @@
   .kpi.k2 .v{color:#1d4ed8}
   .kpi.k3 .v{color:#a4540c}
   .kpi.k4 .v{color:#0f766e}
-  .kpi .v small{font-size:11.5px; font-weight:500; color:var(--ink2); margin-left:4px; letter-spacing:0}
+  .kpi .v small{font-size:11.5px; font-weight:500; color:var(--ink2); margin-left:4px; letter-spacing:0; white-space:nowrap}
   .kpi .n{font-size:11.5px; color:var(--ink3); margin-top:4px; line-height:1.55}
+  .nw{white-space:nowrap}
   .kpi .n b{color:var(--ink2); font-weight:600}
   .kpi .n b.up{color:var(--teal)}
   .kspark{display:flex; align-items:flex-end; gap:4px; height:20px; margin-top:7px}
@@ -304,6 +305,7 @@
   .hhead>div{background:#f5f8fd; color:var(--ink2); font-weight:600; font-size:11.5px; border-bottom:1px solid var(--line)}
   .hfoot>div{background:#f5f8fd; font-weight:700; color:var(--ink); border-bottom:none; border-top:1px solid var(--line)}
   .hfoot>div:first-child{color:var(--ink2)}
+  .hrow.hfoot>div:first-child{white-space:normal; overflow:visible; text-overflow:clip; line-height:1.4}
   .hrow .hcell.hot{color:#fff; font-weight:600}
   .hrow .hcell.hot a{color:#fff}
   .hrow:last-child>div{border-bottom:none}
@@ -429,7 +431,9 @@
   .kpis.six{grid-template-columns:repeat(6,1fr); gap:10px}
   .kpi.kself{background:linear-gradient(160deg,#f5f9ff,#e8f1ff); border-color:#c5dafb}
   .kpi.kself::before{width:4px; background:linear-gradient(180deg,#14306e,#1d4ed8)}
-  .kpi.kself .k{color:#1e3a8a; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  /* 可换行，避免在 6 列窄卡里把「本公司 2026 年中标数量」截成省略号 */
+  .kpi.kself .k{color:#1e3a8a; font-weight:600; white-space:normal; overflow:visible; text-overflow:clip; line-height:1.45}
+  .kpi.kself .k .nw{white-space:nowrap}
   .kpi.kself .k .self-badge{font-size:9.5px; padding:0 5px; margin-right:4px; vertical-align:1px; letter-spacing:0}
   .kpi.kself .v{color:#0b2a6b}
   .kpi.kself .n b{color:#1e3a8a}
@@ -515,9 +519,15 @@
   .view-note b{color:var(--brand); font-weight:700}
 
   /* ============ 响应式 ============ */
+  /* 6 列 KPI 在 861–1140px 过窄（首卡标签会被截断），此区间改用 3 列 × 2 行 */
+  @media (min-width:861px) and (max-width:1140px){
+    .kpis.six{grid-template-columns:repeat(3,1fr); gap:10px}
+  }
   @media (max-width:860px){
     .kpis{grid-template-columns:repeat(2,1fr); gap:10px}
     .kpis.six{grid-template-columns:repeat(2,1fr); gap:10px}
+    /* 结构表表头允许换行，避免窄屏下被裁 */
+    table.ctable th, table.ctable th:nth-child(1), table.ctable th:nth-child(2), table.ctable th:nth-child(3), table.ctable th:nth-child(4), table.ctable th:nth-child(5){white-space:normal; line-height:1.35}
     .sh-grid{grid-template-columns:1fr}
     .rv-grid{grid-template-columns:1fr}
     .quick{grid-template-columns:repeat(2,1fr); gap:10px}
@@ -766,12 +776,12 @@
       </span>
       <span class="brand-txt">
         <span class="brand-name">青岛中车四方轨道车辆有限公司</span>
-        <span class="brand-sub">客车厂修中标数据分析 · 本公司视角看板</span>
+        <span class="brand-sub">客车厂修招标数量与中标数量看板 · 本公司视角</span>
       </span>
     </div>
     <span class="tagline">国铁集团统一招标 · 客车厂修（A4/A5修）</span>
     <h1>铁路客车厂修招标与中标分析（2024–2026）</h1>
-    <p>按年度、按标次（第一次／第二次）整理国铁集团统一组织的铁路客车厂修招标数量与中标结果；仅收录 2024 年及以后年度（2024–2026 共 3 个年度、6 个标次）。金额未披露，仅呈现辆数与包号区间。本页以青岛中车四方轨道车辆有限公司视角整理，数据截至 2026-12-16。</p>
+    <p>按年度、按标次（第一次／第二次）整理国铁集团统一组织的铁路客车厂修招标数量与中标结果；仅收录 2024 年及以后年度（2024–2026 共 3 个年度、6 个标次）。口径：<b>招标数量</b>＝该标次／标段对外发包的客车数量（取公示所列各包数量逐家合计）；<b>中标数量</b>＝各中标单位承接的数量；份额＝中标数量 ÷ 对应招标数量。金额未披露，仅呈现辆数与包号区间。本页以青岛中车四方轨道车辆有限公司视角整理，数据截至 2026-12-16。</p>
     <div class="head-stats" id="headStats"></div>
   </div>
 </header>
@@ -799,28 +809,28 @@
         <span class="sub">前 3 条为本公司视角、其后为行业整体；均由 6 个标次逐家明细动态计算</span>
       </div>
       <div class="insights" id="insights"></div>
-      <div class="insight-note">「本公司」指青岛中车四方轨道车辆有限公司（公示中名称含「四方」的单位均归并至该公司口径，见「说明」）。以上比例按中标辆数计算；份额与集中度均按企业主体归并后的 9 家单位统计。金额未披露，不含各铁路局等自行组织的单独厂修采购。</div>
+      <div class="insight-note">「本公司」指青岛中车四方轨道车辆有限公司（公示中名称含「四方」的单位均归并至该公司口径，见「说明」）。以上比例＝中标数量 ÷ 对应招标数量（如占当年招标数量、占标段招标数量、占三年招标数量）；份额与集中度均按企业主体归并后的 9 家单位、以各单位中标数量统计。金额未披露，不含各铁路局等自行组织的单独厂修采购。</div>
     </section>
 
     <section class="card">
       <div class="card-h">
-        <h2>2024–2026 年招标量：每年两次招标的中标辆数</h2>
-        <span class="sub">单位：辆 · 柱高＝该标次中标总量 · <b>点击任一年份查看当年全部中标明细 ↓</b></span>
+        <h2>2024–2026 年招标数量：每年两次招标各标次的对外发包数量</h2>
+        <span class="sub">单位：辆 · 柱高＝该标次招标数量（逐家数量合计） · <b>点击任一年份查看当年各标次招标数量与全部中标单位 ↓</b></span>
       </div>
       <div id="yearChart"></div>
       <div class="legend">
         <span><i class="lg-1"></i>第一次招标</span>
         <span><i class="lg-2"></i>第二次招标</span>
-        <span><i class="lg-avg"></i>虚线＝6 个标次单次均值 <b id="avgVal"></b></span>
-        <span class="muted">6 个标次均有逐家明细，合计 13,667 辆</span>
+        <span><i class="lg-avg"></i>虚线＝6 个标次单次招标数量均值 <b id="avgVal"></b></span>
+        <span class="muted">6 个标次均有逐家明细，招标数量合计 13,667 辆</span>
       </div>
       <div class="self-trend" id="selfTrend"></div>
     </section>
 
     <div class="quick">
-      <button class="quick-btn" type="button" data-go="analysis"><span>看数据对比分析<small>份额排行、集中度变化、车型结构与逐年热力表</small></span><span class="arr">›</span></button>
-      <button class="quick-btn" type="button" data-go="year"><span>按年度看明细<small>选择 2024–2026 任一年份，查看当年两次招标全部中标单位</small></span><span class="arr">›</span></button>
-      <button class="quick-btn" type="button" data-go="firm"><span>按厂家查中标<small>选择单位，查看该单位逐年中标数量、包号与份额</small></span><span class="arr">›</span></button>
+      <button class="quick-btn" type="button" data-go="analysis"><span>看数据对比分析<small>中标份额排行、集中度变化、车型结构与逐年热力表</small></span><span class="arr">›</span></button>
+      <button class="quick-btn" type="button" data-go="year"><span>按年度看明细<small>选择 2024–2026 任一年份，查看当年两次招标的招标数量与全部中标单位</small></span><span class="arr">›</span></button>
+      <button class="quick-btn" type="button" data-go="firm"><span>按厂家查中标<small>选择单位，查看该单位逐年中标数量、包号与占标段招标数量份额</small></span><span class="arr">›</span></button>
       <button class="quick-btn" type="button" data-go="about"><span>数据口径与缺口<small>引用数字前请先阅读统计口径、缺口与来源</small></span><span class="arr">›</span></button>
     </div>
   </section>
@@ -828,17 +838,17 @@
   <!-- 界面 2：分析 -->
   <section class="card screen" data-screen="analysis" id="analysisCard">
     <div class="card-h">
-      <h2>数据分析：份额、集中度与车型结构</h2>
+      <h2>数据分析：中标份额、集中度与车型结构</h2>
       <span class="sub">全部指标由 6 个标次逐家明细动态汇总 · 点击单位名称可查看明细</span>
     </div>
-    <div class="an-lead">五组视图依次回答：<b>本公司排在什么位置</b>（单位份额排行）→ <b>与主要对手差多少</b>（本公司与主要对手）→ <b>集中度怎么变</b>（逐年 CR3 / CR5）→ <b>修的是什么车</b>（速度级 / 车型结构）→ <b>各单位逐年增减</b>（热力表）。</div>
+    <div class="an-lead">五组视图依次回答：<b>本公司排在什么位置</b>（单位中标份额排行）→ <b>与主要对手差多少</b>（本公司与主要对手）→ <b>集中度怎么变</b>（逐年 CR3 / CR5）→ <b>修的是什么车</b>（速度级 / 车型结构的招标数量）→ <b>各单位逐年中标数量增减</b>（热力表）。</div>
     <div id="analysisBody"></div>
   </section>
 
   <!-- 界面 3：年度明细 -->
   <section class="card screen" data-screen="year" id="detailCard">
     <div class="card-h">
-      <h2>年度明细：每标次中标数量与中标单位</h2>
+      <h2>年度明细：每标次招标数量与中标单位（中标数量）</h2>
       <span class="sub">点年份标签切换；点中标单位名称查该单位逐年明细</span>
     </div>
     <div class="tabs" id="tabs"></div>
@@ -849,13 +859,14 @@
   <section class="card screen" data-screen="firm" id="firmCard">
     <div class="card-h">
       <h2>按中标单位查询</h2>
-      <span class="sub">点单位标签切换 · 默认显示本公司 · 2024–2026 年 6 个标次均有逐家明细（合计 13,667 辆）</span>
+      <span class="sub">点单位标签切换 · 默认显示本公司 · 2024–2026 年 6 个标次均有逐家明细（招标数量合计 13,667 辆）</span>
     </div>
     <div class="chips" id="chips"></div>
     <div id="firmPanel"></div>
 
     <div class="divider"></div>
-    <div class="block-title">累计承接量排名（点击单位切换）</div>
+    <div class="block-title">累计中标数量排名（点击单位切换）</div>
+    <div class="an-note" style="margin:-4px 0 10px">右侧数字为累计中标数量（辆），百分比＝该单位累计中标数量 ÷ 三年招标数量。</div>
     <div class="rank" id="rank"></div>
     <div class="rank-cap">
       注：按企业主体归并——「中车四方车辆有限公司」与「青岛中车四方轨道车辆有限公司」为同一主体不同时期名称；「沈阳轨道车辆有限公司」「中国铁路沈阳局集团有限公司沈阳客车厂 / 沈阳轨道客车厂」为同一主体；「柳州机车车辆厂」与「柳州机车车辆有限公司」为同一主体。原始名称在各年度明细表中按公示原文保留。
@@ -878,26 +889,28 @@
     <div class="notes">
       <h3>一、统计口径</h3>
       <ol>
+        <li><b>术语定义（全页统一）：</b><b>「招标数量」</b>＝招标项目／标段对外发包的客车数量，本页取各标次公示所列各包、各标段数量逐家合计（即一个标次／标段的招标总数量）；<b>「中标数量」</b>＝各中标单位（含本公司）实际承接的数量；<b>「中标份额 / 占比」</b>＝中标数量 ÷ 对应的招标数量，并按所处层级写明分母（如「占标段招标数量」「占当年招标数量」「占三年招标数量」）；若分母为其他基数（如「占本公司三年中标数量」这类自身结构占比），句中会直接写明该基数，不与招标数量口径混用；<b>「CR3 / CR5」</b>＝当年（或三年）中标数量前 3 / 前 5 家单位的中标数量合计 ÷ 对应招标数量。</li>
         <li>本页仅收录 2024 年及以后年度：2024、2025、2026 三个年度共 6 个标次（每年第一次、第二次），6 个标次均已取得逐家中标明细。</li>
         <li>统计对象为招标项目名称带「20XX年铁路客车厂修第X次招标项目」的国铁集团统一招标，标的为「符合入厂厂修（A4、A5）条件的铁路客车」，按辆计；不含各铁路局、合资铁路公司、邮政等自行组织的单独厂修采购。</li>
         <li>年度以招标项目名称年份为准。第一次招标通常在上一年 11–12 月发布中标公示、年内开标；第二次招标通常在当年 6–7 月公示。</li>
         <li>中标金额在历年公示中均为「***」未披露，因此本页不含金额数据。</li>
         <li>2024 年起两个标段分别按速度级（160/140/120 km/h）与车型（25G/25T）分包；2025–2026 年公示细分为 160 km/h、140 km/h 两列，包号基本连续。</li>
       </ol>
+      <p style="margin:10px 0 0; font-size:12px; color:#7e8da3; line-height:1.75">口径注（公示原文与逐家合计的差异）：2 个标次公示原文所载「招标数量」与逐家数量合计略有差异——2024 年第二次：公示载第 1 标段 1,389 辆、第 2 标段 75 辆（合计 1,464 辆），逐家数量合计为 1,418＋76＝1,494 辆；2025 年第一次：公示载招标数量 2,837 辆，逐家数量合计 2,829 辆。本页「招标数量」统一按逐家数量合计口径展示（该两个标次分别为 1,494 辆、2,829 辆），公示原文数字在对应标次的备注中保留，未做改写。</p>
 
       <h3>二、覆盖情况</h3>
       <div class="gap-grid">
         <div class="gap-box">
-          <div class="t">有完整逐家明细：6 个标次（13,667 辆）</div>
-          <div class="d">2024 年第一次（2,619 辆）、2024 年第二次（1,494 辆）、2025 年第一次（2,829 辆）、2025 年第二次（1,835 辆）、2026 年第一次（2,905 辆）、2026 年第二次（1,985 辆）。</div>
+          <div class="t">有完整逐家明细：6 个标次（招标数量 13,667 辆）</div>
+          <div class="d">各标次招标数量：2024 年第一次（2,619 辆）、2024 年第二次（1,494 辆）、2025 年第一次（2,829 辆）、2025 年第二次（1,835 辆）、2026 年第一次（2,905 辆）、2026 年第二次（1,985 辆）。</div>
         </div>
         <div class="gap-box">
           <div class="t">标次数量</div>
-          <div class="d">3 个年度 × 每年两次招标 ＝ 6 个标次；有逐家明细 6 个，仅有总量 0 个，未检索到 0 个。</div>
+          <div class="d">3 个年度 × 每年两次招标 ＝ 6 个标次；有逐家明细 6 个，仅有标次招标数量明细 0 个，未检索到 0 个。</div>
         </div>
         <div class="gap-box">
           <div class="t">引用提示</div>
-          <div class="d">个别媒体把「1985 辆」同时写在 2024 年第二次与 2026 年第二次报道中，经核对原公示表，1985 辆为 2026 年第二次数据；2024 年第二次实为 1,418＋76＝1,494 辆。</div>
+          <div class="d">个别媒体把「1,985 辆」同时写在 2024 年第二次与 2026 年第二次报道中，经核对原公示表，1,985 辆为 2026 年第二次的招标数量；2024 年第二次招标数量按逐家数量合计为 1,418＋76＝1,494 辆。</div>
         </div>
       </div>
 
@@ -922,9 +935,9 @@
 var YEARS = [
   { y:2024, rounds:[
     { seq:1, status:'detail', total:2619,
-      note:'中标候选人公示 2023‑11‑21 至 11‑24；分两个标段：第 1 标段按速度级（160/140/120 km/h）分包，第 2 标段按 25G/25T 车型分包。',
+      note:'中标候选人公示 2023‑11‑21 至 11‑24；分两个标段：第 1 标段按速度级（160/140/120 km/h）分包，第 2 标段按 25G/25T 车型分包；招标数量按两个标段逐家数量合计 2,619 辆。',
       blocks:[
-        { title:'第 1 标段 · 按速度级分包（2,314 辆）', cols:['160km/h','140km/h','120km/h'], rows:[
+        { title:'第 1 标段 · 按速度级分包（招标数量 2,314 辆）', cols:['160km/h','140km/h','120km/h'], rows:[
           ['长春中车轨道车辆有限公司','1-313',135,178,0],
           ['青岛中车四方轨道车辆有限公司','314-624',100,211,0],
           ['中车南京浦镇车辆有限公司','625-826',149,53,0],
@@ -935,7 +948,7 @@ var YEARS = [
           ['沈阳轨道车辆有限公司','1881-2114',0,234,0],
           ['广州铁道车辆有限公司','2115-2314',0,0,200]
         ]},
-        { title:'第 2 标段 · 按 25G / 25T 车型分包（305 辆）', cols:['25G','25T'], rows:[
+        { title:'第 2 标段 · 按 25G / 25T 车型分包（招标数量 305 辆）', cols:['25G','25T'], rows:[
           ['长春中车轨道车辆有限公司','1-58',51,7],
           ['青岛中车四方轨道车辆有限公司','59-93',26,9],
           ['中车南京浦镇车辆有限公司','94-127',29,5],
@@ -948,9 +961,9 @@ var YEARS = [
         ]}
       ]},
     { seq:2, status:'detail', code:'2024TKDXZB-02', total:1494,
-      note:'中标候选人公示 2024‑07‑01 至 07‑04；招标数量：第 1 标段 1,389 辆、第 2 标段 75 辆；中标合计 1,418＋76＝1,494 辆。',
+      note:'中标候选人公示 2024‑07‑01 至 07‑04；公示原文所载招标数量：第 1 标段 1,389 辆、第 2 标段 75 辆（合计 1,464 辆）；按逐家数量合计：第 1 标段 1,418 辆 ＋ 第 2 标段 76 辆 ＝ 1,494 辆，本页招标数量取逐家合计口径 1,494 辆。',
       blocks:[
-        { title:'第 1 标段 · 厂修（1,418 辆）', cols:['中标数量（辆）'], rows:[
+        { title:'第 1 标段 · 厂修（招标数量 1,418 辆）', cols:['中标数量（辆）'], rows:[
           ['长春中车轨道车辆有限公司','1-214',214],
           ['青岛中车四方轨道车辆有限公司','215-398',184],
           ['中车南京浦镇车辆有限公司','399-533',135],
@@ -961,7 +974,7 @@ var YEARS = [
           ['中国铁路沈阳局集团有限公司沈阳轨道客车厂','1160-1286',127],
           ['广州铁道车辆有限公司','1287-1418',132]
         ]},
-        { title:'第 2 标段 · 结合厂修实施硬座改硬（软）卧（76 辆）', cols:['25G','25T'], rows:[
+        { title:'第 2 标段 · 结合厂修实施硬座改硬（软）卧（招标数量 76 辆）', cols:['25G','25T'], rows:[
           ['长春中车轨道车辆有限公司','1-11',10,1],
           ['青岛中车四方轨道车辆有限公司','12-16',4,1],
           ['中车南京浦镇车辆有限公司','17-21',4,1],
@@ -976,7 +989,7 @@ var YEARS = [
   ]},
   { y:2025, rounds:[
     { seq:1, status:'detail', code:'2025TKDXZB-01', total:2829,
-      note:'中标候选人公示 2025‑01‑03 至 01‑06；招标数量 2,837 辆，中标合计 2,829 辆。',
+      note:'中标候选人公示 2025‑01‑03 至 01‑06；公示原文载招标数量 2,837 辆，逐家数量合计 2,829 辆，本页招标数量取逐家合计口径 2,829 辆。',
       blocks:[{ cols:['160km/h','140km/h'], rows:[
         ['长春中车轨道车辆有限公司','1-260',150,110],
         ['青岛中车四方轨道车辆有限公司','261-666',109,297],
@@ -989,7 +1002,7 @@ var YEARS = [
         ['广州铁道车辆有限公司','2606-2829',97,127]
       ]}]},
     { seq:2, status:'detail', code:'2025TKDXZB-2', total:1835,
-      note:'中标候选人公示 2025‑07‑07 至 07‑10；标的：符合入厂厂修（A4、A5）条件的铁路客车 1,835 辆。',
+      note:'中标候选人公示 2025‑07‑07 至 07‑10；标的：符合入厂厂修（A4、A5）条件的铁路客车，招标数量 1,835 辆。',
       blocks:[{ cols:['160km/h','140km/h'], rows:[
         ['长春中车轨道车辆有限公司','1-225',74,151],
         ['青岛中车四方轨道车辆有限公司','226-445',37,183],
@@ -1004,7 +1017,7 @@ var YEARS = [
   ]},
   { y:2026, rounds:[
     { seq:1, status:'detail', total:2905,
-      note:'中标候选人公示 2025‑12‑31 至 2026‑01‑04；公示摘要未显示招标编号；中标合计 2,905 辆。',
+      note:'中标候选人公示 2025‑12‑31 至 2026‑01‑04；公示摘要未显示招标编号；招标数量 2,905 辆。',
       blocks:[{ cols:['160km/h','140km/h'], rows:[
         ['长春中车轨道车辆有限公司','1-392',141,251],
         ['青岛中车四方轨道车辆有限公司','393-688',120,176],
@@ -1017,7 +1030,7 @@ var YEARS = [
         ['广州铁道车辆有限公司','2637-2905',72,197]
       ]}]},
     { seq:2, status:'detail', code:'2026-GTWZ-FW-TKDXZB-2', total:1985,
-      note:'中标候选人公示 2026‑07‑03 至 07‑06；标的：符合入厂厂修（A4、A5）条件的铁路客车 1,985 辆。',
+      note:'中标候选人公示 2026‑07‑03 至 07‑06；标的：符合入厂厂修（A4、A5）条件的铁路客车，招标数量 1,985 辆。',
       blocks:[{ cols:['160km/h','140km/h'], rows:[
         ['长春中车轨道车辆有限公司','1-258',85,173],
         ['青岛中车四方轨道车辆有限公司','259-479',61,164],
@@ -1070,6 +1083,22 @@ function roundUnitCount(rd){
   var u = {};
   rd.blocks.forEach(function(b){ b.rows.forEach(function(r){ u[canonName(r[0])] = 1; }); });
   return Object.keys(u).length;
+}
+/* 仅有一列「中标数量（辆）」的标段（2024 年第二次第 1 标段）的招标数量，由明细动态计算；无此标段时返回 null */
+function singleColBlockTotal(){
+  var found = null;
+  YEARS.forEach(function(Y){
+    Y.rounds.forEach(function(rd){
+      if(rd.status !== 'detail' || !rd.blocks) return;
+      rd.blocks.forEach(function(b){
+        if(b.cols.length === 1 && String(b.cols[0]).indexOf('中标数量') >= 0){
+          var t = blockTotal(b);
+          if(t > 0) found = t;
+        }
+      });
+    });
+  });
+  return found;
 }
 
 /* ============ 厂家索引（按企业主体归并）与逐条明细索引 ============ */
@@ -1141,19 +1170,23 @@ function roundFirmTotals(rd){
 /* 本公司在该标次中的成绩：辆数 / 占标次份额 / 名次 */
 function roundSelfStat(rd){
   var f = selfFirm();
-  var out = {v:0, share:0, rank:0, total:0, units:0, ok:!!f};
+  var out = {v:0, share:0, rank:0, tie:1, total:0, units:0, ok:!!f};
   if(!f) return out;
   var m = roundFirmTotals(rd);
   var arr = [], total = 0;
   Object.keys(m).forEach(function(k){ arr.push({name:k, v:m[k]}); total += m[k]; });
   arr.sort(function(a, b){ return b.v - a.v; });
-  var v = m[f.name] || 0, rank = 0;
+  var v = m[f.name] || 0, rank = 0, tie = 1;
   if(v > 0){
+    /* 并列名次：rank＝1＋严格大于本公司的单位数；tie＝与本公司在标次内中标数量相同的单位数（含本公司） */
+    var gt = 0, eq = 0;
     for(var i = 0; i < arr.length; i++){
-      if(arr[i].name === f.name){ rank = i + 1; break; }
+      if(arr[i].v > v) gt++;
+      else if(arr[i].v === v) eq++;
     }
+    rank = gt + 1; tie = eq;
   }
-  out.v = v; out.total = total; out.share = pctOf(v, total); out.rank = rank; out.units = arr.length;
+  out.v = v; out.total = total; out.share = pctOf(v, total); out.rank = rank; out.tie = tie; out.units = arr.length;
   return out;
 }
 /* 某单位在某年度的名次（按该年度中标辆数降序，仅计有中标的单位） */
@@ -1232,7 +1265,7 @@ function classifyCol(c){
   if(/120/.test(s) && /km/i.test(s)) return {key:'120', label:'120 km/h'};
   if(/^25G/i.test(s)) return {key:'25g', label:'25G（车型）'};
   if(/^25T/i.test(s)) return {key:'25t', label:'25T（车型）'};
-  if(s.indexOf('中标数量') >= 0 || s.indexOf('数量') >= 0) return {key:'noclass', label:'未标车型（中标数量）'};
+  if(s.indexOf('中标数量') >= 0 || s.indexOf('数量') >= 0) return {key:'noclass', label:'未标车型（原表列名：中标数量）'};
   return {key:'x_' + s, label:s};
 }
 var STRUCT = [];
@@ -1384,27 +1417,27 @@ function insightHtml(no, text){
     var gapParts = [];
     if(selfPrev) gapParts.push('距第 ' + SELF_IDX + ' 名 <b>' + fmt(selfPrev.total - sm.total) + ' 辆</b>');
     if(selfNext) gapParts.push('领先第 ' + (SELF_IDX + 2) + ' 名 <b>' + fmt(sm.total - selfNext.total) + ' 辆</b>');
-    kpiHtml += '<div class="kpi kself"><div class="k">' + selfBadge() + lastY + ' 年中标</div>'
+    kpiHtml += '<div class="kpi kself"><div class="k">' + selfBadge() + '<span class="nw">' + lastY + ' 年中标数量</span></div>'
       + '<div class="v">' + fmt(selfLastV) + '<small>辆</small></div>'
-      + '<div class="n">占当年 <b>' + pctStr(selfLastV, lastT) + '%</b> · 当年第 <b>' + (selfLastRk ? selfLastRk : '—') + '</b> 位</div>'
+      + '<div class="n"><span class="nw">占当年招标数量 <b>' + pctStr(selfLastV, lastT) + '%</b></span> · <span class="nw">当年第 <b>' + (selfLastRk ? selfLastRk : '—') + '</b> 位</span></div>'
       + '<div class="kspark" aria-hidden="true">' + selfSpark + '</div></div>';
-    kpiHtml += '<div class="kpi kself"><div class="k">' + selfBadge() + '累计排名</div>'
+    kpiHtml += '<div class="kpi kself"><div class="k">' + selfBadge() + '<span class="nw">累计排名</span></div>'
       + '<div class="v">第 ' + sm.rank + '<small>位 / 共 ' + sm.firms + ' 家</small></div>'
-      + '<div class="n">' + (gapParts.length ? gapParts.join(' · ') : '—') + '</div></div>';
+      + '<div class="n">' + (gapParts.length ? gapParts.map(function(t){ return '<span class="nw">' + t + '</span>'; }).join(' · ') : '—') + '</div></div>';
   }
   kpiHtml += ''
-    + '<div class="kpi k1"><div class="k">行业三年中标合计</div><div class="v">' + fmt(GRAND_TOTAL) + '<small>辆</small></div><div class="n">' + firstY + '–' + lastY + ' · ' + detailRounds + ' 个标次 · ' + FIRMS.length + ' 家单位</div></div>'
-    + '<div class="kpi k2"><div class="k">' + lastY + ' 年合计</div><div class="v">' + fmt(lastT) + '<small>辆</small></div><div class="n">较 ' + prevY + ' 年 <b class="up">' + signedPct(lastT, prevT) + '</b></div><div class="kspark" aria-hidden="true">' + spark + '</div></div>'
-    + '<div class="kpi k3"><div class="k">单次最高中标</div><div class="v">' + fmt(best.v) + '<small>辆</small></div><div class="n">' + best.y + ' 年' + SEQ_NAME[best.seq] + ' · 占当年 ' + bestYearShare.toFixed(1) + '%</div></div>'
-    + '<div class="kpi k4"><div class="k">中标单位</div><div class="v">' + FIRMS.length + '<small>家</small></div><div class="n">CR3 ' + cr3All.toFixed(1) + '% · CR5 ' + cr5All.toFixed(1) + '%</div></div>';
+    + '<div class="kpi k1"><div class="k">行业三年招标数量</div><div class="v">' + fmt(GRAND_TOTAL) + '<small>辆</small></div><div class="n">' + firstY + '–' + lastY + ' · ' + detailRounds + ' 个标次 · ' + FIRMS.length + ' 家单位</div></div>'
+    + '<div class="kpi k2"><div class="k">' + lastY + ' 年招标数量</div><div class="v">' + fmt(lastT) + '<small>辆</small></div><div class="n">较 ' + prevY + ' 年 <b class="up">' + signedPct(lastT, prevT) + '</b></div><div class="kspark" aria-hidden="true">' + spark + '</div></div>'
+    + '<div class="kpi k3"><div class="k">单次最高招标数量</div><div class="v">' + fmt(best.v) + '<small>辆</small></div><div class="n">' + best.y + ' 年' + SEQ_NAME[best.seq] + ' · <span class="nw">占当年招标数量 ' + bestYearShare.toFixed(1) + '%</span></div></div>'
+    + '<div class="kpi k4"><div class="k">中标单位</div><div class="v">' + FIRMS.length + '<small>家</small></div><div class="n">CR3 ' + cr3All.toFixed(1) + '% · CR5 ' + cr5All.toFixed(1) + '%<br>前 3 / 前 5 家累计中标数量 ÷ 三年招标数量</div></div>';
   document.getElementById('kpis').innerHTML = kpiHtml;
 
   /* 页头统计胶囊：本公司胶囊置前 */
   var hsHtml = '';
   if(sm.ok){
-    hsHtml += '<span class="hs-self">本公司 <b>' + fmt(sm.total) + '</b> 辆 · 第 ' + sm.rank + ' 位 · ' + sm.share.toFixed(1) + '%</span>';
+    hsHtml += '<span class="hs-self">本公司中标数量 <b>' + fmt(sm.total) + '</b> 辆 · 第 ' + sm.rank + ' 位 · 占三年招标数量 ' + sm.share.toFixed(1) + '%</span>';
   }
-  hsHtml += '<span><b>' + fmt(GRAND_TOTAL) + '</b> 辆 · 中标合计</span>'
+  hsHtml += '<span><b>' + fmt(GRAND_TOTAL) + '</b> 辆 · 三年招标数量合计</span>'
     + '<span><b>' + YEARS.length + '</b> 个年度</span>'
     + '<span><b>' + detailRounds + '</b> / ' + totalRounds + ' 个标次有逐家明细</span>'
     + '<span><b>' + FIRMS.length + '</b> 家中标单位</span>'
@@ -1424,7 +1457,7 @@ function insightHtml(no, text){
     var gapTopTxt = (topAll && topAll.name !== sm.name)
       ? '；较累计首位 ' + shortName(topAll.name) + '（' + fmt(topAll.total) + ' 辆）少 <b>' + fmt(topAll.total - sm.total) + ' 辆</b>'
       : '';
-    ins += insightHtml(++no, '本公司（' + COMPANY.name + '）2024–2026 年累计中标 <b>' + fmt(sm.total) + ' 辆</b>，占全部 ' + fmt(GRAND_TOTAL) + ' 辆的 <em>' + sm.share.toFixed(1) + '%</em>，在企业主体归并后的 ' + sm.firms + ' 家单位中列 <b>第 ' + sm.rank + ' 位</b>' + gapPrevTxt + gapTopTxt + '。');
+    ins += insightHtml(++no, '本公司（' + COMPANY.name + '）2024–2026 年累计中标数量 <b>' + fmt(sm.total) + ' 辆</b>，占三年招标数量 ' + fmt(GRAND_TOTAL) + ' 辆的 <em>' + sm.share.toFixed(1) + '%</em>，在企业主体归并后的 ' + sm.firms + ' 家单位中列 <b>第 ' + sm.rank + ' 位</b>' + gapPrevTxt + gapTopTxt + '。');
     nSelf++;
 
     var trendParts = [], shareParts = [], rankParts = [];
@@ -1442,18 +1475,18 @@ function insightHtml(no, text){
     var chgTxt = shareChg > 0.05
       ? '上升 ' + shareChg.toFixed(1) + ' 个百分点'
       : (shareChg < -0.05 ? '下降 ' + Math.abs(shareChg).toFixed(1) + ' 个百分点' : '基本持平');
-    ins += insightHtml(++no, '本公司逐年中标：' + trendParts.join('、') + '，占当年 ' + shareParts.join(' / ') + '，当年排名 ' + rankParts.join(' / ') + '；<b>' + bestY.y + ' 年</b>为三年最高、' + worstY.y + ' 年为最低；' + sm.years[sm.years.length - 1].y + ' 年份额较 ' + sm.years[0].y + ' 年<em>' + chgTxt + '</em>。');
+    ins += insightHtml(++no, '本公司逐年中标数量：' + trendParts.join('、') + '，占当年招标数量 ' + shareParts.join(' / ') + '，当年排名 ' + rankParts.join(' / ') + '；<b>' + bestY.y + ' 年</b>为三年最高、' + worstY.y + ' 年为最低；' + sm.years[sm.years.length - 1].y + ' 年占当年招标数量比例较 ' + sm.years[0].y + ' 年<em>' + chgTxt + '</em>。');
     nSelf++;
 
     var indS1Pct = pctOf(s1, GRAND_TOTAL);
     var selfCmpTxt = sm.seq1Pct > indS1Pct + 0.5
-      ? '第一次占比高于行业整体'
-      : (sm.seq1Pct < indS1Pct - 0.5 ? '第一次占比低于行业整体' : '两次招标结构与行业整体基本一致');
+      ? '本公司第一次招标的中标数量占比高于行业第一次招标数量占比'
+      : (sm.seq1Pct < indS1Pct - 0.5 ? '本公司第一次招标的中标数量占比低于行业第一次招标数量占比' : '两次招标结构与行业整体基本一致');
     var roundTxt = sm.best
-      ? '本公司单次最高 <b>' + fmt(sm.best.v) + ' 辆</b>（' + sm.best.year + ' 年' + SEQ_NAME[sm.best.seq] + '，占该标次 ' + sm.best.share.toFixed(1) + '%）'
-        + (sm.worst ? '，单次最低 ' + fmt(sm.worst.v) + ' 辆（' + sm.worst.year + ' 年' + SEQ_NAME[sm.worst.seq] + '，占该标次 ' + sm.worst.share.toFixed(1) + '%）' : '')
+      ? '本公司单次最高中标数量 <b>' + fmt(sm.best.v) + ' 辆</b>（' + sm.best.year + ' 年' + SEQ_NAME[sm.best.seq] + '，占该标次招标数量 ' + sm.best.share.toFixed(1) + '%）'
+        + (sm.worst ? '，单次最低中标数量 ' + fmt(sm.worst.v) + ' 辆（' + sm.worst.year + ' 年' + SEQ_NAME[sm.worst.seq] + '，占该标次招标数量 ' + sm.worst.share.toFixed(1) + '%）' : '')
       : '';
-    ins += insightHtml(++no, '本公司第一次招标三年合计 <b>' + fmt(sm.seq1) + ' 辆</b>（占自身 ' + sm.seq1Pct.toFixed(1) + '%）、第二次 <b>' + fmt(sm.seq2) + ' 辆</b>（' + (100 - sm.seq1Pct).toFixed(1) + '%），' + selfCmpTxt + '（行业整体第一次 ' + indS1Pct.toFixed(1) + '%／第二次 ' + pctOf(s2, GRAND_TOTAL).toFixed(1) + '%）' + (roundTxt ? '；' + roundTxt : '') + '。');
+    ins += insightHtml(++no, '本公司中标数量按标次：第一次招标三年合计 <b>' + fmt(sm.seq1) + ' 辆</b>（占本公司三年中标数量 ' + sm.seq1Pct.toFixed(1) + '%）、第二次招标 <b>' + fmt(sm.seq2) + ' 辆</b>（' + (100 - sm.seq1Pct).toFixed(1) + '%），' + selfCmpTxt + '（行业整体：第一次招标数量 ' + fmt(s1) + ' 辆占三年招标数量 ' + indS1Pct.toFixed(1) + '%／第二次招标数量 ' + fmt(s2) + ' 辆占三年招标数量 ' + pctOf(s2, GRAND_TOTAL).toFixed(1) + '%）' + (roundTxt ? '；' + roundTxt : '') + '。');
     nSelf++;
   }
 
@@ -1464,16 +1497,16 @@ function insightHtml(no, text){
     if((st[1] || 0) <= (st[2] || 0)) allFirstBigger = false;
   });
   var seqLeadTxt = allFirstBigger ? '每年第二次招标规模均小于第一次' : '两次招标规模互有高低';
-  ins += insightHtml(++no, '行业三年 ' + detailRounds + ' 个标次共中标 <b>' + fmt(GRAND_TOTAL) + ' 辆</b>，单次平均 <b>' + fmt(Math.round(avgRound)) + ' 辆</b>；' + lastY + ' 年合计 <b>' + fmt(lastT) + ' 辆</b>为三年最高，较 ' + prevY + ' 年 <em>' + signedPct(lastT, prevT) + '</em>、较 ' + firstY + ' 年 <em>' + signedPct(lastT, yearTotal(firstY)) + '</em>。');
+  ins += insightHtml(++no, '行业三年 ' + detailRounds + ' 个标次招标数量合计 <b>' + fmt(GRAND_TOTAL) + ' 辆</b>，单次平均招标数量 <b>' + fmt(Math.round(avgRound)) + ' 辆</b>；' + lastY + ' 年招标数量 <b>' + fmt(lastT) + ' 辆</b>为三年最高，较 ' + prevY + ' 年 <em>' + signedPct(lastT, prevT) + '</em>、较 ' + firstY + ' 年 <em>' + signedPct(lastT, yearTotal(firstY)) + '</em>。');
   nInd++;
-  ins += insightHtml(++no, seqLeadTxt + '：第一次三年合计 <b>' + fmt(s1) + ' 辆</b>（' + pctStr(s1, GRAND_TOTAL) + '%），第二次 <b>' + fmt(s2) + ' 辆</b>（' + s2Share.toFixed(1) + '%）；行业单次最高为 <b>' + best.y + ' 年' + SEQ_NAME[best.seq] + ' ' + fmt(best.v) + ' 辆</b>，占当年 ' + bestYearShare.toFixed(1) + '%。');
+  ins += insightHtml(++no, seqLeadTxt + '：第一次招标三年合计 <b>' + fmt(s1) + ' 辆</b>（占三年招标数量 ' + pctStr(s1, GRAND_TOTAL) + '%），第二次 <b>' + fmt(s2) + ' 辆</b>（' + s2Share.toFixed(1) + '%）；行业单次最高招标数量为 <b>' + best.y + ' 年' + SEQ_NAME[best.seq] + ' ' + fmt(best.v) + ' 辆</b>，占当年招标数量 ' + bestYearShare.toFixed(1) + '%。');
   nInd++;
-  ins += insightHtml(++no, '按企业主体归并共 <b>' + FIRMS.length + ' 家</b>中标单位：' + shortName(topAll.name) + ' 累计 <b>' + fmt(topAll.total) + ' 辆</b>（' + pctStr(topAll.total, GRAND_TOTAL) + '%）居首；前 3 家合计占 <b>' + cr3All.toFixed(1) + '%</b>、前 5 家占 <b>' + cr5All.toFixed(1) + '%</b>，CR3 由 ' + YEAR_ORDER[0] + ' 年 ' + crN(yearFirmList(YEAR_ORDER[0]), 3).toFixed(1) + '% 变为 ' + lastY + ' 年 ' + crN(yearFirmList(lastY), 3).toFixed(1) + '%。');
+  ins += insightHtml(++no, '按企业主体归并共 <b>' + FIRMS.length + ' 家</b>中标单位：' + shortName(topAll.name) + ' 累计中标数量 <b>' + fmt(topAll.total) + ' 辆</b>（占三年招标数量 ' + pctStr(topAll.total, GRAND_TOTAL) + '%）居首；前 3 家单位中标数量合计占三年招标数量 <b>' + cr3All.toFixed(1) + '%</b>、前 5 家 <b>' + cr5All.toFixed(1) + '%</b>；分年度 CR3（当年中标数量前 3 家合计 ÷ 当年招标数量）由 ' + YEAR_ORDER[0] + ' 年 ' + crN(yearFirmList(YEAR_ORDER[0]), 3).toFixed(1) + '% 变为 ' + lastY + ' 年 ' + crN(yearFirmList(lastY), 3).toFixed(1) + '%。');
   nInd++;
   if(sOther > 0){
-    ins += insightHtml(++no, '按公示列名汇总，140 km/h 合计 <b>' + fmt(s140) + ' 辆</b>（' + pctStr(s140, GRAND_TOTAL) + '%），160 km/h <b>' + fmt(s160) + ' 辆</b>（' + pctStr(s160, GRAND_TOTAL) + '%）；另有 <b>' + fmt(sOther) + ' 辆</b>（' + pctStr(sOther, GRAND_TOTAL) + '%）来自 2024 年 120 km/h、25G/25T 与未标车型口径，跨年比较需注意。');
+    ins += insightHtml(++no, '按公示列名汇总的招标数量：140 km/h 合计 <b>' + fmt(s140) + ' 辆</b>（占三年招标数量 ' + pctStr(s140, GRAND_TOTAL) + '%），160 km/h <b>' + fmt(s160) + ' 辆</b>（' + pctStr(s160, GRAND_TOTAL) + '%）；另有 <b>' + fmt(sOther) + ' 辆</b>（' + pctStr(sOther, GRAND_TOTAL) + '%）来自 2024 年 120 km/h、25G/25T 与未标车型口径，跨年比较需注意。');
   } else {
-    ins += insightHtml(++no, '按公示列名汇总，140 km/h 合计 <b>' + fmt(s140) + ' 辆</b>（' + pctStr(s140, GRAND_TOTAL) + '%），160 km/h <b>' + fmt(s160) + ' 辆</b>（' + pctStr(s160, GRAND_TOTAL) + '%）。');
+    ins += insightHtml(++no, '按公示列名汇总的招标数量：140 km/h 合计 <b>' + fmt(s140) + ' 辆</b>（占三年招标数量 ' + pctStr(s140, GRAND_TOTAL) + '%），160 km/h <b>' + fmt(s160) + ' 辆</b>（' + pctStr(s160, GRAND_TOTAL) + '%）。');
   }
   nInd++;
   document.getElementById('insights').innerHTML = ins;
@@ -1514,7 +1547,7 @@ function renderSelfHero(){
       + '<div class="sh-yh"><b>' + o.y + '</b><span>' + (o.rank ? '第 ' + o.rank + ' 位' : '—') + '</span></div>'
       + '<div class="sh-yv">' + fmt(o.v) + '<small>辆</small></div>'
       + '<div class="sh-yb"><i style="width:' + w + '%"></i></div>'
-      + '<div class="sh-yn">占当年 ' + o.share.toFixed(1) + '%' + (yoy ? ' · 较上年 ' + yoy : '') + '</div>'
+      + '<div class="sh-yn">占当年招标数量 ' + o.share.toFixed(1) + '%' + (yoy ? ' · 较上年 ' + yoy : '') + '</div>'
       + '</div>';
   });
 
@@ -1529,25 +1562,25 @@ function renderSelfHero(){
 
   box.innerHTML = ''
     + '<div class="card-h">'
-    +   '<h2>' + selfBadge('lg') + '本公司速览</h2>'
+    +   '<h2>' + selfBadge('lg') + '速览</h2>'
     +   '<span class="sub">' + COMPANY.name + ' · 指标由 6 个标次逐家明细动态计算</span>'
     + '</div>'
     + '<div class="sh-grid">'
     +   '<div class="sh-main">'
-    +     '<div class="sh-k">2024–2026 年累计中标（有逐家明细标次）</div>'
+    +     '<div class="sh-k">2024–2026 年累计中标数量（有逐家明细标次）</div>'
     +     '<div class="sh-v">' + fmt(sm.total) + '<small>辆</small></div>'
-    +     '<div class="sh-n">占全部中标量 <b>' + sm.share.toFixed(1) + '%</b> · 累计 <b>第 ' + sm.rank + '</b> 位 / 共 ' + sm.firms + ' 家</div>'
+    +     '<div class="sh-n">占三年招标数量 <b>' + sm.share.toFixed(1) + '%</b> · 累计 <b>第 ' + sm.rank + '</b> 位 / 共 ' + sm.firms + ' 家</div>'
     +   '</div>'
     +   '<div class="sh-side">'
     +     '<div class="sh-stat"><span class="k">累计排名</span><span class="v">第 ' + sm.rank + '<small>位 / 共 ' + sm.firms + ' 家</small></span></div>'
-    +     '<div class="sh-stat"><span class="k">累计份额</span><span class="v">' + sm.share.toFixed(1) + '<small>%</small></span></div>'
-    +     '<div class="sh-stat"><span class="k">单次最高（本公司）</span><span class="v">' + bestTxt + '</span></div>'
+    +     '<div class="sh-stat"><span class="k">累计中标份额</span><span class="v">' + sm.share.toFixed(1) + '<small>%</small></span></div>'
+    +     '<div class="sh-stat"><span class="k">单次最高中标数量</span><span class="v">' + bestTxt + '</span></div>'
     +   '</div>'
     + '</div>'
     + '<div class="sh-years">' + yHtml + '</div>'
     + '<div class="sh-foot">'
     +   '<button class="sh-btn" type="button" data-self-go="1">查看本公司明细 →</button>'
-    +   '<span class="sh-note">' + (gapParts.length ? gapParts.join('；') + '。' : '') + '份额与排名均按中标辆数计算，口径见「说明」。</span>'
+    +   '<span class="sh-note">' + (gapParts.length ? gapParts.join('；') + '。' : '') + '份额＝本公司累计中标数量 ÷ 三年招标数量；排名按累计中标数量，口径见「说明」。</span>'
     + '</div>';
 }
 
@@ -1569,7 +1602,7 @@ function renderSelfTrend(){
       + '<span class="str-trk"><i style="width:' + Math.max(4, Math.round(o.v / maxY * 100)) + '%"></i></span>'
       + '<span class="str-v">' + fmt(o.v) + ' 辆</span></div>';
   });
-  box.innerHTML = '<div class="str-h">' + selfBadge() + '本公司三年中标：<b>' + vals.join(' / ') + ' 辆</b>（占各年 ' + shares.join(' / ') + '）</div>'
+  box.innerHTML = '<div class="str-h">' + selfBadge() + '三年中标数量：<b>' + vals.join(' / ') + ' 辆</b>（占各年招标数量 ' + shares.join(' / ') + '）</div>'
     + '<div class="str-bars">' + bars + '</div>';
 }
 
@@ -1600,7 +1633,7 @@ function drawYearChart(){
   var gap = mobile ? 6 : 10;
   var tickF = mobile ? 9.5 : 11.5, yearF = mobile ? 11.5 : 13.5, valF = mobile ? 9.5 : 11.5, totF = mobile ? 9 : 10.5;
 
-  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="2024至2026年铁路客车厂修各标次中标数量柱状图">';
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="2024至2026年铁路客车厂修各标次招标数量柱状图">';
   s += '<defs>'
     + '<linearGradient id="gc1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b57b8"/><stop offset="1" stop-color="#14306e"/></linearGradient>'
     + '<linearGradient id="gc2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#66a6fa"/><stop offset="1" stop-color="#2d6fdc"/></linearGradient>'
@@ -1622,10 +1655,10 @@ function drawYearChart(){
 
   YEARS.forEach(function(Y, i){
     var gx = padL + i * gw, cx = gx + gw / 2;
-    s += '<g class="ygroup" data-y="' + Y.y + '" tabindex="0" role="button" aria-label="' + Y.y + '年，点击查看当年全部中标明细">';
+    s += '<g class="ygroup" data-y="' + Y.y + '" tabindex="0" role="button" aria-label="' + Y.y + '年，点击查看当年各标次招标数量与全部中标明细">';
     s += '<rect class="hit" x="' + r1(gx + 2) + '" y="' + r1(padT - 18) + '" width="' + r1(gw - 4) + '" height="' + r1(plotH + padB + 16) + '" rx="8"/>';
     s += '<text class="ylab" x="' + r1(cx) + '" y="' + (H - (mobile ? 28 : 32)) + '" text-anchor="middle" font-size="' + yearF + '" font-weight="700" fill="#1e293b">' + Y.y + ' 年</text>';
-    s += '<text x="' + r1(cx) + '" y="' + (H - (mobile ? 12 : 15)) + '" text-anchor="middle" font-size="' + totF + '" fill="#7e8da3">合计 ' + fmt(yearTotal(Y.y)) + ' 辆</text>';
+    s += '<text x="' + r1(cx) + '" y="' + (H - (mobile ? 12 : 15)) + '" text-anchor="middle" font-size="' + totF + '" fill="#7e8da3">招标数量 ' + fmt(yearTotal(Y.y)) + ' 辆</text>';
     var cnt = Y.rounds.length;
     var totalBarsW = cnt * bw + (cnt - 1) * gap;
     Y.rounds.forEach(function(rd, j){
@@ -1637,7 +1670,7 @@ function drawYearChart(){
       if(rd.status === 'detail'){ fill = (j === 0) ? 'url(#gc1)' : 'url(#gc2)'; }
       else if(rd.status === 'total'){ fill = '#d9a441'; }
       else { fill = 'url(#hatch)'; extra = ' stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"'; }
-      var tipTxt = Y.y + ' 年' + SEQ_NAME[rd.seq] + '：' + (v ? fmt(v) + ' 辆' : '暂无明细');
+      var tipTxt = Y.y + ' 年' + SEQ_NAME[rd.seq] + ' · 招标数量 ' + (v ? fmt(v) + ' 辆' : '暂无明细');
       s += '<rect class="bar" x="' + r1(x) + '" y="' + r1(y) + '" width="' + bw + '" height="' + r1(bh) + '" rx="4" fill="' + fill + '"' + extra + ' data-tip="' + tipTxt + '"/>';
       if(v){
         if(mobile){
@@ -1682,8 +1715,8 @@ function renderBlock(b){
   /* 桌面端：表格 */
   html += '<div class="d-only"><div class="table-wrap"><table><thead><tr><th>序</th><th>中标人</th><th>中标包号</th>';
   b.cols.forEach(function(c){ html += '<th>' + c + '</th>'; });
-  if(multi) html += '<th>合计</th>';
-  html += '<th>占标段比例</th></tr></thead><tbody>';
+  if(multi) html += '<th>中标数量合计</th>';
+  html += '<th>占标段招标数量</th></tr></thead><tbody>';
   b.rows.forEach(function(r, idx){
     var sum = rowSum(r), me = isSelfName(r[0]);
     var cls = [];
@@ -1697,7 +1730,7 @@ function renderBlock(b){
     if(multi) html += '<td><b>' + fmt(sum) + '</b></td>';
     html += '<td>' + shareCell(sum, bTotal) + '</td></tr>';
   });
-  html += '</tbody><tfoot><tr><td colspan="2">合计</td><td>—</td>';
+  html += '</tbody><tfoot><tr><td colspan="2">招标数量合计</td><td>—</td>';
   for(var c2 = 0; c2 < b.cols.length; c2++){
     var colSum = 0;
     b.rows.forEach(function(r){ colSum += (r[2 + c2] || 0); });
@@ -1723,12 +1756,12 @@ function renderBlock(b){
     }
     html += '<div class="mrow' + (mCls.length ? ' ' + mCls.join(' ') : '') + '">'
          +  '<div class="mhead"><span class="mi">' + (idx + 1) + '</span><span class="mname">' + (me ? selfBadge() : '') + firmLink(r[0]) + (isTop ? '<span class="mbadge">最高</span>' : '') + '</span><span class="mtot">' + fmt(sum) + '<small>辆</small></span></div>'
-         +  '<div class="msub">包号 ' + (r[1] ? r[1] : '—') + ' · 占标段 ' + pct.toFixed(1) + '%</div>'
+         +  '<div class="msub">包号 ' + (r[1] ? r[1] : '—') + ' · 占标段招标数量 ' + pct.toFixed(1) + '%</div>'
          +  (types.length ? '<div class="mtypes">' + types.join(' · ') + '</div>' : '')
          +  '<div class="mbar"><i style="width:' + pct.toFixed(1) + '%"></i></div>'
          +  '</div>';
   });
-  html += '<div class="mfoot"><span>合计（' + (b.title ? segLabel(b) : '全标段') + '）</span><b>' + fmt(bTotal) + ' 辆</b></div>';
+  html += '<div class="mfoot"><span>招标数量合计（' + (b.title ? segLabel(b) : '全标段') + '）</span><b>' + fmt(bTotal) + ' 辆</b></div>';
   html += '</div>';
   return html;
 }
@@ -1737,25 +1770,25 @@ function renderRound(rd, year){
   var html = '<div class="round"><div class="round-h"><span class="name">' + name + '</span>';
   if(rd.code) html += '<span class="pill code">' + rd.code + '</span>';
   if(rd.status === 'detail') html += '<span class="pill ok">有逐家明细</span>';
-  else if(rd.status === 'total') html += '<span class="pill warn">仅总量</span>';
+  else if(rd.status === 'total') html += '<span class="pill warn">仅有招标数量</span>';
   else html += '<span class="pill warn">未检索到明细</span>';
   html += '</div>';
   if(rd.note) html += '<p class="round-note">' + rd.note + '</p>';
   if(rd.status === 'none'){
     html += '<div class="empty">该标次的公开中标公示未检索到，无法给出招标数量与中标单位。</div>';
   } else if(rd.status === 'total'){
-    html += '<div class="round-meta"><span>中标总量：<b>' + fmt(rd.total) + ' 辆</b></span><span>逐家中标明细：<b>未公开 / 未检索到</b></span></div>';
+    html += '<div class="round-meta"><span>招标数量：<b>' + fmt(rd.total) + ' 辆</b></span><span>逐家中标明细：<b>未公开 / 未检索到</b></span></div>';
   } else {
     var t = roundTotal(rd);
     var st = roundSelfStat(rd);
     var selfSpan = '';
     if(hasSelf()){
       selfSpan = (st.v > 0)
-        ? '<span class="rm-self">' + selfBadge() + '本次中标 <b>' + fmt(st.v) + ' 辆</b> · 占标次 ' + st.share.toFixed(1) + '% · 本次第 <b>' + st.rank + '</b> 名（共 ' + st.units + ' 家）</span>'
-        : '<span class="rm-self">' + selfBadge() + '本次中标 <b>0 辆</b>（该标次公示中未见本公司中标记录）</span>';
+        ? '<span class="rm-self">' + selfBadge() + '本次中标数量 <b>' + fmt(st.v) + ' 辆</b> · 占该标次招标数量 ' + st.share.toFixed(1) + '% · 本次' + (st.tie > 1 ? '<b>并列第 ' + st.rank + '</b> 名' : '第 <b>' + st.rank + '</b> 名') + '（共 ' + st.units + ' 家）</span>'
+        : '<span class="rm-self">' + selfBadge() + '本次中标数量 <b>0 辆</b>（该标次公示中未见本公司中标记录）</span>';
     }
-    html += '<div class="round-meta"><span>中标合计：<b>' + fmt(t) + ' 辆</b></span>'
-         + '<span>占当年：<b>' + pctStr(t, yearTotal(year)) + '%</b></span>'
+    html += '<div class="round-meta"><span>招标数量：<b>' + fmt(t) + ' 辆</b></span>'
+         + '<span>占当年招标数量：<b>' + pctStr(t, yearTotal(year)) + '%</b></span>'
          + selfSpan
          + '<span>中标单位：<b>' + roundUnitCount(rd) + ' 家</b></span>'
          + (rd.blocks.length > 1 ? '<span>标段数：<b>' + rd.blocks.length + ' 个</b></span>' : '')
@@ -1769,9 +1802,9 @@ function yearSummaryHtml(Y){
   var y = Y.y, total = yearTotal(y), seq = yearSeqTotals(y), units = yearUnits(y);
   var pv = prevYear(y);
   var html = '<div class="ysum">';
-  html += '<span class="ys-item main">全年中标合计 <b>' + fmt(total) + '</b> 辆</span>';
-  html += '<span class="ys-item">第一次 <b>' + fmt(seq[1] || 0) + '</b> 辆（' + pctStr(seq[1] || 0, total) + '%）</span>';
-  html += '<span class="ys-item">第二次 <b>' + fmt(seq[2] || 0) + '</b> 辆（' + pctStr(seq[2] || 0, total) + '%）</span>';
+  html += '<span class="ys-item main">全年招标数量合计 <b>' + fmt(total) + '</b> 辆</span>';
+  html += '<span class="ys-item">第一次招标 <b>' + fmt(seq[1] || 0) + '</b> 辆（占全年 ' + pctStr(seq[1] || 0, total) + '%）</span>';
+  html += '<span class="ys-item">第二次招标 <b>' + fmt(seq[2] || 0) + '</b> 辆（占全年 ' + pctStr(seq[2] || 0, total) + '%）</span>';
   html += '<span class="ys-item">中标单位 <b>' + units + '</b> 家</span>';
   if(pv && yearTotal(pv)){
     var d = (total - yearTotal(pv)) / yearTotal(pv) * 100;
@@ -1814,26 +1847,26 @@ function selfViewHtml(){
   var topF = FIRMS[0];
   var lis = [];
   if(prevF){
-    lis.push('距上一名（累计第 ' + SELF_IDX + ' 名 ' + shortName(prevF.name) + ' ' + fmt(prevF.total) + ' 辆）差 <b>' + fmt(prevF.total - sm.total) + ' 辆</b>，相当于其 ' + pctStr(sm.total, prevF.total) + '%');
+    lis.push('距上一名（累计第 ' + SELF_IDX + ' 名 ' + shortName(prevF.name) + ' 累计中标数量 ' + fmt(prevF.total) + ' 辆）差 <b>' + fmt(prevF.total - sm.total) + ' 辆</b>，相当于其 ' + pctStr(sm.total, prevF.total) + '%');
   } else {
-    lis.push('本公司即累计第 1 名（' + fmt(sm.total) + ' 辆）');
+    lis.push('本公司即累计第 1 名（累计中标数量 ' + fmt(sm.total) + ' 辆）');
   }
   if(topF && topF.name !== sm.name){
-    lis.push('距累计首位（' + shortName(topF.name) + ' ' + fmt(topF.total) + ' 辆）差 <b>' + fmt(topF.total - sm.total) + ' 辆</b>');
+    lis.push('距累计首位（' + shortName(topF.name) + ' 累计中标数量 ' + fmt(topF.total) + ' 辆）差 <b>' + fmt(topF.total - sm.total) + ' 辆</b>');
   }
   if(nextF){
-    lis.push('领先下一名（累计第 ' + (SELF_IDX + 2) + ' 名 ' + shortName(nextF.name) + ' ' + fmt(nextF.total) + ' 辆）<b>' + fmt(sm.total - nextF.total) + ' 辆</b>');
+    lis.push('领先下一名（累计第 ' + (SELF_IDX + 2) + ' 名 ' + shortName(nextF.name) + ' 累计中标数量 ' + fmt(nextF.total) + ' 辆）<b>' + fmt(sm.total - nextF.total) + ' 辆</b>');
   }
   var trend = [];
   sm.years.forEach(function(o){
-    trend.push(o.y + ' 年 <b>' + fmt(o.v) + ' 辆</b>（占当年 ' + o.share.toFixed(1) + '%' + (o.rank ? '，第 ' + o.rank + ' 位' : '') + '）');
+    trend.push(o.y + ' 年 <b>' + fmt(o.v) + ' 辆</b>（占当年招标数量 ' + o.share.toFixed(1) + '%' + (o.rank ? '，第 ' + o.rank + ' 位' : '') + '）');
   });
-  lis.push('三年份额走势：' + trend.join(' → '));
-  lis.push('两次招标结构：第一次 <b>' + fmt(sm.seq1) + ' 辆</b>（' + sm.seq1Pct.toFixed(1) + '%）、第二次 <b>' + fmt(sm.seq2) + ' 辆</b>（' + (100 - sm.seq1Pct).toFixed(1) + '%）');
+  lis.push('三年占比走势（本公司中标数量 ÷ 当年招标数量）：' + trend.join(' → '));
+  lis.push('两次招标结构：第一次招标 <b>' + fmt(sm.seq1) + ' 辆</b>（占本公司三年中标数量 ' + sm.seq1Pct.toFixed(1) + '%）、第二次招标 <b>' + fmt(sm.seq2) + ' 辆</b>（' + (100 - sm.seq1Pct).toFixed(1) + '%）');
   if(sm.best && sm.worst){
-    lis.push('单次最高：' + sm.best.year + ' 年' + SEQ_NAME[sm.best.seq] + ' <b>' + fmt(sm.best.v) + ' 辆</b>（占该标次 ' + sm.best.share.toFixed(1) + '%）；单次最低：' + sm.worst.year + ' 年' + SEQ_NAME[sm.worst.seq] + ' ' + fmt(sm.worst.v) + ' 辆');
+    lis.push('单次最高中标数量：' + sm.best.year + ' 年' + SEQ_NAME[sm.best.seq] + ' <b>' + fmt(sm.best.v) + ' 辆</b>（占该标次招标数量 ' + sm.best.share.toFixed(1) + '%）；单次最低中标数量：' + sm.worst.year + ' 年' + SEQ_NAME[sm.worst.seq] + ' ' + fmt(sm.worst.v) + ' 辆（占该标次招标数量 ' + sm.worst.share.toFixed(1) + '%）');
   }
-  var html = '<div class="self-view"><div class="sv-h">' + selfBadge('lg') + '本公司视角摘要</div>';
+  var html = '<div class="self-view"><div class="sv-h">' + selfBadge('lg') + '视角摘要</div>';
   lis.forEach(function(s){ html += '<div class="sv-li">' + s + '</div>'; });
   html += '</div>';
   return html;
@@ -1855,8 +1888,8 @@ function selfCompareHtml(idx){
     yrs.push(y + ' 年 ' + fmt(a) + ' / ' + fmt(b));
     if(a > b) higher++;
   });
-  return '<div class="self-cmp">与' + selfBadge() + '对比：该公司累计 <b>' + fmt(f.total) + ' 辆</b>（累计第 ' + (idx + 1) + ' 位），' + diffTxt
-    + '；逐年（该公司 / 本公司）：' + yrs.join(' · ') + '，' + YEAR_ORDER.length + ' 个年度中 ' + higher + ' 个年度高于本公司。</div>';
+  return '<div class="self-cmp">与' + selfBadge() + '对比：该公司累计中标数量 <b>' + fmt(f.total) + ' 辆</b>（累计第 ' + (idx + 1) + ' 位），' + diffTxt
+    + '；逐年中标数量（该公司 / 本公司）：' + yrs.join(' · ') + '，' + YEAR_ORDER.length + ' 个年度中 ' + higher + ' 个年度高于本公司。</div>';
 }
 
 function renderFirmPanel(idx){
@@ -1903,7 +1936,7 @@ function renderFirmPanel(idx){
     }
     return '<div class="mrow">'
          + '<div class="mhead"><span class="mi">' + (i + 1) + '</span><span class="mname">' + o.year + ' 年 · ' + SEQ_NAME[o.seq] + '</span><span class="mtot">' + fmt(o.v) + '<small>辆</small></span></div>'
-         + '<div class="msub">' + segLabel(o.block) + ' · 包 ' + (o.r[1] || '—') + ' · 占标段 ' + pct.toFixed(1) + '%</div>'
+         + '<div class="msub">' + segLabel(o.block) + ' · 包 ' + (o.r[1] || '—') + ' · 占标段招标数量 ' + pct.toFixed(1) + '%</div>'
          + (types.length ? '<div class="mtypes">' + types.join(' · ') + '</div>' : '')
          + '<div class="mbar"><i style="width:' + pct.toFixed(1) + '%"></i></div>'
          + '</div>';
@@ -1915,7 +1948,7 @@ function renderFirmPanel(idx){
   var topShare = pctOf(top.total, GRAND_TOTAL);
   var rel = top.total ? pctOf(total, top.total) : 0;
   var bestStat = best
-    ? '<div class="fp-stat"><div class="k">单次最高中标</div><div class="v">' + fmt(best.v) + '<small>辆 · ' + best.year + ' ' + SEQ_NAME[best.seq] + '</small></div></div>'
+    ? '<div class="fp-stat"><div class="k">单次最高中标数量</div><div class="v">' + fmt(best.v) + '<small>辆 · ' + best.year + ' ' + SEQ_NAME[best.seq] + '</small></div></div>'
     : '';
   var relLabel = (idx === 0) ? '累计第 1 名' : ('为第 1 名的 <b>' + rel.toFixed(0) + '%</b>');
   var isSelfPanel = (idx === SELF_IDX);
@@ -1924,21 +1957,21 @@ function renderFirmPanel(idx){
   return '<div class="fp-head"><span class="nm">' + (isSelfPanel ? selfBadge('lg') : '') + f.name + '</span><span class="hint">共 ' + rows.length + ' 条中标记录 · 覆盖 ' + roundsN + ' 个标次 · 按企业主体归并</span></div>'
        + selfExtra
        + '<div class="fp-stats">'
-       +   '<div class="fp-stat"><div class="k">累计中标（有明细标次）</div><div class="v">' + fmt(total) + '<small>辆</small></div></div>'
-       +   '<div class="fp-stat"><div class="k">占全部明细</div><div class="v">' + share.toFixed(1) + '<small>%</small></div></div>'
+       +   '<div class="fp-stat"><div class="k">累计中标数量（有明细标次）</div><div class="v">' + fmt(total) + '<small>辆</small></div></div>'
+       +   '<div class="fp-stat"><div class="k">占三年招标数量</div><div class="v">' + share.toFixed(1) + '<small>%</small></div></div>'
        +   '<div class="fp-stat"><div class="k">累计排名</div><div class="v">第 ' + rankNo + '<small>位 / 共 ' + FIRMS.length + ' 家</small></div></div>'
        +   bestStat
        + '</div>'
        + '<div class="fp-compare">'
-       +   '<div class="lbl"><span>占全部明细中标量 ' + fmt(total) + ' 辆（' + share.toFixed(1) + '%）</span><span>' + relLabel + '</span></div>'
+       +   '<div class="lbl"><span>累计中标数量 ' + fmt(total) + ' 辆（占三年招标数量 ' + share.toFixed(1) + '%）</span><span>' + relLabel + '</span></div>'
        +   '<div class="fp-track"><i style="width:' + Math.min(100, rel).toFixed(1) + '%"></i></div>'
-       +   '<div class="fp-sub">对比基准：第 1 名 ' + shortName(top.name) + ' 累计 ' + fmt(top.total) + ' 辆（' + topShare.toFixed(1) + '%）</div>'
+       +   '<div class="fp-sub">对比基准（中标数量）：第 1 名 ' + shortName(top.name) + ' 累计 ' + fmt(top.total) + ' 辆（占三年招标数量 ' + topShare.toFixed(1) + '%）</div>'
        + '</div>'
        + '<div class="fp-chart">' + cols + '</div><div class="fp-x">' + xlab + '</div>'
        + '<div class="d-only"><div class="scroll-hint">← 左右滑动表格查看完整列 →</div>'
-       + '<div class="table-wrap"><table class="ftable"><thead><tr><th>年度</th><th>标次</th><th>标段</th><th>中标包号</th><th>分车型数量</th><th>合计（辆）</th><th>占标段比例</th></tr></thead><tbody>' + trs + '</tbody></table></div></div>'
+       + '<div class="table-wrap"><table class="ftable"><thead><tr><th>年度</th><th>标次</th><th>标段</th><th>中标包号</th><th>分车型中标数量</th><th>中标数量合计（辆）</th><th>占标段招标数量</th></tr></thead><tbody>' + trs + '</tbody></table></div></div>'
        + '<div class="m-only m-list">' + cards + '</div>'
-       + '<div class="fp-note">仅统计有逐家明细的标次；本页收录的 2024–2026 年 6 个标次均有逐家明细，全部计入。份额按中标辆数计算。</div>';
+       + '<div class="fp-note">仅统计有逐家明细的标次；本页收录的 2024–2026 年 6 个标次均有逐家明细，全部计入。「占标段招标数量」＝该单位在该标段的中标数量 ÷ 该标段招标数量；「累计中标数量」「占三年招标数量」同理以三年招标数量为分母。份额按中标数量计算。</div>';
 }
 
 /* ============ 分析：本公司与主要对手 ============ */
@@ -2001,7 +2034,7 @@ function renderRivalsSection(){
     html += '<div class="rv-card">'
       + '<div class="rv-head">'
       +   '<span class="rv-nm"><span class="rv-rk" title="累计第 ' + (rIdx + 1) + ' 名">' + (rIdx + 1) + '</span>' + r.name + '</span>'
-      +   '<span class="rv-tot">三年合计 <b>' + fmt(r.total) + '</b> 辆</span>'
+      +   '<span class="rv-tot">三年中标数量合计 <b>' + fmt(r.total) + '</b> 辆</span>'
       +   '<span class="rv-diff ' + diffCls + '">' + diffTxt + '</span>'
       + '</div>'
       + '<div class="rv-grid">' + cols + '</div>'
@@ -2010,14 +2043,14 @@ function renderRivalsSection(){
 
   var pairCnt = higherCnt + lowerCnt + tieCnt;
   var sumHtml = '<div class="rv-sum">'
-    + '口径：对手＝累计中标量排名前 3 名中除本公司的单位；本公司当前列累计第 ' + (SELF_IDX + 1) + ' 位，故对手为 ' + rankList + '。'
-    + '三年共 ' + pairCnt + ' 组「本公司 / 对手」年度对比：本公司高于对手 <b>' + higherCnt + '</b> 组、低于 ' + lowerCnt + ' 组、持平 ' + tieCnt + ' 组。'
+    + '口径：对手＝累计中标数量排名前 3 名中除本公司的单位；本公司当前列累计第 ' + (SELF_IDX + 1) + ' 位，故对手为 ' + rankList + '。以下「多 / 少」「高 / 低」与差值均为<b>中标数量</b>（辆）对比。'
+    + '三年共 ' + pairCnt + ' 组「本公司 / 对手」年度对比：本公司中标数量高于对手 <b>' + higherCnt + '</b> 组、低于 ' + lowerCnt + ' 组、持平 ' + tieCnt + ' 组。'
     + '</div>';
 
   return '<div class="an-sec">'
     + '<div class="sec-title">二、本公司与主要对手（' + rivals.length + ' 家）</div>'
-    + '<div class="sec-sub">逐年对比本公司与该对手的中标辆数；条形按同一年度两者中的较大值等比缩放，本公司为主色、对手为浅色，本公司高于对手的年度以主色标注。</div>'
-    + '<div class="an-lead">' + selfBadge() + '本公司累计 <b>' + fmt(self.total) + ' 辆</b>（累计第 ' + (SELF_IDX + 1) + ' 位、占全部 ' + pctStr(self.total, GRAND_TOTAL) + '%）；以下 ' + rivals.length + ' 家对手三年合计 <b>' + fmt(rivalsSum) + ' 辆</b>（占全部 ' + pctStr(rivalsSum, GRAND_TOTAL) + '%），本公司为其 ' + pctStr(self.total, rivalsSum) + '%。</div>'
+    + '<div class="sec-sub">逐年对比本公司与该对手的中标数量（辆）；条形按同一年度两者中的较大值等比缩放，本公司为主色、对手为浅色，本公司中标数量高于对手的年度以主色标注。</div>'
+    + '<div class="an-lead">' + selfBadge() + '累计中标数量 <b>' + fmt(self.total) + ' 辆</b>（累计第 ' + (SELF_IDX + 1) + ' 位、占三年招标数量 ' + pctStr(self.total, GRAND_TOTAL) + '%）；以下 ' + rivals.length + ' 家对手三年中标数量合计 <b>' + fmt(rivalsSum) + ' 辆</b>（占三年招标数量 ' + pctStr(rivalsSum, GRAND_TOTAL) + '%），本公司为其 ' + pctStr(self.total, rivalsSum) + '%。</div>'
     + '<div class="rv-list">' + html + '</div>'
     + sumHtml
     + '</div>';
@@ -2026,6 +2059,8 @@ function renderRivalsSection(){
 /* ============ 分析界面渲染 ============ */
 function renderAnalysis(){
   var body = '';
+  /* 2024 年第二次第 1 标段（单列「中标数量（辆）」）招标数量，动态取自数据 */
+  var singleColT = singleColBlockTotal();
 
   /* 1. 单位份额排行（按年度堆叠） */
   var maxFirm = FIRMS.length ? FIRMS[0].total : 1;
@@ -2036,7 +2071,7 @@ function renderAnalysis(){
       var v = f.byYear[y] || 0;
       if(!v) return;
       var w = f.total ? (v / f.total * 100) : 0;
-      segs += '<span class="seg" style="width:' + w.toFixed(2) + '%;background:' + YEAR_COLORS[yi % YEAR_COLORS.length] + '" data-tip="' + y + ' 年 · ' + shortName(f.name) + ' ' + fmt(v) + ' 辆"></span>';
+      segs += '<span class="seg" style="width:' + w.toFixed(2) + '%;background:' + YEAR_COLORS[yi % YEAR_COLORS.length] + '" data-tip="' + y + ' 年 · ' + shortName(f.name) + ' 中标数量 ' + fmt(v) + ' 辆"></span>';
     });
     var barW = maxFirm ? (f.total / maxFirm * 100) : 0;
     var isSelfRow = (i === SELF_IDX);
@@ -2044,7 +2079,7 @@ function renderAnalysis(){
       + '<span class="rk">' + (i + 1) + '</span>'
       + '<span class="sn">' + (isSelfRow ? selfBadge() : '') + shortName(f.name) + '</span>'
       + '<span class="strack" style="width:' + barW.toFixed(2) + '%">' + segs + '</span>'
-      + '<span class="sval"><b>' + fmt(f.total) + '</b> 辆<em>占 ' + pctStr(f.total, GRAND_TOTAL) + '%</em></span>'
+      + '<span class="sval"><b>' + fmt(f.total) + '</b> 辆<em>占三年招标数量 ' + pctStr(f.total, GRAND_TOTAL) + '%</em></span>'
       + '</a>';
   });
   var yearLegend = '';
@@ -2052,11 +2087,11 @@ function renderAnalysis(){
     yearLegend += '<span><i style="background:' + YEAR_COLORS[yi % YEAR_COLORS.length] + '"></i>' + y + ' 年</span>';
   });
   body += '<div class="an-sec">'
-    + '<div class="sec-title">一、单位份额排行（2024–2026 累计，按年度堆叠）</div>'
-    + '<div class="sec-sub">按企业主体归并共 ' + FIRMS.length + ' 家；条形总长＝该单位累计中标量占第 1 名的比例，分段颜色＝各年度贡献；带「本公司」徽标与左侧主色描边的一条为本公司。</div>'
+    + '<div class="sec-title">一、单位中标份额排行（2024–2026 累计，按年度堆叠）</div>'
+    + '<div class="sec-sub">按企业主体归并共 ' + FIRMS.length + ' 家；条形总长＝该单位累计中标数量占第 1 名的比例，分段颜色＝各年度中标数量贡献；右侧百分比＝该单位累计中标数量 ÷ 三年招标数量（' + fmt(GRAND_TOTAL) + ' 辆）；带「本公司」徽标与左侧主色描边的一条为本公司。</div>'
     + '<div class="legend" style="margin:0 0 8px">' + yearLegend + '</div>'
     + '<div class="srank">' + sHtml + '</div>'
-    + '<div class="an-note">点击任一单位可跳转「厂家查询」查看其逐年包号、标段与份额。各单位累计之和为 ' + fmt(GRAND_TOTAL) + ' 辆。</div>'
+    + '<div class="an-note">点击任一单位可跳转「厂家查询」查看其逐年包号、标段与占标段招标数量。各单位累计中标数量之和＝三年招标数量 ' + fmt(GRAND_TOTAL) + ' 辆。</div>'
     + '</div>';
 
   /* 1.5 本公司与主要对手 */
@@ -2078,29 +2113,29 @@ function renderAnalysis(){
       var v = f.byYear[y] || 0;
       covered += v;
       if(!v) return;
-      segs += '<span class="seg" style="width:' + (v / total * 100).toFixed(2) + '%;background:' + CONC_COLORS[i] + '" data-tip="' + y + ' 年 · ' + shortName(f.name) + ' ' + fmt(v) + ' 辆（' + pctStr(v, total) + '%）"></span>';
+      segs += '<span class="seg" style="width:' + (v / total * 100).toFixed(2) + '%;background:' + CONC_COLORS[i] + '" data-tip="' + y + ' 年 · ' + shortName(f.name) + ' 中标数量 ' + fmt(v) + ' 辆（占当年招标数量 ' + pctStr(v, total) + '%）"></span>';
     });
     var others = total - covered;
     if(others > 0){
-      segs += '<span class="seg" style="width:' + (others / total * 100).toFixed(2) + '%;background:#cbd5e1" data-tip="' + y + ' 年 · 其他单位合计 ' + fmt(others) + ' 辆（' + pctStr(others, total) + '%）"></span>';
+      segs += '<span class="seg" style="width:' + (others / total * 100).toFixed(2) + '%;background:#cbd5e1" data-tip="' + y + ' 年 · 其他单位中标数量合计 ' + fmt(others) + ' 辆（占当年招标数量 ' + pctStr(others, total) + '%）"></span>';
     }
     var topf = list[0];
     var selfYv = selfYearVal(y), selfYRk = selfYearRank(y);
     var selfLine = '';
     if(hasSelf()){
       selfLine = (selfYv > 0)
-        ? '<div class="conc-self">' + selfBadge() + '<b>' + fmt(selfYv) + ' 辆</b> · 份额 ' + pctStr(selfYv, total) + '% · 第 ' + selfYRk + ' 位</div>'
+        ? '<div class="conc-self">' + selfBadge() + '<b>' + fmt(selfYv) + ' 辆</b> · 占当年招标数量 ' + pctStr(selfYv, total) + '% · 第 ' + selfYRk + ' 位</div>'
         : '<div class="conc-self">' + selfBadge() + '当年未见中标记录</div>';
     }
     concHtml += '<div class="conc-card">'
-      + '<div class="conc-h"><span class="cy">' + y + ' 年</span><span class="ct">' + fmt(total) + ' 辆</span></div>'
+      + '<div class="conc-h"><span class="cy">' + y + ' 年</span><span class="ct">招标数量 ' + fmt(total) + ' 辆</span></div>'
       + '<div class="conc-badges">'
-      +   '<span class="badge">CR3 <b>' + crN(list, 3).toFixed(1) + '%</b></span>'
-      +   '<span class="badge">CR5 <b>' + crN(list, 5).toFixed(1) + '%</b></span>'
+      +   '<span class="badge" title="当年中标数量前 3 家单位合计 ÷ 当年招标数量">CR3 <b>' + crN(list, 3).toFixed(1) + '%</b></span>'
+      +   '<span class="badge" title="当年中标数量前 5 家单位合计 ÷ 当年招标数量">CR5 <b>' + crN(list, 5).toFixed(1) + '%</b></span>'
       +   '<span class="badge">单位 <b>' + list.length + '</b> 家</span>'
       + '</div>'
       + '<div class="conc-bar">' + segs + '</div>'
-      + (topf ? '<div class="conc-top">第一：<a class="firm-link" href="#firm-' + topf.i + '" data-firm="' + topf.i + '" title="' + topf.name + '">' + shortName(topf.name) + '</a> ' + fmt(topf.v) + ' 辆（' + pctStr(topf.v, total) + '%）</div>' : '')
+      + (topf ? '<div class="conc-top">第一：<a class="firm-link" href="#firm-' + topf.i + '" data-firm="' + topf.i + '" title="' + topf.name + '">' + shortName(topf.name) + '</a> 中标数量 ' + fmt(topf.v) + ' 辆（占当年招标数量 ' + pctStr(topf.v, total) + '%）</div>' : '')
       + selfLine
       + '</div>';
   });
@@ -2113,10 +2148,10 @@ function renderAnalysis(){
   var crTrend = cr3Last < cr3First ? '下降' : (cr3Last > cr3First ? '上升' : '持平');
   body += '<div class="an-sec">'
     + '<div class="sec-title">三、年度格局变化：集中度与首位单位</div>'
-    + '<div class="sec-sub">CR3 / CR5＝当年中标量前 3 / 前 5 家单位合计占当年总量比重；' + YEAR_ORDER[0] + '→' + YEAR_ORDER[YEAR_ORDER.length - 1] + ' 年 CR3 ' + crTrend + '（' + cr3First.toFixed(1) + '% → ' + cr3Last.toFixed(1) + '%）。</div>'
+    + '<div class="sec-sub">CR3 / CR5＝当年中标数量前 3 / 前 5 家单位的中标数量合计 ÷ 当年招标数量；' + YEAR_ORDER[0] + '→' + YEAR_ORDER[YEAR_ORDER.length - 1] + ' 年 CR3 ' + crTrend + '（' + cr3First.toFixed(1) + '% → ' + cr3Last.toFixed(1) + '%）。</div>'
     + '<div class="legend" style="margin:0 0 10px">' + concLegend + '</div>'
     + '<div class="conc-grid">' + concHtml + '</div>'
-    + '<div class="an-note">每年中标单位均为 ' + FIRMS.length + ' 家（按企业主体归并）；占比条为当年 100% 堆叠，颜色固定对应累计前 5 家单位，其余归入「其他单位」。</div>'
+    + '<div class="an-note">每年中标单位均为 ' + FIRMS.length + ' 家（按企业主体归并）；占比条为当年 100% 堆叠，各段＝该单位当年中标数量 ÷ 当年招标数量，颜色固定对应累计中标数量前 5 家单位，其余归入「其他单位」。</div>'
     + '</div>';
 
   /* 3. 车型 / 速度级结构 */
@@ -2127,9 +2162,9 @@ function renderAnalysis(){
     var a = st.keys['160'] || 0, b = st.keys['140'] || 0;
     var other = total - a - b;
     var segs = '';
-    if(a > 0) segs += '<span class="st-seg" style="width:' + (a / total * 100).toFixed(2) + '%;background:#16337a" data-tip="' + st.y + ' 年 · 160 km/h ' + fmt(a) + ' 辆（' + pctStr(a, total) + '%）"></span>';
-    if(b > 0) segs += '<span class="st-seg" style="width:' + (b / total * 100).toFixed(2) + '%;background:#3b82f6" data-tip="' + st.y + ' 年 · 140 km/h ' + fmt(b) + ' 辆（' + pctStr(b, total) + '%）"></span>';
-    if(other > 0) segs += '<span class="st-seg" style="width:' + (other / total * 100).toFixed(2) + '%;background:#d9a441" data-tip="' + st.y + ' 年 · 其他口径 ' + fmt(other) + ' 辆（' + pctStr(other, total) + '%）"></span>';
+    if(a > 0) segs += '<span class="st-seg" style="width:' + (a / total * 100).toFixed(2) + '%;background:#16337a" data-tip="' + st.y + ' 年 · 160 km/h 招标数量 ' + fmt(a) + ' 辆（占当年招标数量 ' + pctStr(a, total) + '%）"></span>';
+    if(b > 0) segs += '<span class="st-seg" style="width:' + (b / total * 100).toFixed(2) + '%;background:#3b82f6" data-tip="' + st.y + ' 年 · 140 km/h 招标数量 ' + fmt(b) + ' 辆（占当年招标数量 ' + pctStr(b, total) + '%）"></span>';
+    if(other > 0) segs += '<span class="st-seg" style="width:' + (other / total * 100).toFixed(2) + '%;background:#d9a441" data-tip="' + st.y + ' 年 · 其他口径招标数量 ' + fmt(other) + ' 辆（占当年招标数量 ' + pctStr(other, total) + '%）"></span>';
     var parts = [];
     if(a > 0) parts.push('160 km/h ' + fmt(a));
     if(b > 0) parts.push('140 km/h ' + fmt(b));
@@ -2145,7 +2180,7 @@ function renderAnalysis(){
   var keys = structKeyList();
   var tableHtml = '<table class="ctable"><thead><tr><th>公示列名归类</th>';
   YEAR_ORDER.forEach(function(y){ tableHtml += '<th>' + y + '</th>'; });
-  tableHtml += '<th>合计</th></tr></thead><tbody>';
+  tableHtml += '<th>招标数量合计<span class="d-only">（辆）</span></th></tr></thead><tbody>';
   keys.forEach(function(k, ki){
     var rowTotal = 0, cells = '';
     YEAR_ORDER.forEach(function(y){
@@ -2162,16 +2197,16 @@ function renderAnalysis(){
     grand += t;
     totCells += '<td>' + fmt(t) + '</td>';
   });
-  tableHtml += '<tr class="ctot"><td>各年合计（辆）</td>' + totCells + '<td>' + fmt(grand) + '</td></tr>';
+  tableHtml += '<tr class="ctot"><td>各年招标数量合计（辆）</td>' + totCells + '<td>' + fmt(grand) + '</td></tr>';
   tableHtml += '</tbody></table>';
 
   body += '<div class="an-sec">'
-    + '<div class="sec-title">四、车型 / 速度级结构（按公示列名动态汇总）</div>'
-    + '<div class="sec-sub">按各标段公示列名归类汇总；不同年份列名口径不同，缺失列以「—」表示，不做推算。</div>'
+    + '<div class="sec-title">四、车型 / 速度级结构（按公示列名汇总的招标数量）</div>'
+    + '<div class="sec-sub">按各标段公示列名归类汇总招标数量（＝各单位中标数量逐家合计，各列之和等于当年招标数量）；不同年份列名口径不同，缺失列以「—」表示，不做推算。</div>'
     + '<div class="legend" style="margin:0 0 10px"><span><i style="background:#16337a"></i>160 km/h</span><span><i style="background:#3b82f6"></i>140 km/h</span><span><i style="background:#d9a441"></i>其他口径（2024 年 120 km/h、25G/25T、未标车型）</span></div>'
     + '<div class="st-wrap">' + stHtml + '</div>'
     + '<div class="table-wrap" style="border-radius:10px">' + tableHtml + '</div>'
-    + '<div class="an-note">口径说明：2024 年第一次招标第 1 标段按速度级（160/140/120 km/h）分包、第 2 标段按 25G/25T 车型分包；第二次招标第 1 标段仅公示「中标数量（辆）」未分车型（1,418 辆），第 2 标段按 25G/25T 分包；2025–2026 年各标次统一按 160 km/h、140 km/h 两列公示。跨年比较 160/140 km/h 时请注意 2024 年含上述其他口径。</div>'
+    + '<div class="an-note">表内数值单位：辆。口径说明：上表与条形均为招标数量。2024 年第一次招标第 1 标段按速度级（160/140/120 km/h）分包、第 2 标段按 25G/25T 车型分包；2024 年第二次招标第 1 标段公示列名为「中标数量（辆）」、未再分车型' + (singleColT !== null ? '（该标段招标数量 ' + fmt(singleColT) + ' 辆）' : '') + '，第 2 标段按 25G/25T 分包；2025–2026 年各标次统一按 160 km/h、140 km/h 两列公示。跨年比较 160/140 km/h 时请注意 2024 年含上述其他口径。</div>'
     + '</div>';
 
   /* 4. 各单位逐年中标热力表 */
@@ -2183,7 +2218,7 @@ function renderAnalysis(){
   var heat = '<div class="heat">';
   heat += '<div class="hrow hhead"><div>中标单位</div>';
   YEAR_ORDER.forEach(function(y){ heat += '<div>' + y + '</div>'; });
-  heat += '<div>三年合计</div></div>';
+  heat += '<div>三年中标数量合计</div></div>';
   FIRMS.forEach(function(f, i){
     var isSelfHeat = (i === SELF_IDX);
     heat += '<div class="hrow' + (isSelfHeat ? ' self' : '') + '">';
@@ -2196,12 +2231,12 @@ function renderAnalysis(){
       var cellStyle = v
         ? 'background:rgba(15,43,107,' + alpha.toFixed(3) + ');' + (alpha >= 0.6 ? 'color:#fff;' : '')
         : 'color:#94a3b8;';
-      var tip = y + ' 年 · ' + shortName(f.name) + ' ' + (v ? fmt(v) + ' 辆（占当年 ' + pctStr(v, yearTotal(y)) + '%）' : '无中标明细');
+      var tip = y + ' 年 · ' + shortName(f.name) + ' 中标数量 ' + (v ? fmt(v) + ' 辆（占当年招标数量 ' + pctStr(v, yearTotal(y)) + '%）' : '无中标明细');
       heat += '<div class="hcell' + (alpha >= 0.6 ? ' hot' : '') + '" style="' + cellStyle + '" data-tip="' + tip + '">' + (v ? fmt(v) : '—') + '</div>';
     });
     heat += '<div class="hcell" style="font-weight:700;color:#0b1a33">' + fmt(f.total) + '</div></div>';
   });
-  heat += '<div class="hrow hfoot"><div>年度合计（辆）</div>';
+  heat += '<div class="hrow hfoot"><div>招标数量合计<span class="d-only">（辆）</span></div>';
   YEAR_ORDER.forEach(function(y){ heat += '<div>' + fmt(yearTotal(y)) + '</div>'; });
   heat += '<div>' + fmt(GRAND_TOTAL) + '</div></div>';
   heat += '</div>';
@@ -2211,8 +2246,8 @@ function renderAnalysis(){
     yoyParts.push(y + ' 年 ' + signedPct(yearTotal(y), yearTotal(YEAR_ORDER[yi - 1])));
   });
   body += '<div class="an-sec">'
-    + '<div class="sec-title">五、各单位逐年中标热力表</div>'
-    + '<div class="sec-sub">颜色越深＝该单位当年中标辆数越多（全表最深格为最大值）；年度合计同比：' + yoyParts.join('、') + '。点击单位查看明细。</div>'
+    + '<div class="sec-title">五、各单位逐年中标数量热力表</div>'
+    + '<div class="sec-sub">格内数字为该单位当年中标数量，颜色越深＝中标数量越多（全表最深格为最大值）；年度合计行为当年招标数量（等于各年各单位中标数量之和），年度招标数量同比：' + yoyParts.join('、') + '。点击单位查看明细。</div>'
     + heat
     + '<div class="an-note">按企业主体归并；单位名称为简称，鼠标悬停/点击可查看全称与明细。公示口径差异与缺口见「说明」界面。</div>'
     + '</div>';
@@ -2229,7 +2264,7 @@ function renderAboutStrip(){
   el.innerHTML = ''
     + '<div class="as-item"><span class="ask">统计年度</span><span class="asv">' + YEARS.length + ' 个</span><span class="asn">' + YEAR_ORDER[0] + '–' + YEAR_ORDER[YEAR_ORDER.length - 1] + '</span></div>'
     + '<div class="as-item"><span class="ask">标次</span><span class="asv">' + detailRounds + ' 个</span><span class="asn">每年两次 · 均有逐家明细</span></div>'
-    + '<div class="as-item"><span class="ask">中标合计</span><span class="asv">' + fmt(GRAND_TOTAL) + ' 辆</span><span class="asn">不含金额（公示未披露）</span></div>'
+    + '<div class="as-item"><span class="ask">招标数量合计</span><span class="asv">' + fmt(GRAND_TOTAL) + ' 辆</span><span class="asn">不含金额（公示未披露）</span></div>'
     + '<div class="as-item"><span class="ask">中标单位</span><span class="asv">' + FIRMS.length + ' 家</span><span class="asn">按企业主体归并</span></div>';
 }
 
