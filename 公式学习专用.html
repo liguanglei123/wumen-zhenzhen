@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 年铁路客车厂修一标 · 评标公式与参数说明</title>
+<meta name="description" content="2027 年铁路客车厂修第一次招标评标公式与 9 个参数（Ci、Ct、Cz、β1–β6、TZ）的逐项说明与影响标注，含 160 km/h 配额规则与青岛中车四方算例，手机适配。">
+<style>
+  :root{
+    --bg:#f2f6fd; --card:#ffffff; --ink:#0e2147; --ink2:#42557a; --ink3:#7c8ca7;
+    --line:#dfe8f6; --line2:#eef3fb;
+    --brand:#12306b; --brand2:#2c5cc5; --brand3:#3b82f6;
+    --brand-soft:#eef4ff; --brand-soft2:#f7faff;
+    --ok:#0f766e; --ok-soft:#e7f6f2; --ok-line:#b9e2d9;
+    --warn:#9a5b0b; --warn-soft:#fdf4e3; --warn-line:#eed7ab;
+    --hi:#b3261e; --hi-soft:#fdecea; --hi-line:#f2c3bd;
+    --shadow:0 1px 2px rgba(15,32,66,.04), 0 10px 24px -16px rgba(15,32,66,.22);
+    --mono:Consolas,"SFMono-Regular","Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:15px; line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 14px}
+  a{color:var(--brand2)}
+
+  /* 顶部 */
+  .hero{position:relative; overflow:hidden; color:#fff; padding:26px 0 18px;
+    background:linear-gradient(135deg,#0a1c40 0%,#12306b 48%,#1d45a3 118%)}
+  .hero::before{content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:36px 36px}
+  .hero .wrap{position:relative; z-index:1}
+  .eyebrow{font-size:11.5px; letter-spacing:1.4px; color:#a9c6f5; margin-bottom:4px}
+  .hero h1{margin:0; font-size:23px; line-height:1.35; font-weight:700; letter-spacing:.3px}
+  .hero .lead{margin:8px 0 0; font-size:13px; color:#c4d7f6; line-height:1.75}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
+  .chip{display:inline-flex; align-items:baseline; gap:4px; font-size:11.5px; color:#c9dbf8; line-height:1.55;
+    border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.07); padding:3px 9px; border-radius:999px}
+  .chip b{color:#fff; font-size:12.5px; font-weight:700}
+
+  /* 锚点导航 */
+  .toc{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
+  .toc a{display:inline-block; font-size:12px; color:#fff; text-decoration:none; padding:4px 10px; border-radius:999px;
+    border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.10)}
+  .toc a:active{background:rgba(255,255,255,.24)}
+
+  main{padding:14px 0 10px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 15px; margin:0 0 14px; box-shadow:var(--shadow)}
+  .card h2{display:flex; align-items:center; gap:8px; margin:0 0 10px; font-size:17px; line-height:1.4; font-weight:700; color:var(--brand)}
+  .card h2 .n{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:8px;
+    background:var(--brand2); color:#fff; font-size:13px; font-weight:700; font-family:var(--mono)}
+  .card h3{margin:16px 0 6px; font-size:15px; color:var(--brand); font-weight:700}
+  .sub{font-size:12.5px; color:var(--ink2); margin:6px 0 8px; line-height:1.7}
+  .muted{color:var(--ink3); font-size:12px}
+
+  /* 公式 */
+  .formula-box{margin:6px 0 12px; padding:12px 12px; border-radius:12px; background:var(--brand-soft); border:1px solid #d4e2fb; border-left:4px solid var(--brand2);
+    font-family:var(--mono); font-size:13.5px; line-height:1.9; color:var(--ink); word-break:break-word}
+  .formula-box .f-line{display:block}
+  .formula-box .f-main{font-size:14px; font-weight:700; color:var(--brand)}
+  .formula-box .op{color:var(--ink3)}
+  .terms{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 4px}
+  .term{flex:1 1 150px; min-width:132px; background:var(--brand-soft2); border:1px solid var(--line2); border-radius:10px; padding:8px 9px}
+  .term b{display:block; font-family:var(--mono); font-size:12.5px; color:var(--brand2)}
+  .term span{display:block; font-size:12px; color:var(--ink2); line-height:1.5}
+  .term em{display:block; font-style:normal; font-size:11.5px; color:var(--hi); font-weight:700; margin-top:2px}
+
+  ul.plain, ol.plain{margin:6px 0 0; padding-left:1.15em}
+  ul.plain li, ol.plain li{margin:0 0 6px}
+  b.k{color:var(--brand); font-family:var(--mono); font-size:13.5px}
+
+  /* 滚动表格 */
+  .scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:8px 0 6px; border:1px solid var(--line2); border-radius:10px}
+  .scroll-tip{margin:6px 0 -2px; text-align:right; font-size:11.5px; color:var(--ink3); line-height:1.5}
+  table{border-collapse:collapse; width:100%; font-size:12.5px; line-height:1.55; min-width:520px}
+  th,td{padding:7px 8px; text-align:left; border-bottom:1px solid var(--line2); vertical-align:top}
+  thead th{background:var(--brand-soft); color:var(--brand); font-weight:700; font-size:12px; white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:nth-child(even) td{background:var(--brand-soft2)}
+  td.num, th.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+  tr.total td{background:var(--brand-soft); font-weight:700; color:var(--brand)}
+  .neg{color:var(--hi)}
+  .pos{color:var(--ok)}
+
+  .callout{margin:10px 0 4px; padding:10px 12px; border-radius:10px; background:var(--warn-soft); border:1px solid var(--warn-line); color:var(--ink); font-size:12.5px; line-height:1.75}
+  .callout b{color:var(--warn)}
+  .callout.info{background:var(--brand-soft); border-color:#d4e2fb}
+  .callout.info b{color:var(--brand)}
+  .callout.ok{background:var(--ok-soft); border-color:var(--ok-line)}
+  .callout.ok b{color:var(--ok)}
+
+  /* 参数卡 */
+  .param{border:1px solid var(--line); border-radius:12px; padding:12px 12px 8px; margin:10px 0}
+  .param.self{border-color:#b8cdf6; background:#fafcff}
+  .p-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 8px; margin-bottom:4px}
+  .p-code{display:inline-block; padding:1px 7px; border-radius:6px; background:var(--brand2); color:#fff; font-family:var(--mono); font-size:12.5px; font-weight:700}
+  .p-name{font-size:15px; font-weight:700; color:var(--ink)}
+  .p-tag{font-size:11.5px; color:var(--ink2); background:var(--line2); border:1px solid var(--line); padding:1px 7px; border-radius:999px}
+  .p-tag.w{color:var(--hi); background:var(--hi-soft); border-color:var(--hi-line); font-weight:700}
+  .p-tag.s{color:var(--ok); background:var(--ok-soft); border-color:var(--ok-line); font-weight:700}
+  .bar{height:7px; border-radius:99px; background:var(--line2); overflow:hidden; margin:6px 0 8px}
+  .bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#2c5cc5,#5b8def)}
+  .bar.hi i{background:linear-gradient(90deg,#b3261e,#e06258)}
+  .bar-lbl{display:flex; justify-content:space-between; font-size:11.5px; color:var(--ink3); margin:-4px 0 6px; font-variant-numeric:tabular-nums}
+  .p-body{margin:0; font-size:13.5px; line-height:1.8}
+  .p-body p{margin:0 0 7px}
+  .p-body .lbl{display:inline-block; min-width:4.4em; color:var(--brand); font-weight:700}
+  .imp{display:inline-block; padding:1px 6px; border-radius:6px; background:var(--hi-soft); color:var(--hi); font-weight:700; font-variant-numeric:tabular-nums; font-size:12.5px}
+  .imp.ok{background:var(--ok-soft); color:var(--ok)}
+  .def{font-family:var(--mono); font-size:12px; background:var(--brand-soft2); border:1px dashed var(--line); border-radius:8px; padding:6px 8px; line-height:1.75; color:var(--ink2); word-break:break-word}
+
+  .backtop{display:block; text-align:right; font-size:12px; margin:-2px 0 8px}
+  .backtop a{text-decoration:none; color:var(--ink3)}
+  .next{display:block; margin:14px 0 0; padding:12px 14px; border-radius:12px; background:var(--brand2); color:#fff; text-decoration:none; text-align:center; font-weight:700; font-size:14px}
+  footer{padding:4px 0 26px; font-size:11.5px; color:var(--ink3); line-height:1.8}
+  footer p{margin:4px 0}
+
+  @media (min-width:700px){
+    body{font-size:15px}
+    .hero{padding:34px 0 24px}
+    .hero h1{font-size:28px}
+    .card{padding:22px 22px}
+    .formula-box{font-size:15px}
+    .formula-box .f-main{font-size:16px}
+    .terms .term{flex:1 1 170px}
+    .scroll-tip{display:none}
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">2027 年铁路客车厂修第一次招标 · 学习 / 查阅版</div>
+    <h1>评标公式与参数说明</h1>
+    <p class="lead">每家能中多少辆 = 招标总量 × 综合得分率。本页把公式拆成 9 个参数（3 个份额 + 6 个名次系数），逐项说明「是什么、怎么算、影响多大」，并附 160 km/h 配额规则与本公司算例。手机直接看，无需联网。</p>
+    <div class="chips">
+      <span class="chip">招标总量 <b>2,814 辆</b></span>
+      <span class="chip">120 km/h <b>1,697</b></span>
+      <span class="chip">140 km/h <b>355</b></span>
+      <span class="chip">160 km/h <b>762</b></span>
+      <span class="chip">份额权重 <b>1.0</b> ＋ β 权重 <b>1.0</b></span>
+    </div>
+    <nav class="toc" aria-label="页面目录">
+      <a href="#formula">① 总公式</a>
+      <a href="#impact">② 影响速查</a>
+      <a href="#params">③ 逐项说明</a>
+      <a href="#km160">④ 160 km/h</a>
+      <a href="#example">⑤ 算例</a>
+      <a href="#source">⑥ 来源口径</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ① 总公式 -->
+  <section class="card" id="formula">
+    <h2><span class="n">1</span>总公式：一句话看懂</h2>
+    <div class="formula-box" role="img" aria-label="Ti 等于 TZ 乘以括号 0.6 Ci 加 0.1 Ct 加 0.3 Cz 加 0.1 β1 加 0.2 β2 加 0.2 β3 加 0.05 β4 加 0.2 β5 加 0.25 β6">
+      <span class="f-line f-main">Ti = TZ × ( 0.6·Ci + 0.1·Ct + 0.3·Cz + 0.1·β1 + 0.2·β2 + 0.2·β3 + 0.05·β4 + 0.2·β5 + 0.25·β6 )</span>
+      <span class="f-line"><span class="op">其中：</span>TZ = 2,814 辆（120 km/h 1,697 ＋ 140 km/h 355 ＋ 160 km/h 762）</span>
+      <span class="f-line"><span class="op">括号内 = 综合得分率（9 项权重合计 2.0，但 9 家得分率合计恒为 1）</span></span>
+    </div>
+
+    <div class="terms">
+      <div class="term"><b>0.60 × Ci</b><span>历史份额（近三年中标量）</span><em>+1 个百分点 ≈ +16.9 辆</em></div>
+      <div class="term"><b>0.10 × Ct</b><span>台位份额</span><em>+1 个百分点 ≈ +2.8 辆</em></div>
+      <div class="term"><b>0.30 × Cz</b><span>安全质量得分份额</span><em>每 1 分 ≈ +1.05 辆</em></div>
+      <div class="term"><b>0.10 × β1</b><span>价格名次系数</span><em>升 1 名 ≈ +2.81 辆</em></div>
+      <div class="term"><b>0.20 × β2</b><span>质量管理名次系数</span><em>升 1 名 ≈ +5.63 辆</em></div>
+      <div class="term"><b>0.20 × β3</b><span>用户满意度名次系数</span><em>升 1 名 ≈ +5.63 辆</em></div>
+      <div class="term"><b>0.05 × β4</b><span>商务名次系数</span><em>升 1 名 ≈ +1.41 辆</em></div>
+      <div class="term"><b>0.20 × β5</b><span>厂修质量名次系数</span><em>升 1 名 ≈ +5.63 辆</em></div>
+      <div class="term"><b>0.25 × β6</b><span>合同兑现率名次系数</span><em>升 1 名 ≈ +7.04 辆</em></div>
+    </div>
+
+    <ul class="plain">
+      <li><b>Ti</b>：该投标人的<i>综合中标数量</i>（定标排序的量，取整后即中标数量）。</li>
+      <li><b>TZ</b>：本次招标总数量 2,814 辆（符合入厂厂修 A4、A5 条件的铁路客车）。</li>
+      <li><b>两组权重</b>：基础份额三项 0.6 + 0.1 + 0.3 = <b>1.0</b>；评价系数六项 0.1 + 0.2 + 0.2 + 0.05 + 0.2 + 0.25 = <b>1.0</b>。</li>
+      <li><b>为什么 Ti 合计一定等于 2,814</b>：9 家的 Ci、Ct、Cz 各自合计为 1；每列 β 名次是 1–9 的完整排列时，该列取值（+4% … −4%）9 家合计为 0。所以 9 家得分率合计 = 1.0000，乘 TZ 后 Ti 合计 = 2,814 辆。</li>
+      <li><b>β 名次怎么换算成取值</b>：名次 r → (5 − r)%。第 1 名 +4%、第 2 名 +3%、第 3 名 +2%、第 4 名 +1%、第 5 名 0、第 6 名 −1%、第 7 名 −2%、第 8 名 −3%、第 9 名 −4%（公式里用 +0.04 … −0.04）。</li>
+    </ul>
+  </section>
+
+  <!-- ② 影响速查 -->
+  <section class="card" id="impact">
+    <h2><span class="n">2</span>参数影响速查</h2>
+    <p class="sub">统一按 TZ = 2,814 辆、当前默认合计（历史量 13,667 辆、台位 1,346 个、安全质量得分 801 分）折算成辆数，方便横向比较「哪个参数更值钱」。实际数会随合计变化。</p>
+    <p class="sub scroll-tip">左右滑动表格可看全部列 →</p>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>参数</th>
+            <th class="num">权重</th>
+            <th>单位变化 → Ti 影响</th>
+            <th>名次 / 份额全距</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><b>β6</b> 合同兑现率</td><td class="num">0.25</td><td>升 1 名 <span class="imp">+7.04 辆</span></td><td>第 9→第 1：+56.3 辆</td></tr>
+          <tr><td><b>β2</b> 质量管理</td><td class="num">0.20</td><td>升 1 名 <span class="imp">+5.63 辆</span></td><td>第 9→第 1：+45.0 辆</td></tr>
+          <tr><td><b>β3</b> 用户满意度</td><td class="num">0.20</td><td>升 1 名 <span class="imp">+5.63 辆</span></td><td>第 9→第 1：+45.0 辆</td></tr>
+          <tr><td><b>β5</b> 厂修质量</td><td class="num">0.20</td><td>升 1 名 <span class="imp">+5.63 辆</span></td><td>第 9→第 1：+45.0 辆</td></tr>
+          <tr><td><b>β1</b> 价格</td><td class="num">0.10</td><td>升 1 名 <span class="imp">+2.81 辆</span></td><td>第 9→第 1：+22.5 辆</td></tr>
+          <tr><td><b>β4</b> 商务</td><td class="num">0.05</td><td>升 1 名 <span class="imp">+1.41 辆</span></td><td>第 9→第 1：+11.3 辆</td></tr>
+          <tr><td><b>Ci</b> 历史份额</td><td class="num">0.60</td><td>+1 个百分点 <span class="imp">+16.9 辆</span></td><td>理论 0→100%：+1,688 辆</td></tr>
+          <tr><td><b>Cz</b> 安全质量份额</td><td class="num">0.30</td><td>+1 个百分点 +8.4 辆<br>每 1 分 <span class="imp ok">+1.05 辆</span></td><td>理论 0→100%：+844 辆</td></tr>
+          <tr><td><b>Ct</b> 台位份额</td><td class="num">0.10</td><td>+1 个百分点 +2.8 辆<br>每 10 个台位 +2.1 辆</td><td>理论 0→100%：+281 辆</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <b>怎么读这张表：</b>β 类的「升 1 名」= 取值 +1 个百分点（如 +2% → +3%），Ti 增加 = 2,814 × 权重 × 1%。β6 是影响最大的单项（权重 0.25，升 1 名 7.04 辆，从第 9 到第 1 差 56.3 辆）。份额类里 Ci 最重（权重 0.60），Cz 次之，Ct 最小。「全距」是理论极值（份额 0→100% 或名次第 9→第 1），只用来比权重，实际份额不会差这么多。
+    </div>
+  </section>
+
+  <!-- ③ 逐项参数说明 -->
+  <section class="card" id="params">
+    <h2><span class="n">3</span>逐项参数说明</h2>
+    <p class="sub">每张卡片：参数含义 → 算法 → 当前默认数据 → 影响标注。蓝色条是公式权重占 0.60 的比例。</p>
+
+    <!-- TZ -->
+    <article class="param">
+      <div class="p-head"><span class="p-code">TZ</span><span class="p-name">本次招标总数量</span><span class="p-tag">公式乘数</span></div>
+      <div class="p-body">
+        <p><span class="lbl">是什么</span>本次招标符合条件的铁路客车总量，是公式的乘数，不是评分项。</p>
+        <p><span class="lbl">怎么算</span>按招标文件速度等级汇总：120 km/h 1,697 辆 ＋ 140 km/h 355 辆 ＋ 160 km/h 762 辆 ＝ <b>2,814 辆</b>。</p>
+        <p><span class="lbl">影响</span>9 家 Ti 合计 = TZ；总量每 +1 辆，9 家合计 +1 辆。<span class="imp ok">TZ +100 辆 → 9 家合计 +100 辆</span>（各自按得分率分摊）。</p>
+      </div>
+    </article>
+
+    <!-- Ci -->
+    <article class="param">
+      <div class="p-head"><span class="p-code">Ci</span><span class="p-name">历史生产数量评价系数</span><span class="p-tag w">权重 0.60</span><span class="p-tag">份额类</span></div>
+      <div class="bar hi"><i style="width:100%"></i></div>
+      <div class="bar-lbl"><span>权重占 100%（0.60/0.60）</span><span>+1pp ≈ +16.9 辆</span></div>
+      <div class="p-body">
+        <p><span class="lbl">算法</span><b class="k">Ci = 该投标人近三年（2024–2026）累计中标数量 ÷ 9 家合计</b>。当前默认合计 13,667 辆。</p>
+        <p><span class="lbl">默认值</span></p>
+        <div class="def">成都 1,960｜柳州 1,853｜长春 1,731｜青岛 1,682｜唐山 1,533｜浦镇 1,389｜沈阳 1,348｜广州 1,201｜西安 970（合计 13,667 辆）<br>份额 Ci：14.34%｜13.56%｜12.67%｜12.31%｜11.22%｜10.16%｜9.86%｜8.79%｜7.10%</div>
+        <p><span class="lbl">影响标注</span><span class="imp">份额每 +1 个百分点 → Ti +16.9 辆</span>（2,814 × 0.60 × 1%）。权重 0.60 是全公式最高；仅 Ci 一项，最高成都 14.34% 与最低西安 7.10% 就相差约 <b>122.2 辆</b>（0.60 × 2,814 × 7.24 个百分点）。</p>
+        <p><span class="lbl">注意</span>分母是 9 家输入合计，改任何一家的历史量，份额都会整体微变（此消彼长）。</p>
+      </div>
+    </article>
+
+    <!-- Ct -->
+    <article class="param">
+      <div class="p-head"><span class="p-code">Ct</span><span class="p-name">台位数量评价系数</span><span class="p-tag w">权重 0.10</span><span class="p-tag">份额类</span></div>
+      <div class="bar"><i style="width:17%"></i></div>
+      <div class="bar-lbl"><span>权重占 17%（0.10/0.60）</span><span>+1pp ≈ +2.8 辆</span></div>
+      <div class="p-body">
+        <p><span class="lbl">算法</span><b class="k">Ct = 该投标人台位数量 ÷ 全部投标人台位总数</b>。当前默认合计 1,346 个。</p>
+        <p><span class="lbl">默认值</span></p>
+        <div class="def">成都 167｜柳州 182｜长春 186｜青岛 179｜唐山 150｜浦镇 143｜沈阳 122｜广州 95｜西安 122（合计 1,346 个）<br>份额 Ct：12.41%｜13.52%｜13.82%｜13.30%｜11.14%｜10.62%｜9.06%｜7.06%｜9.06%</div>
+        <p><span class="lbl">影响标注</span><span class="imp">份额每 +1 个百分点 → Ti +2.8 辆</span>；每增加 10 个台位约 <b>+2.1 辆</b>（2,814 × 0.10 × 10 ÷ 1,346）。权重最小，仅 Ct 一项最高长春 13.82% 与最低广州 7.06% 相差约 <b>19.0 辆</b>。</p>
+      </div>
+    </article>
+
+    <!-- Cz -->
+    <article class="param">
+      <div class="p-head"><span class="p-code">Cz</span><span class="p-name">安全质量评价得分系数</span><span class="p-tag w">权重 0.30</span><span class="p-tag">份额类</span></div>
+      <div class="bar"><i style="width:50%"></i></div>
+      <div class="bar-lbl"><span>权重占 50%（0.30/0.60）</span><span>每 1 分 ≈ +1.05 辆</span></div>
+      <div class="p-body">
+        <p><span class="lbl">算法</span><b class="k">Cz = 该投标人安全质量评价得分 ÷ 全部投标人安全质量评价得分合计</b>。当前默认合计 801 分。</p>
+        <p><span class="lbl">默认值</span></p>
+        <div class="def">成都 97｜柳州 94｜长春 100｜青岛 58｜唐山 91｜浦镇 67｜沈阳 100｜广州 94｜西安 100（合计 801 分）<br>份额 Cz：12.11%｜11.74%｜12.48%｜7.24%｜11.36%｜8.36%｜12.48%｜11.74%｜12.48%</div>
+        <p><span class="lbl">影响标注</span><span class="imp">每 +1 分 ≈ +1.05 辆</span>（2,814 × 0.30 ÷ 801）；<span class="imp">份额每 +1 个百分点 → Ti +8.4 辆</span>。仅 Cz 一项，最高 12.48%（长春/沈阳/西安）与最低青岛 7.24% 相差约 <b>44.2 辆</b>。</p>
+        <p><span class="lbl">注意</span>某家得分变化时，分子和合计（分母）同时变化，实际增量略小于按固定 801 分的线性折算。</p>
+      </div>
+    </article>
+
+    <h3>β1–β6：六个名次系数（每列必须是 1–9 的完整排列）</h3>
+    <p class="sub">β 的共同规则：按该项评价的排名，第 1 名取 +4%、第 2 名 +3%、第 3 名 +2%、第 4 名 +1%、第 5 名 0%、第 6 名 −1%、第 7 名 −2%、第 8 名 −3%、第 9 名 −4%。每列 9 家名次不能重复、不能缺名次，否则测算页会标红且不输出结果。升 1 名 = 取值 +1 个百分点，Ti 增加 = 2,814 × 权重 × 1%。</p>
+
+    <!-- β1 -->
+    <article class="param">
+      <div class="p-head"><span class="p-code">β1</span><span class="p-name">价格评价系数</span><span class="p-tag w">权重 0.10</span><span class="p-tag s">升 1 名 +2.81 辆</span></div>
+      <div class="bar"><i style="width:17%"></i></div>
+      <div class="bar-lbl"><span>权重占 17%（0.10/0.60）</span><span>第 9→第 1：+22.5 辆</span></div>
+      <div class="p-body">
+        <p><span class="lbl">是什么</span>价格评价排名对应的系数（价格越低、商务条件越优者名次越靠前，具体以评标办法为准）。</p>
+        <p><span class="lbl">影响标注</span><span class="imp">升 1 名 +2.81 辆</span>；从第 9 名升到第 1 名（+8 个百分点）共 <b>+22.5 辆</b>。权重 0.10，影响中等。</p>
+      </div>
+    </article>
+
+    <!-- β2 -->
+    <article class="param">
+      <div class="p-head"><span class="p-code">β2</span><span class="p-name">质量管理评价系数</span><span class="p-tag w">权重 0.20</span><span class="p-tag s">升 1 名 +5.63 辆</span></div>
+      <div class="bar"><i style="width:33%"></i></div>
+      <div class="bar-lbl"><span>权重占 33%（0.20/0.60）</span><span>第 9→第 1：+45.0 辆</span></div>
+      <div class="p-body">
+        <p><span class="lbl">是什么</span>质量管理评价排名对应的系数。</p>
+        <p><span class="lbl">影响标注</span><span class="imp">升 1 名 +5.63 辆</span>；第 9→第 1 共 <b>+45.0 辆</b>。与 β3、β5 并列第二梯队（权重 0.20）。</p>
+      </div>
+    </article>
+
+    <!-- β3 -->
+    <article class="param">
+      <div class="p-head"><span class="p-code">β3</span><span class="p-name">用户满意度评价系数</span><span class="p-tag w">权重 0.20</span><span class="p-tag s">升 1 名 +5.63 辆</span></div>
+      <div class="bar"><i style="width:33%"></i></div>
+      <div class="bar-lbl"><span>权重占 33%（0.20/0.60）</span><span>第 9→第 1：+45.0 辆</span></div>
+      <div class="p-body">
+        <p><span class="lbl">是什么</span>用户满意度评价排名对应的系数。</p>
+        <p><span class="lbl">影响标注</span><span class="imp">升 1 名 +5.63 辆</span>；第 9→第 1 共 <b>+45.0 辆</b>。</p>
+      </div>
+    </article>
+
+    <!-- β4 -->
+    <article class="param">
+      <div class="p-head"><span class="p-code">β4</span><span class="p-name">商务评价系数</span><span class="p-tag w">权重 0.05</span><span class="p-tag s">升 1 名 +1.41 辆</span></div>
+      <div class="bar"><i style="width:8%"></i></div>
+      <div class="bar-lbl"><span>权重占 8%（0.05/0.60）</span><span>第 9→第 1：+11.3 辆</span></div>
+      <div class="p-body">
+        <p><span class="lbl">是什么</span>商务评价排名对应的系数。</p>
+        <p><span class="lbl">影响标注</span><span class="imp">升 1 名 +1.41 辆</span>；第 9→第 1 共 <b>+11.3 辆</b>。权重 0.05，是六个 β 里影响最小的。</p>
+      </div>
+    </article>
+
+    <!-- β5 -->
+    <article class="param">
+      <div class="p-head"><span class="p-code">β5</span><span class="p-name">厂修质量评价系数</span><span class="p-tag w">权重 0.20</span><span class="p-tag s">升 1 名 +5.63 辆</span></div>
+      <div class="bar"><i style="width:33%"></i></div>
+      <div class="bar-lbl"><span>权重占 33%（0.20/0.60）</span><span>第 9→第 1：+45.0 辆</span></div>
+      <div class="p-body">
+        <p><span class="lbl">是什么</span>厂修质量评价排名对应的系数；名次按最新《关于 2026 年客车厂修质量评价情况的通报》（机辆动客函〔2026〕140 号）的评价得分由高到低排。</p>
+        <p><span class="lbl">默认名次</span></p>
+        <div class="def">长春 95.16（第1）｜唐山 94.96（2）｜浦镇 94.78（3）｜四方 94.60（4）｜成都 94.38（5）｜沈客厂 94.12（6）｜广州 93.96（7）｜柳州 93.40（8）｜西安 93.10（9）</div>
+        <p><span class="lbl">影响标注</span><span class="imp">升 1 名 +5.63 辆</span>；第 9→第 1 共 <b>+45.0 辆</b>。注意：这里的评价<i>得分</i>本身不进 Ti 公式，只用来定名次；同样的得分另用于 160 km/h 老厂排序（占 50%）。</p>
+      </div>
+    </article>
+
+    <!-- β6 -->
+    <article class="param self">
+      <div class="p-head"><span class="p-code">β6</span><span class="p-name">合同兑现率评价系数</span><span class="p-tag w">权重 0.25</span><span class="p-tag s">升 1 名 +7.04 辆</span></div>
+      <div class="bar hi"><i style="width:42%"></i></div>
+      <div class="bar-lbl"><span>权重占 42%（0.25/0.60）</span><span>第 9→第 1：+56.3 辆（单项最大）</span></div>
+      <div class="p-body">
+        <p><span class="lbl">是什么</span>合同兑现率评价排名对应的系数，是六个 β 里权重最高的一项。</p>
+        <p><span class="lbl">默认名次</span>按《关于 2026 年客车厂修计划兑现等有关情况的公示》（机辆动客网〔2026〕537 号）2026 年一标、二标按合同签订计划修竣兑现率（修竣 2,817/2,902，总体 99.07%）：</p>
+        <div class="def">唐山 100%（280/280）、沈阳 100%（230/230）、柳州 100%（404/404）、广州 100%（333/333）、成都 100%（460/460）五家并列 → 按历史份额排 1–5：成都 1、柳州 2、唐山 3、沈阳 4、广州 5；<br>西安 99.56%（228/229）第 6｜长春 96.33%（341/354）第 7｜浦镇 92.88%（261/281）第 8｜<b>青岛中车四方 84.59%（280/331）第 9</b></div>
+        <p><span class="lbl">影响标注</span><span class="imp">升 1 名 +7.04 辆</span>（2,814 × 0.25 × 1%）；从第 9 名升到第 1 名共 <b>+56.3 辆</b>，是六个名次系数里影响最大的。名次每掉 1 名也相应 <b>−7.04 辆</b>。</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ④ 160 km/h -->
+  <section class="card" id="km160">
+    <h2><span class="n">4</span>160 km/h 配额规则与参数</h2>
+    <p class="sub">160 km/h 共 <b>762 辆</b>，不按 Ti 比例分，而是按下面规则单独分；其余速度等级（120 + 140 km/h）数量 = 取整后中标数量 − 160 km/h 配额。</p>
+
+    <h3>① 新厂（有资质 ＋ 生产历史未满 5 年）</h3>
+    <p class="p-body" style="margin:0 0 6px">每家授予 160 km/h 总数量的 <b>1%</b>：762 × 1% = <b>7.62 辆/家</b>，先从总量中扣除。默认 3 家（沈阳、广州、西安），共 22.86 辆，剩余 <b>739.14 辆</b> 留给老厂。</p>
+    <div class="callout info"><b>影响标注：</b>新厂每增加 / 减少 1 家，老厂可分的池子 <b>−7.62 / +7.62 辆</b>；新厂自己的 160 配额也受其中标数量上限约束（最多不超过中标数量）。</div>
+
+    <h3>② 老厂（有资质 ＋ 生产历史超过 5 年）：按排序分分 6 档</h3>
+    <p class="p-body" style="margin:0 0 6px">排序分 = <b>安全质量评价得分 × 50% + 厂修质量评价得分 × 50%</b>，由高到低排序，依次拿剩余量的 22%、20%、18%、16%、13%、11%。</p>
+    <p class="sub scroll-tip">左右滑动表格可看全部列 →</p>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>排序</th><th>单位</th><th class="num">安全质量</th><th class="num">厂修质量</th><th class="num">排序分</th><th class="num">档位</th><th class="num">应授（辆）</th><th class="num">取整后</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>长春中车轨道</td><td class="num">100</td><td class="num">95.16</td><td class="num"><b>97.58</b></td><td class="num">22%</td><td class="num">162.61</td><td class="num">162</td></tr>
+          <tr><td>2</td><td>中车成都</td><td class="num">97</td><td class="num">94.38</td><td class="num"><b>95.69</b></td><td class="num">20%</td><td class="num">147.83</td><td class="num">148</td></tr>
+          <tr><td>3</td><td>柳州机车车辆</td><td class="num">94</td><td class="num">93.40</td><td class="num"><b>93.70</b></td><td class="num">18%</td><td class="num">133.05</td><td class="num">133</td></tr>
+          <tr><td>4</td><td>中车唐山</td><td class="num">91</td><td class="num">94.96</td><td class="num"><b>92.98</b></td><td class="num">16%</td><td class="num">118.26</td><td class="num">118</td></tr>
+          <tr><td>5</td><td>中车南京浦镇</td><td class="num">67</td><td class="num">94.78</td><td class="num"><b>80.89</b></td><td class="num">13%</td><td class="num">96.09</td><td class="num">96</td></tr>
+          <tr><td>6</td><td><b>青岛中车四方</b></td><td class="num"><b>58</b></td><td class="num"><b>94.60</b></td><td class="num"><b>76.30</b></td><td class="num">11%</td><td class="num">81.31</td><td class="num"><b>81</b></td></tr>
+          <tr class="total"><td>—</td><td>3 家新厂</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">1%/家</td><td class="num">7.62×3</td><td class="num">8×3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="plain">
+      <li><b>排序分怎么影响</b>：安全质量或厂修质量每提高 1 分，排序分 +0.5 分；<span class="imp">每跨过 1 个名次，档位升 1 档 → 160 配额增加 14.8 辆</span>（16%→13% 这一跨为 22.2 辆）。例如四方从第 6 档（11%）升到第 5 档（13%）≈ <b>+14.8 辆</b>。</li>
+      <li><b>封顶</b>：任何一家的 160 配额不得超过其取整后中标数量。</li>
+      <li><b>再分配</b>：应授数量之和超过中标数量时，多出部分由其他<i>未封顶的老厂</i>按各自中标数量比例再分，循环直至分完；没有可接收的老厂时，剩余记为「未分配」并在测算页提示。</li>
+      <li><b>资质</b>：未勾选 160 资质的不参与（配额「—」，其全部中标数量算作其余速度等级）；老厂不足 6 家时，档位从 22% 起按前 m 档归一化到 100%；老厂超过 6 家时，仅前 6 家拿 22%–11% 基础档。</li>
+    </ul>
+  </section>
+
+  <!-- ⑤ 算例 -->
+  <section class="card" id="example">
+    <h2><span class="n">5</span>算例：本公司（青岛中车四方）默认数据拆解</h2>
+    <p class="sub">把默认输入代入公式，逐项看每一项贡献了多少得分率和多少辆 Ti。</p>
+    <p class="sub scroll-tip">左右滑动表格可看全部列 →</p>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>项</th><th>输入 / 取值</th><th class="num">权重×取值</th><th class="num">Ti 贡献（辆）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ci 历史份额</td><td>1,682 ÷ 13,667 = 0.1231</td><td class="num">0.6×0.1231 = 0.0738</td><td class="num">207.8</td></tr>
+          <tr><td>Ct 台位份额</td><td>179 ÷ 1,346 = 0.1330</td><td class="num">0.1×0.1330 = 0.0133</td><td class="num">37.4</td></tr>
+          <tr><td>Cz 安全质量份额</td><td>58 ÷ 801 = 0.0724</td><td class="num">0.3×0.0724 = 0.0217</td><td class="num">61.1</td></tr>
+          <tr><td>β1 价格 第 3 名</td><td>+2%</td><td class="num">0.1×0.02 = 0.0020</td><td class="num">+5.6</td></tr>
+          <tr><td>β2 质量管理 第 9 名</td><td>−4%</td><td class="num">0.2×(−0.04) = −0.0080</td><td class="num neg">−22.5</td></tr>
+          <tr><td>β3 用户满意度 第 8 名</td><td>−3%</td><td class="num">0.2×(−0.03) = −0.0060</td><td class="num neg">−16.9</td></tr>
+          <tr><td>β4 商务 第 9 名</td><td>−4%</td><td class="num">0.05×(−0.04) = −0.0020</td><td class="num neg">−5.6</td></tr>
+          <tr><td>β5 厂修质量 第 4 名</td><td>+1%</td><td class="num">0.2×0.01 = 0.0020</td><td class="num">+5.6</td></tr>
+          <tr><td>β6 合同兑现率 第 9 名</td><td>−4%</td><td class="num">0.25×(−0.04) = −0.0100</td><td class="num neg">−28.1</td></tr>
+          <tr class="total"><td>合计</td><td>综合得分率 0.0869</td><td class="num">× 2,814</td><td class="num">244.4 → 取整 244 辆</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub">244 辆的构成：160 km/h 配额 <b>81 辆</b>（第 6 档 11%）＋ 其余速度等级（120 + 140 km/h）<b>163 辆</b>。</p>
+    <div class="callout info">
+      <b>换个名次会怎样：</b>β6 从第 9 升到第 8 → Ti +7.0 辆；β2 从第 9 升到第 8 → +5.6 辆；β5 从第 4 升到第 3 → +5.6 辆；若 160 km/h 排序分从第 6 档升到第 5 档 → 160 配额 +14.8 辆（其余不变，中标总量不变，只是 160 与其余的结构变化）。<br>
+      反过来，β6 每掉 1 名 −7.0 辆；β2 / β3 / β5 每掉 1 名 −5.6 辆。
+    </div>
+  </section>
+
+  <!-- ⑥ 来源口径 -->
+  <section class="card" id="source">
+    <h2><span class="n">6</span>依据、口径与提醒</h2>
+    <ul class="plain">
+      <li><b>公式与规则</b>：《2027 年铁路客车厂修第一次招标项目》发售稿「第三章 评标方法」——定标原则（Ti 公式与权重）、β1–β6 名次取值规则（4%、3%、2%、1%、0%、−1%、−2%、−3%、−4%）、160 km/h 配额规则（新厂 1%、老厂按安全质量 50% + 厂修质量 50% 排序分六档 22%/20%/18%/16%/13%/11%、超额再分配）。</li>
+      <li><b>默认数据</b>：台位数量、安全质量评价得分、160 资质、未满 5 年 3 家、β1–β4 名次取自《2026 年一标评标报告》；厂修质量得分与 β5 名次取自《关于 2026 年客车厂修质量评价情况的通报》（机辆动客函〔2026〕140 号）；β6 名次取自《关于 2026 年客车厂修计划兑现等有关情况的公示》（机辆动客网〔2026〕537 号）；Ci 按 2024–2026 年累计中标量 13,667 辆预填。</li>
+      <li><b>文件未明确、由测算页约定的口径</b>：取整采用最大余数法（先取整数，余下辆数按小数余数从大到小逐辆补，使合计恰好 2,814 辆）；160 配额先浮点分配、封顶、再分配，最后带上限整数化到 762 辆；同分排序依次按 Ti 高者、名单顺序；老厂不足 6 家时档位归一化，超过 6 家时仅前 6 家拿基础档。</li>
+      <li><b>本页用途</b>：学习与测算参考，不代表官方评标结果。表中影响数按 TZ = 2,814 辆与当前默认合计折算，数值会随你在测算页修改的输入变化。</li>
+    </ul>
+    <a class="next" href="2027-tender-award-total.html">前往测算页（2027-tender-award-total.html）→</a>
+  </section>
+
+  <footer>
+    <p>说明页 · 手机适配 · 单文件离线 · 无外部链接与脚本。数据基准日：2026-12-19。</p>
+    <p>测算页与数据页：2027-tender-award-total.html ｜ 2027-tender-award-calc.html ｜ railway-passenger-car-overhaul.html</p>
+  </footer>
+</main>
+
+</body>
+</html>
