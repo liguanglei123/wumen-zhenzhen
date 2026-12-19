@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="依据《2027年铁路客车厂修第一次招标项目-发售稿》第三章评标方法，按输入的各项评价名次实时测算 9 家投标人综合中标数量及 160km/h 配额。">
+<meta name="theme-color" content="#12306b">
+<title>2027 年铁路客车厂修第一次招标 · 授标数量测算（总体文件）</title>
+<style>
+  :root{
+    --bg:#f2f6fd; --card:#ffffff; --ink:#0e2147; --ink2:#42557a; --ink3:#7c8ca7;
+    --line:#dfe8f6; --line2:#eef3fb;
+    --brand:#12306b; --brand-deep:#16337a; --brand2:#2c5cc5; --brand3:#3b82f6;
+    --brand-soft:#eef4ff; --brand-soft2:#f7faff; --light:#9dbbf2;
+    --ok:#0f766e; --ok-soft:#e7f6f2; --ok-line:#b9e2d9;
+    --warn:#9a5b0b; --warn-soft:#fdf4e3; --warn-line:#eed7ab;
+    --err:#b3261e; --err-soft:#fdecea; --err-line:#f2c3bd;
+    --shadow:0 1px 2px rgba(15,32,66,.04), 0 10px 24px -16px rgba(15,32,66,.22);
+    --mono:Consolas,"SFMono-Regular","Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink); overflow-x:hidden;
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1280px; margin:0 auto; padding:0 20px}
+
+  /* ================= 顶部 ================= */
+  .site-head{position:relative; overflow:hidden; color:#fff; padding:26px 0 24px;
+    background:linear-gradient(135deg,#0a1c40 0%,#12306b 48%,#1d45a3 118%)}
+  .site-head::before{content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:36px 36px}
+  .site-head::after{content:""; position:absolute; right:-80px; top:-120px; width:340px; height:340px; border-radius:50%; pointer-events:none;
+    background:radial-gradient(circle,rgba(120,175,255,.28),rgba(120,175,255,0) 70%)}
+  .site-head .wrap{position:relative; z-index:1}
+  .brand-row{display:flex; align-items:center; gap:13px; margin-bottom:11px}
+  .mark{flex:0 0 auto; display:block}
+  .eyebrow{font-size:11.5px; letter-spacing:1.6px; color:#a9c6f5; margin-bottom:3px}
+  .site-head h1{margin:0; font-size:24px; line-height:1.35; font-weight:700; letter-spacing:.4px}
+  .lead{margin:0; font-size:12.5px; color:#c4d7f6; line-height:1.75; max-width:920px}
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:13px}
+  .chip{display:inline-flex; align-items:baseline; gap:4px; font-size:11.5px; color:#c9dbf8; line-height:1.55;
+    border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.07); padding:3px 10px; border-radius:999px; font-variant-numeric:tabular-nums}
+  .chip b{color:#fff; font-size:12.5px; font-weight:700}
+  .chip-hl{color:#fff; border-color:rgba(157,187,242,.65); background:rgba(59,130,246,.28)}
+
+  main.wrap{padding-top:18px; padding-bottom:6px}
+
+  /* ================= 卡片 ================= */
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:19px 21px; margin-bottom:16px}
+  .card-head{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px; margin-bottom:13px}
+  .card-head h2{margin:0; font-size:16px; font-weight:700; color:#12264c; display:flex; align-items:center; gap:8px; letter-spacing:.2px}
+  .h-num{display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:7px; flex:0 0 auto;
+    background:linear-gradient(135deg,#3b82f6,#1b419b); color:#fff; font-size:12px; font-weight:700}
+  .h-num-word{width:auto; padding:0 8px; font-size:11px; letter-spacing:.5px}
+  .card-sub{font-size:11.5px; color:var(--ink3)}
+  .tools{display:flex; gap:8px; flex-wrap:wrap}
+  .btn{font:inherit; font-size:12.5px; font-weight:600; padding:6px 13px; border-radius:8px; cursor:pointer; letter-spacing:.2px;
+    border:1px solid #c9d8ef; background:#fff; color:var(--brand2); -webkit-tap-highlight-color:transparent}
+  .btn:hover{background:#f2f7ff; border-color:#a9c3e8}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:linear-gradient(135deg,#2c5cc5,#16337a); border-color:#1b3f96; color:#fff}
+  .btn-primary:hover{background:linear-gradient(135deg,#2f63d4,#17408f); border-color:#1b3f96}
+
+  /* ================= 公式 ================= */
+  .formula{display:flex; flex-wrap:wrap; align-items:center; gap:6px 6px; padding:14px 16px; border:1px solid #d9e5fa; border-radius:12px;
+    background:linear-gradient(180deg,#f4f8ff,#fbfdff); font-size:15px; line-height:1.4; font-variant-numeric:tabular-nums}
+  .formula .fm-lhs{font-weight:700; color:#fff; background:linear-gradient(135deg,#2c5cc5,#12306b); padding:2px 10px; border-radius:7px; letter-spacing:.4px}
+  .formula .fm-tz{font-weight:700; color:var(--brand); background:#e6efff; border:1px solid #c9dcfa; padding:1px 8px; border-radius:6px}
+  .formula .fm-op,.formula .fm-plus{color:#5b7095; font-weight:600}
+  .formula .fm-term{background:#fff; border:1px solid #dbe6f8; border-radius:7px; padding:2px 8px; color:#20345c; white-space:nowrap}
+  .formula .fm-term b{color:var(--brand2); font-weight:700}
+  .formula .fm-term i{font-style:normal; color:#16337a; font-weight:600}
+  .formula .fm-par{font-size:19px; color:#40567e; line-height:1; font-weight:400}
+  .formula-cap{font-size:11.5px; color:var(--ink3); margin:8px 0 0; line-height:1.7}
+
+  .defs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 14px; margin-top:13px}
+  .def{display:flex; gap:9px; align-items:baseline; font-size:12.5px; color:var(--ink2); line-height:1.65; padding:7px 10px;
+    background:#fbfcff; border:1px solid var(--line2); border-radius:9px}
+  .def code{flex:0 0 auto; font-family:var(--mono); font-size:12px; font-weight:700; color:var(--brand2);
+    background:var(--brand-soft); border:1px solid #d7e4fb; border-radius:5px; padding:0 6px; line-height:1.65}
+
+  .beta-map-wrap{margin-top:14px; padding-top:12px; border-top:1px dashed #dbe5f5}
+  .bm-title{font-size:12px; color:var(--ink2); line-height:1.7; margin-bottom:8px}
+  .bm-title b{color:var(--brand)}
+  .beta-map{display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:7px}
+  .bm{display:flex; flex-direction:column; align-items:center; gap:1px; padding:7px 3px; border-radius:9px; border:1px solid var(--line);
+    background:#fff; font-variant-numeric:tabular-nums; line-height:1.4}
+  .bm .bm-r{font-size:10.5px; color:var(--ink3)}
+  .bm b{font-size:13px; font-weight:700; color:#2b4370}
+  .bm small{font-size:10px; color:#8a9ab4}
+  .bm.pos{background:#f5f9ff; border-color:#cddffa}
+  .bm.pos b{color:#1d4ed8}
+  .bm.zero{background:#f7fafc; border-color:#dde6f1}
+  .bm.zero b{color:#51617c}
+  .bm.neg{background:#fdf7f6; border-color:#f0d6d2}
+  .bm.neg b{color:#b3261e}
+
+  /* ================= 表格 ================= */
+  .table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:#fff; -webkit-overflow-scrolling:touch}
+  table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.5px;
+    font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1}
+  th,td{padding:8px 6px; text-align:right; white-space:nowrap; border-bottom:1px solid #eef2f9}
+  thead th{background:#f1f6fe; color:#2b4370; font-weight:600; font-size:11px; letter-spacing:.1px; line-height:1.35;
+    border-bottom:1px solid #dbe6f7}
+  thead th small{display:block; font-weight:400; font-size:10px; color:#7c8ca7; letter-spacing:0}
+  thead th.grp{text-align:center; font-size:11px; color:#1d4ed8; background:#e9f1fe; letter-spacing:.3px}
+  thead th.th-bad{background:#fdeceb; color:#9b1c15; border-bottom-color:#f2c3bd}
+  tbody td{border-bottom:1px solid #eef2f9; color:#1c3055}
+  tbody tr:last-child td{border-bottom:none}
+  tfoot td{background:#eef4fe; font-weight:700; color:#16337a; border-top:1px solid #d7e3f7; border-bottom:none; font-size:12.5px}
+  tfoot td small{display:block; font-size:10px; font-weight:600; color:#b3261e; letter-spacing:0}
+
+  th.c-idx,td.c-idx{text-align:center; width:32px; color:#8a9ab4; font-size:11.5px; font-weight:500}
+  th.c-name,td.c-name{text-align:left; font-weight:600; color:#12264c}
+  /* 名称列必须显式定宽：否则在 table{width:100%} 下它是唯一无固定宽的列，会吸走全部剩余宽度，
+     窄屏时 sticky 首列宽到 300px+ 把 β 输入区挤出可视范围（用 max-width 对 table-cell 无效）。 */
+  .data-table{min-width:930px}
+  .data-table th.c-name,.data-table td.c-name{width:186px}
+  .data-table td.c-name{white-space:normal; line-height:1.4; font-size:12.5px}
+  .beta-table{min-width:700px}
+  .beta-table th.c-name,.beta-table td.c-name{width:108px}
+  .result-table{min-width:930px}
+  .result-table td.c-name{min-width:92px}
+  /* 名称单行省略（完整名称见单元格 title 属性） */
+  .c-name .nm{display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+
+  tbody tr.row-self td{background:#f2f8ff}
+  tbody tr.row-self td.c-name{box-shadow:inset 3px 0 0 #2c5cc5; color:#0d2b66}
+  tbody tr:hover td{background:#f7faff}
+  tbody tr.row-self:hover td{background:#ecf4ff}
+
+  /* 首列吸附 */
+  .beta-table th.sticky,.beta-table td.sticky,
+  .result-table th.sticky,.result-table td.sticky{position:sticky; left:0; z-index:2}
+  .beta-table td.sticky,.result-table td.sticky{background:#fff}
+  .beta-table th.sticky,.result-table th.sticky{background:#eef4fe; z-index:3}
+  .beta-table tbody tr.row-self td.sticky,.result-table tbody tr.row-self td.sticky{background:#f2f8ff}
+  .beta-table tbody tr:hover td.sticky,.result-table tbody tr:hover td.sticky{background:#f7faff}
+  .beta-table tbody tr.row-self:hover td.sticky,.result-table tbody tr.row-self:hover td.sticky{background:#ecf4ff}
+  .result-table tfoot td.sticky{background:#eef4fe}
+
+  .tag-self{display:inline-block; margin-left:5px; padding:0 4px; border-radius:4px; font-size:9.5px; font-weight:700; line-height:1.65;
+    color:#fff; background:linear-gradient(135deg,#3b82f6,#2450b8); vertical-align:1px; letter-spacing:.1px}
+
+  .na{color:#a5b2c6}
+  .b-pos{color:#1d4ed8; font-weight:600}
+  .b-neg{color:#b3261e; font-weight:600}
+  .b-zero{color:#7c8ca7}
+  .c-rate{color:#2b4370}
+  .c-award{font-weight:700; color:#12306b; font-size:13px; background:#f5f9ff}
+  tbody tr.row-self td.c-award{background:#e7f0ff}
+  th.hl-col{background:#e3edff; color:#16337a}
+
+  /* 输入 */
+  .inp{width:100%; max-width:96px; padding:5px 7px; font:inherit; font-size:12.5px; font-variant-numeric:tabular-nums;
+    color:#12264c; background:#fbfdff; border:1px solid #d5e1f4; border-radius:7px; text-align:right;
+    -moz-appearance:textfield; appearance:textfield; -webkit-transition:border-color .15s,box-shadow .15s; transition:border-color .15s,box-shadow .15s}
+  .inp::-webkit-outer-spin-button,.inp::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+  .inp:hover{border-color:#b9cff0}
+  .inp:focus{outline:none; border-color:#3b82f6; background:#fff; box-shadow:0 0 0 3px rgba(59,130,246,.16)}
+  .inp.bad{border-color:#d94a40; background:#fff5f4; color:#8f1d16; box-shadow:0 0 0 2px rgba(217,74,64,.12)}
+  .inp-beta{max-width:50px; text-align:center; padding:5px 3px}
+  td.c-num{width:98px}
+  td.c-beta{width:58px; text-align:center}
+  td.c-chk{text-align:center; width:74px}
+  input[type="checkbox"]{width:16px; height:16px; margin:0; vertical-align:middle; cursor:pointer; accent-color:#2c5cc5}
+
+  .hint{font-size:12px; color:var(--ink2); line-height:1.7; margin:0 0 11px; padding:8px 11px; background:#f7faff;
+    border:1px solid var(--line2); border-radius:9px}
+  .hint b{color:var(--brand2)}
+  .table-note{font-size:11.5px; color:#6e7f9a; line-height:1.7; margin:10px 0 0}
+  .table-note b{color:#42557a}
+
+  /* 状态条 */
+  .banner{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px; padding:10px 14px; border-radius:10px; margin-bottom:12px;
+    font-size:13px; line-height:1.6; border:1px solid; font-variant-numeric:tabular-nums}
+  .banner-ok{background:var(--ok-soft); border-color:var(--ok-line); color:#0b5f58}
+  .banner-warn{background:var(--warn-soft); border-color:var(--warn-line); color:#8a4f06}
+  .banner-err{background:var(--err-soft); border-color:var(--err-line); color:#931f18; display:block}
+  .banner .bk{font-weight:700; font-size:14px}
+  .banner-ok .bk{color:#0f766e}
+  .banner-warn .bk{color:#9a5b0b}
+  .banner .b-sub{color:#4d6b8f; font-size:11.5px}
+  .banner-title{font-weight:700; margin-bottom:4px; font-size:13px}
+  .banner-list{margin:0; padding-left:18px; font-size:12.5px; line-height:1.78; color:#8f1d16}
+  .notes{display:flex; flex-direction:column; gap:6px; margin:0 0 12px}
+  .note{font-size:12px; color:var(--ink2); line-height:1.68; background:#f7faff; border:1px solid var(--line2); border-radius:8px; padding:7px 10px}
+  .note-warn{background:#fdf7ec; border-color:#f0dcb8; color:#7c4a0c}
+  .nk{display:inline-block; font-size:10.5px; font-weight:700; color:#2c5cc5; background:#e8f0ff; border-radius:4px; padding:0 5px; margin-right:6px; line-height:1.75}
+  .note-warn .nk{color:#9a5b0b; background:#f7e6c8}
+
+  /* 口径文本 */
+  .prose{font-size:13px; color:#37496b; line-height:1.82}
+  .prose h3{font-size:13px; margin:15px 0 6px; color:#16337a; letter-spacing:.2px}
+  .prose h3:first-child{margin-top:0}
+  .prose p{margin:0 0 8px}
+  .prose ol,.prose ul{margin:0 0 8px; padding-left:20px}
+  .prose li{margin-bottom:5px}
+  .prose code{font-family:var(--mono); font-size:12px; background:#eef4ff; border:1px solid #d9e6fa; border-radius:4px; padding:0 4px; color:#1d4ed8; white-space:normal; word-break:break-all}
+  .prose b{color:#16337a}
+
+  .site-foot{padding:6px 0 30px; color:#7c8ca7; font-size:11.5px; line-height:1.75; text-align:center}
+  .site-foot .wrap{max-width:1000px}
+
+  @media (max-width:900px){
+    .wrap{padding:0 12px}
+    .card{padding:15px 13px; border-radius:12px; margin-bottom:14px}
+    .site-head{padding:20px 0 18px}
+    .site-head h1{font-size:19px}
+    .lead{font-size:12px}
+    .defs{grid-template-columns:1fr}
+    .beta-map{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .card-head h2{font-size:15px}
+    .formula{font-size:13px; padding:11px 12px; gap:5px}
+    .formula .fm-term{padding:2px 6px}
+    .formula .fm-par{font-size:16px}
+    th,td{padding:7px 8px}
+  }
+  @media (max-width:640px){
+    /* 窄屏：名称列保持定宽，剩余宽度交给 β 列，避免 sticky 首列变宽遮住输入区 */
+    .data-table th.c-name,.data-table td.c-name{width:150px}
+    .beta-table td.c-beta{width:auto; min-width:58px}
+  }
+  @media (max-width:560px){
+    .brand-row{gap:10px}
+    .site-head h1{font-size:17.5px}
+    .chip{font-size:11px; padding:2px 8px}
+    .tools{width:100%}
+    .btn{flex:1 1 auto; text-align:center}
+    .card-head h2{font-size:14.5px}
+  }
+
+  /* ================= 160 km/h 排序依据 ================= */
+  .sort160{margin-top:16px; padding-top:14px; border-top:1px dashed #dbe5f5}
+  .sort-title{margin:0 0 7px; font-size:13.5px; font-weight:700; color:#12264c; line-height:1.55; letter-spacing:.2px;
+    display:flex; align-items:center; gap:8px}
+  .sort-title::before{content:""; width:4px; height:15px; border-radius:2px; flex:0 0 auto;
+    background:linear-gradient(180deg,#3b82f6,#16337a)}
+  .sort-lead{margin:0 0 10px; font-size:11.5px; color:#6e7f9a; line-height:1.7}
+  .sort-lead b{color:#42557a}
+  .sort160-table{min-width:900px}
+  .sort160-table th.c-name,.sort160-table td.c-name{min-width:100px}
+  .sort160-table td.c-score{color:#1c3055}
+  .sort160-table td.c-sum{font-weight:700; color:#12306b; background:#f5f9ff}
+  .sort160-table tbody tr.row-self td.c-sum{background:#e7f0ff}
+  .sort160-table td.c-rank{text-align:center; color:#16337a; font-weight:600}
+  .sort160-table td.c-tier{text-align:center; white-space:nowrap}
+  .sort160-table td.c-quota{font-weight:700; color:#12306b}
+  .tier{display:inline-block; padding:0 8px; border-radius:999px; font-size:11.5px; font-weight:700; line-height:1.75;
+    background:#e8f0ff; color:#1b419b; border:1px solid #cfdffa; font-variant-numeric:tabular-nums}
+  .tier-zero{background:#f2f5fa; color:#6b7c96; border-color:#dde6f1; font-weight:600}
+  .tier-new{background:#e7f6f2; color:#0f766e; border-color:#b9e2d9; font-weight:600}
+  .tier-na{background:transparent; border:none; color:#a5b2c6; font-weight:400; padding:0}
+  .cat{display:inline-block; margin-left:5px; padding:0 4px; border-radius:4px; font-size:9.5px; font-weight:700; line-height:1.65;
+    vertical-align:1px; letter-spacing:.1px}
+  .cat-old{color:#fff; background:linear-gradient(135deg,#2c5cc5,#16337a)}
+  .cat-new{color:#fff; background:linear-gradient(135deg,#0f766e,#0b5f58)}
+  .cat-na{color:#6b7c96; background:#eef2f8; border:1px solid #dde6f1}
+
+  /* ================= 总体文件：无脚本提示条 ================= */
+  .noscript-bar{background:#fff7e8; border-bottom:1px solid #f0d9a8; color:#7a4a07; font-size:12.5px; line-height:1.75;
+    padding:10px 14px; text-align:center; font-weight:500}
+  .noscript-bar b{color:#9a5b0b; font-weight:700}
+</style>
+</head>
+<body>
+
+<noscript>
+  <div class="noscript-bar" role="note"><b>当前预览环境未运行脚本</b>，下方显示的是最新默认数据（2026 年一标报告 + 2026 年厂修质量评价通报 + 最新兑现率名次）与测算结果；需要修改名次/数据实时重算，请在浏览器中启用 JavaScript 打开本文件。</div>
+</noscript>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand-row">
+      <svg class="mark" width="46" height="46" viewBox="0 0 46 46" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="markGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#63a4ff"/>
+            <stop offset="1" stop-color="#16337a"/>
+          </linearGradient>
+        </defs>
+        <rect x="1" y="1" width="44" height="44" rx="12" fill="url(#markGrad)"/>
+        <rect x="1.75" y="1.75" width="42.5" height="42.5" rx="11.25" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="1.5"/>
+        <g stroke="#ffffff" stroke-linecap="round" fill="none">
+          <path d="M14.5 12.5 L14.5 33.5" stroke-width="2.2"/>
+          <path d="M31.5 12.5 L31.5 33.5" stroke-width="2.2"/>
+          <path d="M11 19 L35 19" stroke-width="2" opacity=".9"/>
+          <path d="M12.5 26 L19.5 26" stroke-width="2" opacity=".75"/>
+          <path d="M26.5 26 L33.5 26" stroke-width="2" opacity=".75"/>
+          <path d="M11.5 33.5 L34.5 12.5" stroke-width="1.5" opacity=".5"/>
+        </g>
+      </svg>
+      <div>
+        <div class="eyebrow">青岛中车四方 · 招标规则测算</div>
+        <h1>2027 年铁路客车厂修第一次招标 · 授标数量测算</h1>
+      </div>
+    </div>
+    <p class="lead">依据《2027 年铁路客车厂修第一次招标项目-发售稿》第三章「评标方法」的定标公式与 160 km/h 速度等级授标规则，按输入的各项评价名次测算 9 家投标人的综合中标数量与 160 km/h 配额。</p>
+    <div class="chips">
+      <span class="chip">招标总量 <b>2,814</b> 辆</span>
+      <span class="chip">120 km/h <b>1,697</b> 辆</span>
+      <span class="chip">140 km/h <b>355</b> 辆</span>
+      <span class="chip">160 km/h <b>762</b> 辆</span>
+      <span class="chip">投标人 <b>9</b> 家</span>
+      <span class="chip"><b>总体文件</b> 离线单文件 · 数据已内置</span>
+      <span class="chip chip-hl">测算视角：青岛中车四方（本公司）</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ======== 公式 ======== -->
+  <section class="card" id="card-formula">
+    <div class="card-head">
+      <h2><span class="h-num h-num-word">公式</span>定标原则与综合中标数量</h2>
+      <span class="card-sub">招标文件第三章「评标方法」定标公式</span>
+    </div>
+    <div class="formula" role="math" aria-label="Ti 等于 TZ 乘以括号：0.6 乘 Ci 加 0.1 乘 Ct 加 0.3 乘 Cz 加 0.1 乘 β1 加 0.2 乘 β2 加 0.2 乘 β3 加 0.05 乘 β4 加 0.2 乘 β5 加 0.25 乘 β6">
+      <span class="fm-lhs">Ti</span>
+      <span class="fm-op">=</span>
+      <span class="fm-tz">TZ</span>
+      <span class="fm-op">×</span>
+      <span class="fm-par">(</span>
+      <span class="fm-term"><b>0.6</b>×<i>Ci</i></span>
+      <span class="fm-plus">+</span>
+      <span class="fm-term"><b>0.1</b>×<i>Ct</i></span>
+      <span class="fm-plus">+</span>
+      <span class="fm-term"><b>0.3</b>×<i>Cz</i></span>
+      <span class="fm-plus">+</span>
+      <span class="fm-term"><b>0.1</b>×<i>β1</i></span>
+      <span class="fm-plus">+</span>
+      <span class="fm-term"><b>0.2</b>×<i>β2</i></span>
+      <span class="fm-plus">+</span>
+      <span class="fm-term"><b>0.2</b>×<i>β3</i></span>
+      <span class="fm-plus">+</span>
+      <span class="fm-term"><b>0.05</b>×<i>β4</i></span>
+      <span class="fm-plus">+</span>
+      <span class="fm-term"><b>0.2</b>×<i>β5</i></span>
+      <span class="fm-plus">+</span>
+      <span class="fm-term"><b>0.25</b>×<i>β6</i></span>
+      <span class="fm-par">)</span>
+    </div>
+    <p class="formula-cap">括号内各项之和即「综合得分率」：份额三项权重 0.6 + 0.1 + 0.3 = 1.0，Ci、Ct、Cz 在 9 家之间各自合计为 1；β1–β6 权重 0.1 + 0.2 + 0.2 + 0.05 + 0.2 + 0.25 = 1.0，而 β 取值为 +4% … −4%（公式中按小数 +0.04 … −0.04 参与），每列名次为 1–9 的排列时该列 9 家的 β 取值合计为 0。故 9 家综合得分率合计恒为 1.0000，Ti 合计 = TZ = 2,814 辆。</p>
+    <div class="defs">
+      <div class="def"><code>Ti</code><span>第 i 家投标人本次招标综合中标数量（辆）</span></div>
+      <div class="def"><code>TZ</code><span>本次招标总数量 = 2,814 辆（120 km/h 1,697 ｜ 140 km/h 355 ｜ 160 km/h 762）</span></div>
+      <div class="def"><code>Ci</code><span>该投标人近三年（2024–2026）累计中标数量 ÷ 全部投标人合计</span></div>
+      <div class="def"><code>Ct</code><span>该投标人台位数量 ÷ 全部投标人台位总数</span></div>
+      <div class="def"><code>Cz</code><span>该投标人安全质量评价得分 ÷ 全部投标人得分合计</span></div>
+      <div class="def"><code>β1</code><span>价格评价系数（按名次取值，见下表）</span></div>
+      <div class="def"><code>β2</code><span>质量管理评价系数</span></div>
+      <div class="def"><code>β3</code><span>用户满意度评价系数</span></div>
+      <div class="def"><code>β4</code><span>商务评价系数</span></div>
+      <div class="def"><code>β5</code><span>厂修质量评价系数</span></div>
+      <div class="def"><code>β6</code><span>合同兑现率评价系数</span></div>
+    </div>
+    <div class="beta-map-wrap">
+      <div class="bm-title"><b>β1–β6 名次 → 取值</b>　文件原文：「按各项评价排名从第一名开始依次取值为 4%、3%、2%、1%、0%、-1%、-2%、-3%、-4%」。即名次 r 取 (5 − r)%，公式中按小数参与（+0.04 … −0.04）。</div>
+      <div class="beta-map">
+        <div class="bm pos"><span class="bm-r">第 1 名</span><b>+4%</b><small>+0.04</small></div>
+        <div class="bm pos"><span class="bm-r">第 2 名</span><b>+3%</b><small>+0.03</small></div>
+        <div class="bm pos"><span class="bm-r">第 3 名</span><b>+2%</b><small>+0.02</small></div>
+        <div class="bm pos"><span class="bm-r">第 4 名</span><b>+1%</b><small>+0.01</small></div>
+        <div class="bm zero"><span class="bm-r">第 5 名</span><b>0%</b><small>0.00</small></div>
+        <div class="bm neg"><span class="bm-r">第 6 名</span><b>−1%</b><small>−0.01</small></div>
+        <div class="bm neg"><span class="bm-r">第 7 名</span><b>−2%</b><small>−0.02</small></div>
+        <div class="bm neg"><span class="bm-r">第 8 名</span><b>−3%</b><small>−0.03</small></div>
+        <div class="bm neg"><span class="bm-r">第 9 名</span><b>−4%</b><small>−0.04</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 1. 基础数据 ======== -->
+  <section class="card" id="card-base">
+    <div class="card-head">
+      <h2><span class="h-num">1</span>基础数据</h2>
+      <span class="card-sub">9 家投标人 · 修改任一数值即时重算</span>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="base-table">
+        <thead>
+          <tr>
+            <th class="c-idx">#</th>
+            <th class="c-name">投标人</th>
+            <th>近三年中标量<small>2024–2026（辆）</small></th>
+            <th>台位数量<small>（个）</small></th>
+            <th>安全质量评价<small>得分（分）</small></th>
+            <th>厂修质量评价<small>得分（分）</small></th>
+            <th>160km/h<small>资质</small></th>
+            <th>生产历史<small>未满 5 年</small></th>
+          </tr>
+        </thead>
+        <tbody id="base-tbody"><tr><td class="c-idx">1</td><td class="c-name">中车成都机车车辆有限公司</td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-hist-0" value="1960" aria-label="中车成都 近三年（2024–2026）累计中标数量，单位辆"></td><td class="c-num"><input class="inp" type="number" min="0" step="10" inputmode="decimal" id="f-berths-0" value="167" aria-label="中车成都 台位数量，单位个"></td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-safety-0" value="97" aria-label="中车成都 安全质量评价得分"></td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-repair-0" value="94.38" aria-label="中车成都 厂修质量评价得分"></td><td class="c-chk"><input type="checkbox" id="f-has160-0" checked="" aria-label="中车成都 具备 160km/h 速度等级厂修资质"></td><td class="c-chk"><input type="checkbox" id="f-isnew-0" aria-label="中车成都 生产历史未满 5 年"></td></tr><tr><td class="c-idx">2</td><td class="c-name">柳州机车车辆有限公司</td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-hist-1" value="1853" aria-label="柳州机车车辆 近三年（2024–2026）累计中标数量，单位辆"></td><td class="c-num"><input class="inp" type="number" min="0" step="10" inputmode="decimal" id="f-berths-1" value="182" aria-label="柳州机车车辆 台位数量，单位个"></td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-safety-1" value="94" aria-label="柳州机车车辆 安全质量评价得分"></td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-repair-1" value="93.4" aria-label="柳州机车车辆 厂修质量评价得分"></td><td class="c-chk"><input type="checkbox" id="f-has160-1" checked="" aria-label="柳州机车车辆 具备 160km/h 速度等级厂修资质"></td><td class="c-chk"><input type="checkbox" id="f-isnew-1" aria-label="柳州机车车辆 生产历史未满 5 年"></td></tr><tr><td class="c-idx">3</td><td class="c-name">长春中车轨道车辆有限公司</td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-hist-2" value="1731" aria-label="长春中车轨道 近三年（2024–2026）累计中标数量，单位辆"></td><td class="c-num"><input class="inp" type="number" min="0" step="10" inputmode="decimal" id="f-berths-2" value="186" aria-label="长春中车轨道 台位数量，单位个"></td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-safety-2" value="100" aria-label="长春中车轨道 安全质量评价得分"></td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-repair-2" value="95.16" aria-label="长春中车轨道 厂修质量评价得分"></td><td class="c-chk"><input type="checkbox" id="f-has160-2" checked="" aria-label="长春中车轨道 具备 160km/h 速度等级厂修资质"></td><td class="c-chk"><input type="checkbox" id="f-isnew-2" aria-label="长春中车轨道 生产历史未满 5 年"></td></tr><tr class="row-self"><td class="c-idx">4</td><td class="c-name">青岛中车四方轨道车辆有限公司<span class="tag-self">本公司</span></td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-hist-3" value="1682" aria-label="青岛中车四方 近三年（2024–2026）累计中标数量，单位辆"></td><td class="c-num"><input class="inp" type="number" min="0" step="10" inputmode="decimal" id="f-berths-3" value="179" aria-label="青岛中车四方 台位数量，单位个"></td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-safety-3" value="58" aria-label="青岛中车四方 安全质量评价得分"></td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-repair-3" value="94.6" aria-label="青岛中车四方 厂修质量评价得分"></td><td class="c-chk"><input type="checkbox" id="f-has160-3" checked="" aria-label="青岛中车四方 具备 160km/h 速度等级厂修资质"></td><td class="c-chk"><input type="checkbox" id="f-isnew-3" aria-label="青岛中车四方 生产历史未满 5 年"></td></tr><tr><td class="c-idx">5</td><td class="c-name">中车唐山机车车辆有限公司</td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-hist-4" value="1533" aria-label="中车唐山 近三年（2024–2026）累计中标数量，单位辆"></td><td class="c-num"><input class="inp" type="number" min="0" step="10" inputmode="decimal" id="f-berths-4" value="150" aria-label="中车唐山 台位数量，单位个"></td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-safety-4" value="91" aria-label="中车唐山 安全质量评价得分"></td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-repair-4" value="94.96" aria-label="中车唐山 厂修质量评价得分"></td><td class="c-chk"><input type="checkbox" id="f-has160-4" checked="" aria-label="中车唐山 具备 160km/h 速度等级厂修资质"></td><td class="c-chk"><input type="checkbox" id="f-isnew-4" aria-label="中车唐山 生产历史未满 5 年"></td></tr><tr><td class="c-idx">6</td><td class="c-name">中车南京浦镇车辆有限公司</td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-hist-5" value="1389" aria-label="中车南京浦镇 近三年（2024–2026）累计中标数量，单位辆"></td><td class="c-num"><input class="inp" type="number" min="0" step="10" inputmode="decimal" id="f-berths-5" value="143" aria-label="中车南京浦镇 台位数量，单位个"></td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-safety-5" value="67" aria-label="中车南京浦镇 安全质量评价得分"></td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-repair-5" value="94.78" aria-label="中车南京浦镇 厂修质量评价得分"></td><td class="c-chk"><input type="checkbox" id="f-has160-5" checked="" aria-label="中车南京浦镇 具备 160km/h 速度等级厂修资质"></td><td class="c-chk"><input type="checkbox" id="f-isnew-5" aria-label="中车南京浦镇 生产历史未满 5 年"></td></tr><tr><td class="c-idx">7</td><td class="c-name">中国铁路沈阳局集团有限公司沈阳轨道客车厂</td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-hist-6" value="1348" aria-label="沈阳轨道客车厂 近三年（2024–2026）累计中标数量，单位辆"></td><td class="c-num"><input class="inp" type="number" min="0" step="10" inputmode="decimal" id="f-berths-6" value="122" aria-label="沈阳轨道客车厂 台位数量，单位个"></td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-safety-6" value="100" aria-label="沈阳轨道客车厂 安全质量评价得分"></td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-repair-6" value="94.12" aria-label="沈阳轨道客车厂 厂修质量评价得分"></td><td class="c-chk"><input type="checkbox" id="f-has160-6" checked="" aria-label="沈阳轨道客车厂 具备 160km/h 速度等级厂修资质"></td><td class="c-chk"><input type="checkbox" id="f-isnew-6" checked="" aria-label="沈阳轨道客车厂 生产历史未满 5 年"></td></tr><tr><td class="c-idx">8</td><td class="c-name">广州铁道车辆有限公司</td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-hist-7" value="1201" aria-label="广州铁道车辆 近三年（2024–2026）累计中标数量，单位辆"></td><td class="c-num"><input class="inp" type="number" min="0" step="10" inputmode="decimal" id="f-berths-7" value="95" aria-label="广州铁道车辆 台位数量，单位个"></td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-safety-7" value="94" aria-label="广州铁道车辆 安全质量评价得分"></td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-repair-7" value="93.96" aria-label="广州铁道车辆 厂修质量评价得分"></td><td class="c-chk"><input type="checkbox" id="f-has160-7" checked="" aria-label="广州铁道车辆 具备 160km/h 速度等级厂修资质"></td><td class="c-chk"><input type="checkbox" id="f-isnew-7" checked="" aria-label="广州铁道车辆 生产历史未满 5 年"></td></tr><tr><td class="c-idx">9</td><td class="c-name">中车西安车辆有限公司</td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-hist-8" value="970" aria-label="中车西安车辆 近三年（2024–2026）累计中标数量，单位辆"></td><td class="c-num"><input class="inp" type="number" min="0" step="10" inputmode="decimal" id="f-berths-8" value="122" aria-label="中车西安车辆 台位数量，单位个"></td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-safety-8" value="100" aria-label="中车西安车辆 安全质量评价得分"></td><td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-repair-8" value="93.1" aria-label="中车西安车辆 厂修质量评价得分"></td><td class="c-chk"><input type="checkbox" id="f-has160-8" checked="" aria-label="中车西安车辆 具备 160km/h 速度等级厂修资质"></td><td class="c-chk"><input type="checkbox" id="f-isnew-8" checked="" aria-label="中车西安车辆 生产历史未满 5 年"></td></tr></tbody>
+      </table>
+    </div>
+    <p class="table-note"><b>默认值来源：</b>台位数量（2026 年一标评标报告附表12-3，合计 1,346）、安全质量评价得分（附表7-1，合计 801）、160 km/h 资质 9 家全部勾选、「生产历史未满 5 年」勾选 中车西安车辆、沈阳轨道客车厂、广州铁道车辆 3 家（附表12-5 新厂）、近三年中标量 2024–2026 年累计中标数量（合计 13,667 辆）均来自 2026 年一标评标报告；厂修质量评价得分采用国铁集团机辆部《关于2026年客车厂修质量评价情况的通报》（机辆动客函〔2026〕140号）评分：长春 95.16、唐山 94.96、浦镇 94.78、四方 94.60、成都 94.38、沈客厂 94.12、广州 93.96、柳州 93.40、西安 93.10。以上为最新实际值，不代表 2027 年评标结果，请按实际情况修改。</p>
+  </section>
+
+  <!-- ======== 2. 各项评价名次 ======== -->
+  <section class="card" id="card-beta">
+    <div class="card-head">
+      <h2><span class="h-num">2</span>各项评价名次</h2>
+      <div class="tools">
+        <button type="button" class="btn btn-primary" id="btn-reset">恢复默认值</button>
+        <button type="button" class="btn" id="btn-clear-beta">清空名次</button>
+      </div>
+    </div>
+    <p class="hint">每列必须是 <b>1–9</b> 的完整排列（每家名次互不重复、不得留空或越界），否则该列标红且结果区不输出数字。默认名次来源：β1–β4 按 2026 年一标报告《附表12-4 评标过程计算表》实际名次预填；β5 按国铁集团机辆部《关于2026年客车厂修质量评价情况的通报》（机辆动客函〔2026〕140号）厂修质量评价得分排名预填；β6 按《关于2026年客车厂修计划兑现等有关情况的公示》（机辆动客网〔2026〕537号）2026 年计划修竣兑现率名次预填（唐山、沈阳、柳州、广州、成都均为 100% 并列，按历史份额排 1–5 名：成都 1、柳州 2、唐山 3、沈阳 4、广州 5；西安 99.56% 第 6、长春 96.33% 第 7、浦镇 92.88% 第 8、四方 84.59% 第 9）。请按 2027 年实际评标名次修改。名次 r 对应取值 <b>(5 − r)%</b>。</p>
+    <div class="table-wrap">
+      <table class="beta-table" id="beta-table">
+        <thead>
+          <tr>
+            <th class="c-idx">#</th>
+            <th class="c-name sticky">投标人</th>
+            <th id="th-b1">β1<small>价格</small></th>
+            <th id="th-b2">β2<small>质量管理</small></th>
+            <th id="th-b3">β3<small>用户满意度</small></th>
+            <th id="th-b4">β4<small>商务</small></th>
+            <th id="th-b5">β5<small>厂修质量</small></th>
+            <th id="th-b6">β6<small>合同兑现率</small></th>
+          </tr>
+        </thead>
+        <tbody id="beta-tbody"><tr><td class="c-idx">1</td><td class="c-name sticky" title="中车成都机车车辆有限公司"><span class="nm">中车成都</span></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-0-b1" value="7" aria-label="中车成都 β1 价格评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-0-b2" value="8" aria-label="中车成都 β2 质量管理评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-0-b3" value="1" aria-label="中车成都 β3 用户满意度评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-0-b4" value="1" aria-label="中车成都 β4 商务评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-0-b5" value="5" aria-label="中车成都 β5 厂修质量评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-0-b6" value="1" aria-label="中车成都 β6 合同兑现率评价名次，取值 1 到 9"></td></tr><tr><td class="c-idx">2</td><td class="c-name sticky" title="柳州机车车辆有限公司"><span class="nm">柳州机车车辆</span></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-1-b1" value="9" aria-label="柳州机车车辆 β1 价格评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-1-b2" value="2" aria-label="柳州机车车辆 β2 质量管理评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-1-b3" value="2" aria-label="柳州机车车辆 β3 用户满意度评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-1-b4" value="5" aria-label="柳州机车车辆 β4 商务评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-1-b5" value="8" aria-label="柳州机车车辆 β5 厂修质量评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-1-b6" value="2" aria-label="柳州机车车辆 β6 合同兑现率评价名次，取值 1 到 9"></td></tr><tr><td class="c-idx">3</td><td class="c-name sticky" title="长春中车轨道车辆有限公司"><span class="nm">长春中车轨道</span></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-2-b1" value="4" aria-label="长春中车轨道 β1 价格评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-2-b2" value="6" aria-label="长春中车轨道 β2 质量管理评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-2-b3" value="3" aria-label="长春中车轨道 β3 用户满意度评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-2-b4" value="6" aria-label="长春中车轨道 β4 商务评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-2-b5" value="1" aria-label="长春中车轨道 β5 厂修质量评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-2-b6" value="7" aria-label="长春中车轨道 β6 合同兑现率评价名次，取值 1 到 9"></td></tr><tr class="row-self"><td class="c-idx">4</td><td class="c-name sticky" title="青岛中车四方轨道车辆有限公司"><span class="nm">青岛中车四方</span></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-3-b1" value="3" aria-label="青岛中车四方 β1 价格评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-3-b2" value="9" aria-label="青岛中车四方 β2 质量管理评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-3-b3" value="8" aria-label="青岛中车四方 β3 用户满意度评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-3-b4" value="9" aria-label="青岛中车四方 β4 商务评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-3-b5" value="4" aria-label="青岛中车四方 β5 厂修质量评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-3-b6" value="9" aria-label="青岛中车四方 β6 合同兑现率评价名次，取值 1 到 9"></td></tr><tr><td class="c-idx">5</td><td class="c-name sticky" title="中车唐山机车车辆有限公司"><span class="nm">中车唐山</span></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-4-b1" value="1" aria-label="中车唐山 β1 价格评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-4-b2" value="1" aria-label="中车唐山 β2 质量管理评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-4-b3" value="5" aria-label="中车唐山 β3 用户满意度评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-4-b4" value="2" aria-label="中车唐山 β4 商务评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-4-b5" value="2" aria-label="中车唐山 β5 厂修质量评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-4-b6" value="3" aria-label="中车唐山 β6 合同兑现率评价名次，取值 1 到 9"></td></tr><tr><td class="c-idx">6</td><td class="c-name sticky" title="中车南京浦镇车辆有限公司"><span class="nm">中车南京浦镇</span></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-5-b1" value="2" aria-label="中车南京浦镇 β1 价格评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-5-b2" value="7" aria-label="中车南京浦镇 β2 质量管理评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-5-b3" value="4" aria-label="中车南京浦镇 β3 用户满意度评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-5-b4" value="3" aria-label="中车南京浦镇 β4 商务评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-5-b5" value="3" aria-label="中车南京浦镇 β5 厂修质量评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-5-b6" value="8" aria-label="中车南京浦镇 β6 合同兑现率评价名次，取值 1 到 9"></td></tr><tr><td class="c-idx">7</td><td class="c-name sticky" title="中国铁路沈阳局集团有限公司沈阳轨道客车厂"><span class="nm">沈阳轨道客车厂</span></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-6-b1" value="8" aria-label="沈阳轨道客车厂 β1 价格评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-6-b2" value="4" aria-label="沈阳轨道客车厂 β2 质量管理评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-6-b3" value="6" aria-label="沈阳轨道客车厂 β3 用户满意度评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-6-b4" value="4" aria-label="沈阳轨道客车厂 β4 商务评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-6-b5" value="6" aria-label="沈阳轨道客车厂 β5 厂修质量评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-6-b6" value="4" aria-label="沈阳轨道客车厂 β6 合同兑现率评价名次，取值 1 到 9"></td></tr><tr><td class="c-idx">8</td><td class="c-name sticky" title="广州铁道车辆有限公司"><span class="nm">广州铁道车辆</span></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-7-b1" value="6" aria-label="广州铁道车辆 β1 价格评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-7-b2" value="5" aria-label="广州铁道车辆 β2 质量管理评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-7-b3" value="7" aria-label="广州铁道车辆 β3 用户满意度评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-7-b4" value="7" aria-label="广州铁道车辆 β4 商务评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-7-b5" value="7" aria-label="广州铁道车辆 β5 厂修质量评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-7-b6" value="5" aria-label="广州铁道车辆 β6 合同兑现率评价名次，取值 1 到 9"></td></tr><tr><td class="c-idx">9</td><td class="c-name sticky" title="中车西安车辆有限公司"><span class="nm">中车西安车辆</span></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-8-b1" value="5" aria-label="中车西安车辆 β1 价格评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-8-b2" value="3" aria-label="中车西安车辆 β2 质量管理评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-8-b3" value="9" aria-label="中车西安车辆 β3 用户满意度评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-8-b4" value="8" aria-label="中车西安车辆 β4 商务评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-8-b5" value="9" aria-label="中车西安车辆 β5 厂修质量评价名次，取值 1 到 9"></td><td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-8-b6" value="6" aria-label="中车西安车辆 β6 合同兑现率评价名次，取值 1 到 9"></td></tr></tbody>
+      </table>
+    </div>
+    <p class="table-note">β 取值对照：第 1 名 +4.0%（+0.04）｜第 2 名 +3.0%｜第 3 名 +2.0%｜第 4 名 +1.0%｜第 5 名 0.0%｜第 6 名 −1.0%｜第 7 名 −2.0%｜第 8 名 −3.0%｜第 9 名 −4.0%（−0.04）。</p>
+  </section>
+
+  <!-- ======== 3. 测算结果 ======== -->
+  <section class="card" id="card-result">
+    <div class="card-head">
+      <h2><span class="h-num">3</span>测算结果</h2>
+      <span class="card-sub">综合中标数量 Ti · 取整中标数量 · 160 km/h 配额 · 其余速度等级 ｜ 蓝色高亮行 = 本公司（青岛中车四方）</span>
+    </div>
+    <div id="status-area"><div class="banner banner-ok"><span class="bk">✓</span><span>合计中标数量 = 2,814 辆；160km/h 配额 = 762 辆，已全部分配</span><span class="b-sub">（具备 160 km/h 资质 9 家；无资质 0 家不参与该档分配）</span></div><div class="notes"><div class="note"><span class="nk">口径</span>生产历史未满 5 年且具备 160 km/h 资质的投标人 3 家，每家先授予 160 km/h 总数量的 1%（7.62 辆），共 22.86 辆；剩余 739.14 辆由生产历史超过 5 年的投标人按档分配。</div></div></div>
+    <div class="table-wrap">
+      <table class="result-table" id="result-table">
+        <thead>
+          <tr>
+            <th rowspan="2" class="c-name sticky">投标人</th>
+            <th colspan="3" class="grp">基础份额</th>
+            <th colspan="6" class="grp">各项评价系数 β 取值（名次 → 取值）</th>
+            <th rowspan="2">综合得分率<small>括号内合计</small></th>
+            <th rowspan="2">Ti 原始值<small>（辆）</small></th>
+            <th rowspan="2" class="hl-col">中标数量<small>（辆，取整）</small></th>
+            <th rowspan="2">其中 160km/h<small>配额（辆）</small></th>
+            <th rowspan="2">其余速度等级<small>120+140（辆）</small></th>
+          </tr>
+          <tr>
+            <th>Ci<small>历史份额</small></th>
+            <th>Ct<small>台位份额</small></th>
+            <th>Cz<small>得分份额</small></th>
+            <th title="价格评价系数">β1<small>价格</small></th>
+            <th title="质量管理评价系数">β2<small>质量</small></th>
+            <th title="用户满意度评价系数">β3<small>满意度</small></th>
+            <th title="商务评价系数">β4<small>商务</small></th>
+            <th title="厂修质量评价系数">β5<small>厂修质量</small></th>
+            <th title="合同兑现率评价系数">β6<small>兑现率</small></th>
+          </tr>
+        </thead>
+        <tbody id="result-tbody"><tr><td class="c-name sticky">中车成都</td><td>0.1434</td><td>0.1241</td><td>0.1211</td><td class="b-neg">−2.0%</td><td class="b-neg">−3.0%</td><td class="b-pos">+4.0%</td><td class="b-pos">+4.0%</td><td class="b-zero">0.0%</td><td class="b-pos">+4.0%</td><td class="c-rate">0.1468</td><td>413.0</td><td class="c-award">413</td><td>148</td><td>265</td></tr><tr><td class="c-name sticky">柳州机车车辆</td><td>0.1356</td><td>0.1352</td><td>0.1174</td><td class="b-neg">−4.0%</td><td class="b-pos">+3.0%</td><td class="b-pos">+3.0%</td><td class="b-zero">0.0%</td><td class="b-neg">−3.0%</td><td class="b-pos">+3.0%</td><td class="c-rate">0.1396</td><td>392.8</td><td class="c-award">393</td><td>133</td><td>260</td></tr><tr><td class="c-name sticky">长春中车轨道</td><td>0.1267</td><td>0.1382</td><td>0.1248</td><td class="b-pos">+1.0%</td><td class="b-neg">−1.0%</td><td class="b-pos">+2.0%</td><td class="b-neg">−1.0%</td><td class="b-pos">+4.0%</td><td class="b-neg">−2.0%</td><td class="c-rate">0.1328</td><td>373.6</td><td class="c-award">374</td><td>162</td><td>212</td></tr><tr class="row-self"><td class="c-name sticky">青岛中车四方</td><td>0.1231</td><td>0.1330</td><td>0.0724</td><td class="b-pos">+2.0%</td><td class="b-neg">−4.0%</td><td class="b-neg">−3.0%</td><td class="b-neg">−4.0%</td><td class="b-pos">+1.0%</td><td class="b-neg">−4.0%</td><td class="c-rate">0.0869</td><td>244.4</td><td class="c-award">244</td><td>81</td><td>163</td></tr><tr><td class="c-name sticky">中车唐山</td><td>0.1122</td><td>0.1114</td><td>0.1136</td><td class="b-pos">+4.0%</td><td class="b-pos">+4.0%</td><td class="b-zero">0.0%</td><td class="b-pos">+3.0%</td><td class="b-pos">+3.0%</td><td class="b-pos">+2.0%</td><td class="c-rate">0.1370</td><td>385.6</td><td class="c-award">385</td><td>118</td><td>267</td></tr><tr><td class="c-name sticky">中车南京浦镇</td><td>0.1016</td><td>0.1062</td><td>0.0836</td><td class="b-pos">+3.0%</td><td class="b-neg">−2.0%</td><td class="b-pos">+1.0%</td><td class="b-pos">+2.0%</td><td class="b-pos">+2.0%</td><td class="b-neg">−3.0%</td><td class="c-rate">0.0952</td><td>267.9</td><td class="c-award">268</td><td>96</td><td>172</td></tr><tr><td class="c-name sticky">沈阳轨道客车厂</td><td>0.0986</td><td>0.0906</td><td>0.1248</td><td class="b-neg">−3.0%</td><td class="b-pos">+1.0%</td><td class="b-neg">−1.0%</td><td class="b-pos">+1.0%</td><td class="b-neg">−1.0%</td><td class="b-pos">+1.0%</td><td class="c-rate">0.1037</td><td>291.8</td><td class="c-award">292</td><td>8</td><td>284</td></tr><tr><td class="c-name sticky">广州铁道车辆</td><td>0.0879</td><td>0.0706</td><td>0.1174</td><td class="b-neg">−1.0%</td><td class="b-zero">0.0%</td><td class="b-neg">−2.0%</td><td class="b-neg">−2.0%</td><td class="b-neg">−2.0%</td><td class="b-zero">0.0%</td><td class="c-rate">0.0850</td><td>239.2</td><td class="c-award">239</td><td>8</td><td>231</td></tr><tr><td class="c-name sticky">中车西安车辆</td><td>0.0710</td><td>0.0906</td><td>0.1248</td><td class="b-zero">0.0%</td><td class="b-pos">+2.0%</td><td class="b-neg">−4.0%</td><td class="b-neg">−3.0%</td><td class="b-neg">−4.0%</td><td class="b-neg">−1.0%</td><td class="c-rate">0.0731</td><td>205.7</td><td class="c-award">206</td><td>8</td><td>198</td></tr></tbody>
+        <tfoot id="result-tfoot"><tr><td class="c-name sticky">合计</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="c-rate">1.0000</td><td>2,814.0</td><td class="c-award">2,814</td><td>762</td><td>2,052</td></tr></tfoot>
+      </table>
+    </div>
+    <p class="table-note"><b>说明：</b>「—」表示该投标人无 160 km/h 资质，不参与该档分配（其「其余速度等级」即全部取整中标数量）。取整方式：招标文件未规定，本页统一采用最大余数法（详见下方「计算口径与假设」）。其余速度等级 = 取整后中标数量 − 160 km/h 配额。</p>
+    <div class="sort160" id="sort160">
+      <h3 class="sort-title">160 km/h 排序依据：安全质量评价得分 × 50% + 厂修质量评价得分 × 50%</h3>
+      <p class="sort-lead">排序分 = <b>0.5 × 安全质量评价得分 + 0.5 × 厂修质量评价得分</b>（按「1. 基础数据」输入值实时计算）。具备 160 km/h 资质且生产历史超过 5 年的老厂按排序分由高到低，依次授予 160 km/h 剩余量的 22%、20%、18%、16%、13%、11%（六档）；生产历史未满 5 年的新厂每家先授予 1%，不参与老厂排序；无 160 km/h 资质者不参与该档分配。</p>
+      <div class="table-wrap">
+        <table class="result-table sort160-table" id="sort160-table">
+          <thead>
+            <tr>
+              <th class="c-name sticky">投标人</th>
+              <th>安全质量评价得分<small>（分）</small></th>
+              <th>厂修质量评价得分<small>（分）</small></th>
+              <th class="hl-col">×50% + ×50% 之和<small>（排序分）</small></th>
+              <th>老厂排序名次<small>仅老厂</small></th>
+              <th>160 km/h 分配档位</th>
+              <th>160 km/h 配额<small>（辆）</small></th>
+            </tr>
+          </thead>
+          <tbody id="sort160-tbody"><tr><td class="c-name sticky" title="长春中车轨道车辆有限公司">长春中车轨道<span class="cat cat-old">老厂</span></td><td class="c-score">100</td><td class="c-score">95.16</td><td class="c-sum">97.58</td><td class="c-rank">第 1 名</td><td class="c-tier"><span class="tier">22.0%</span></td><td class="c-quota">162</td></tr><tr><td class="c-name sticky" title="中车成都机车车辆有限公司">中车成都<span class="cat cat-old">老厂</span></td><td class="c-score">97</td><td class="c-score">94.38</td><td class="c-sum">95.69</td><td class="c-rank">第 2 名</td><td class="c-tier"><span class="tier">20.0%</span></td><td class="c-quota">148</td></tr><tr><td class="c-name sticky" title="柳州机车车辆有限公司">柳州机车车辆<span class="cat cat-old">老厂</span></td><td class="c-score">94</td><td class="c-score">93.4</td><td class="c-sum">93.70</td><td class="c-rank">第 3 名</td><td class="c-tier"><span class="tier">18.0%</span></td><td class="c-quota">133</td></tr><tr><td class="c-name sticky" title="中车唐山机车车辆有限公司">中车唐山<span class="cat cat-old">老厂</span></td><td class="c-score">91</td><td class="c-score">94.96</td><td class="c-sum">92.98</td><td class="c-rank">第 4 名</td><td class="c-tier"><span class="tier">16.0%</span></td><td class="c-quota">118</td></tr><tr><td class="c-name sticky" title="中车南京浦镇车辆有限公司">中车南京浦镇<span class="cat cat-old">老厂</span></td><td class="c-score">67</td><td class="c-score">94.78</td><td class="c-sum">80.89</td><td class="c-rank">第 5 名</td><td class="c-tier"><span class="tier">13.0%</span></td><td class="c-quota">96</td></tr><tr class="row-self"><td class="c-name sticky" title="青岛中车四方轨道车辆有限公司">青岛中车四方<span class="cat cat-old">老厂</span></td><td class="c-score">58</td><td class="c-score">94.6</td><td class="c-sum">76.30</td><td class="c-rank">第 6 名</td><td class="c-tier"><span class="tier">11.0%</span></td><td class="c-quota">81</td></tr><tr><td class="c-name sticky" title="中国铁路沈阳局集团有限公司沈阳轨道客车厂">沈阳轨道客车厂<span class="cat cat-new">新厂</span></td><td class="c-score">100</td><td class="c-score">94.12</td><td class="c-sum" title="新厂不参与老厂排序；每家先授予 160 km/h 总数量的 1%">97.06</td><td class="c-rank na">—</td><td class="c-tier"><span class="tier tier-new" title="每家按 160 km/h 总量 762 辆的 1% 从总量中先授予">1%（每家 7.62 辆）</span></td><td class="c-quota">8</td></tr><tr><td class="c-name sticky" title="广州铁道车辆有限公司">广州铁道车辆<span class="cat cat-new">新厂</span></td><td class="c-score">94</td><td class="c-score">93.96</td><td class="c-sum" title="新厂不参与老厂排序；每家先授予 160 km/h 总数量的 1%">93.98</td><td class="c-rank na">—</td><td class="c-tier"><span class="tier tier-new" title="每家按 160 km/h 总量 762 辆的 1% 从总量中先授予">1%（每家 7.62 辆）</span></td><td class="c-quota">8</td></tr><tr><td class="c-name sticky" title="中车西安车辆有限公司">中车西安车辆<span class="cat cat-new">新厂</span></td><td class="c-score">100</td><td class="c-score">93.1</td><td class="c-sum" title="新厂不参与老厂排序；每家先授予 160 km/h 总数量的 1%">96.55</td><td class="c-rank na">—</td><td class="c-tier"><span class="tier tier-new" title="每家按 160 km/h 总量 762 辆的 1% 从总量中先授予">1%（每家 7.62 辆）</span></td><td class="c-quota">8</td></tr></tbody>
+          <tfoot id="sort160-tfoot"><tr><td class="c-name sticky">合计</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="c-tier">老厂 6 家｜新厂 3 家</td><td class="c-quota">762</td></tr></tfoot>
+        </table>
+      </div>
+      <p class="table-note" id="sort160-note"><b>排序（由高到低）：</b>长春中车轨道 97.58（22.0%） → 中车成都 95.69（20.0%） → 柳州机车车辆 93.70（18.0%） → 中车唐山 92.98（16.0%） → 中车南京浦镇 80.89（13.0%） → 青岛中车四方 76.30（11.0%）；新厂 3 家每家先授予 7.62 辆（1%）；160 km/h 配额合计 762 辆。同分依次按综合中标数量 Ti 高者优先、再按名单顺序；无 160 km/h 资质者不参与该档分配。</p>
+    </div>
+  </section>
+
+  <!-- ======== 计算口径与假设 ======== -->
+  <section class="card" id="card-notes">
+    <div class="card-head">
+      <h2><span class="h-num h-num-word">口径</span>计算口径与假设</h2>
+      <span class="card-sub">页面内公开说明 · 供核对</span>
+    </div>
+    <div class="prose">
+      <h3>一、综合中标数量（定标公式）</h3>
+      <p><code>Ti = TZ × (0.6·Ci + 0.1·Ct + 0.3·Cz + 0.1·β1 + 0.2·β2 + 0.2·β3 + 0.05·β4 + 0.2·β5 + 0.25·β6)</code>，其中 TZ = 2,814 辆（120 km/h 1,697 辆、140 km/h 355 辆、160 km/h 762 辆）。</p>
+      <ul>
+        <li><b>Ci</b>：该投标人近三年（2024–2026）累计中标数量 ÷ 9 家合计（默认 13,667 辆）。历史份额按 2024–2026 年中标数量口径，默认已填入这 9 个数，可在「基础数据」中修改。</li>
+        <li><b>Ct</b>：该投标人台位数量 ÷ 全部投标人台位总数；<b>Cz</b>：该投标人安全质量评价得分 ÷ 全部投标人安全质量评价得分合计。</li>
+        <li><b>β1–β6</b>：价格、质量管理、用户满意度、商务、厂修质量、合同兑现率评价系数。按文件「按各项评价排名从第一名开始依次取值为 4%、3%、2%、1%、0%、-1%、-2%、-3%、-4%」：名次 r → 取值 (5 − r)%，公式中按 +0.04 … −0.04 的小数参与计算。每一列必须为 1–9 的完整排列，否则该列标红、结果区不输出数字并给出具体提示。</li>
+      </ul>
+
+      <h3>二、160 km/h 速度等级授标规则（文件要点）</h3>
+      <ul>
+        <li>具有 160 km/h 速度等级客车厂修维修许可资质且生产历史未达到 5 年的投标人：各家授予 160 km/h 厂修总数量的 1%（762 × 1% = 7.62 辆/家），先从总量中扣除。</li>
+        <li>具有 160 km/h 资质且生产历史超过 5 年的投标人：按「安全质量结果评价得分的 50% + 厂修质量评价得分的 50%」之和由高到低排序，分别授予剩余的 160 km/h 客车厂修总数量的 22%、20%、18%、16%、13%、11%（六档）。厂修质量评价得分采用 2026 年厂修质量评价通报得分（新版），6 家老厂排序结果未变：长春 → 成都 → 柳州 → 唐山 → 浦镇 → 青岛。注：2026 年一标报告附表 12-5 实际执行的是 20%、18%、17%、16%、15%、14%，2027 发售稿已改为 22%、20%、18%、16%、13%、11%，本页按 2027 发售稿。该排序分在本页 = 0.5 × 安全质量评价得分 + 0.5 × 厂修质量评价得分，逐家数值、排序名次、档位与配额见「3. 测算结果」下方「160 km/h 排序依据」表；同分依次按 Ti 高者、名单顺序。</li>
+        <li>原文：「若该类投标人 160 km/h 客车厂修数量应授数量之和大于其中标总数量时，多出部分由其他该类投标人按其中标数量之比进行分配，以此类推直至分配完毕。」</li>
+        <li>落到本页：任一投标人的 160 km/h 配额不得超过其取整后的中标数量（上限）；超出部分进入再分配池。</li>
+      </ul>
+
+      <h3>三、本页公开的补充口径（文件未明确处）</h3>
+      <ol>
+        <li><b>排序同分</b>：安全质量评价得分×50% + 厂修质量评价得分×50% 同分时，依次按综合中标数量 Ti 高者优先、再按本页名单顺序确定。名单顺序：中车成都 → 柳州机车车辆 → 长春中车轨道 → 青岛中车四方 → 中车唐山 → 中车南京浦镇 → 沈阳轨道客车厂 → 广州铁道车辆 → 中车西安车辆。</li>
+        <li><b>老厂不足 6 家</b>：取排序前 m 档（22% 起…）并归一化至 100% 分配剩余量。</li>
+        <li><b>老厂超过 6 家</b>：仅排序前 6 家参与 22%–11% 六档基础分配，其余「160 km/h 老厂投标人」基础档为 0，但可作为接收方参与超额再分配（页面会给出提示）。</li>
+        <li><b>再分配范围</b>：超额池（老厂被上限截断的部分，以及生产历史未满 5 年投标人被上限截断后的未用额度）仅在「具备 160 km/h 资质、生产历史超过 5 年且尚未达到上限」的投标人之间，按其取整后中标数量比例迭代分配；接收方全部封顶或无接收方时，剩余部分记为「未分配」，不强行派发，并在状态条与合计行提示。</li>
+        <li><b>取整</b>：招标文件未规定取整方式，本页统一采用「最大余数法」。① 综合中标数量：各投标人 Ti 先向下取整，再按小数余数从大到小逐辆补足至合计 2,814 辆（余数相同按名单顺序）；若出现负值先按 0 处理并在页面提示（如此处理后合计超过 2,814 辆，则从余数最小者起逐辆扣减至 2,814 辆）。② 160 km/h 配额：先完成浮点层面的封顶与迭代分配，再用最大余数法整数化到可分配总量（正常为 762 辆）；补发余数时若超过该投标人的中标数量上限则顺延至下一位。③ 其余速度等级（120 + 140 km/h）数量 = 取整后中标数量 − 160 km/h 配额。</li>
+        <li><b>未纳入测算的条款</b>：招标文件中「有效投标报价综合得分排序在前者优先授标」「超过承诺生产能力时调整」「评标委员会现场认定」等裁量性、程序性条款不在本页模拟范围内；本页仅按上述公式与 160 km/h 规则做数量测算。</li>
+        <li><b>默认值来源</b>：台位数量、安全质量评价得分、160 km/h 资质（9 家全有）、生产历史未满 5 年（中车西安车辆、沈阳轨道客车厂、广州铁道车辆 3 家勾选）取自 2026 年一标评标报告（附表 7-1、12-3、12-5）；厂修质量评价得分改取国铁集团机辆部《关于2026年客车厂修质量评价情况的通报》（机辆动客函〔2026〕140号）评分（长春 95.16、唐山 94.96、浦镇 94.78、四方 94.60、成都 94.38、沈客厂 94.12、广州 93.96、柳州 93.40、西安 93.10）；β1–β4 名次取自 2026 年一标评标报告附表 12-4，β5 按上述 2026 厂修质量评价通报得分排名（长春 1、唐山 2、浦镇 3、四方 4、成都 5、沈客厂 6、广州 7、柳州 8、西安 9），β6 按《关于2026年客车厂修计划兑现等有关情况的公示》（机辆动客网〔2026〕537号）2026 年一标和二标厂修按合同签订计划修竣的兑现率（修竣 2817/2902，总体 99.07%）排名：唐山 100%、沈阳 100%、柳州 100%、广州 100%、成都 100% 五家并列，按历史份额（近三年中标量）由高到低定 1–5 名（成都 1、柳州 2、唐山 3、沈阳 4、广州 5），其后西安 99.56% 第 6、长春 96.33% 第 7、浦镇 92.88% 第 8、四方 84.59% 第 9；「近三年中标量」按 2024–2026 年累计中标数量预填（未使用附表 12-2 的 2023–2025 年产量）。以上为最新实际值，不代表 2027 年评标数据或实际生产能力，请按实际情况修改。</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    本页为公开规则测算工具，不代表官方结果或招标人授标决定。依据文件：《2027 年铁路客车厂修第一次招标项目-发售稿(1).doc》第三章「评标方法」。固定常量：招标总数量 2,814 辆（120 km/h 1,697 ｜ 140 km/h 355 ｜ 160 km/h 762）；投标人 9 家。
+  </div>
+</footer>
+
+<script>
+/* <<ENGINE_START>> */
+/* =====================================================================
+ * 测算引擎（纯函数、无 DOM 依赖、严格 ES5）
+ * ===================================================================== */
+
+/** 本次招标总数量（辆） */
+var TZ = 2814;
+/** 160 km/h 速度等级数量（辆） */
+var TZ160 = 762;
+/** 120 km/h 速度等级数量（辆，仅作口径展示） */
+var TZ120 = 1697;
+/** 140 km/h 速度等级数量（辆，仅作口径展示） */
+var TZ140 = 355;
+/** 生产历史未满 5 年且有 160 资质者每家先授予 160 总量的比例 */
+var NEW_ENTRANT_RATE = 0.01;
+/** 生产历史超过 5 年且有 160 资质者的六档比例 22/20/18/16/13/11 */
+var OLD_WEIGHTS = [0.22, 0.20, 0.18, 0.16, 0.13, 0.11];
+/** 公式权重 */
+var W_HIST = 0.6;
+var W_BERTH = 0.1;
+var W_SAFETY = 0.3;
+var EPS = 1e-9;
+
+/** β 系数定义（顺序即列顺序） */
+var BETA_DEFS = [
+  { key: 'b1', code: 'β1', name: '价格', weight: 0.10 },
+  { key: 'b2', code: 'β2', name: '质量管理', weight: 0.20 },
+  { key: 'b3', code: 'β3', name: '用户满意度', weight: 0.20 },
+  { key: 'b4', code: 'β4', name: '商务', weight: 0.05 },
+  { key: 'b5', code: 'β5', name: '厂修质量', weight: 0.20 },
+  { key: 'b6', code: 'β6', name: '合同兑现率', weight: 0.25 }
+];
+
+/**
+ * 9 家投标人（固定顺序）。
+ * hist = 2024–2026 累计中标数量；
+ * berths / safety / has160 / isNew / beta(b1–b4) = 2026 年一标评标报告实际数据默认值
+ * （附表12-3 台位、附表7-1 安全质量得分、附表12-5 160km/h 资质与新厂、附表12-4 β1–β4 名次）；
+ * repair = 国铁集团机辆部《关于2026年客车厂修质量评价情况的通报》（机辆动客函〔2026〕140号）评分；
+ * beta(b5) = 按上述通报得分排名；beta(b6) = 2026 年厂修计划修竣兑现率名次（机辆动客网〔2026〕537号；5 家 100% 并列按历史份额排 1–5：成都 1、柳州 2、唐山 3、沈阳 4、广州 5；西安 6、长春 7、浦镇 8、四方 9）。
+ */
+var BIDDERS = [
+  { id: 'cd', short: '中车成都', full: '中车成都机车车辆有限公司', hist: 1960,
+    berths: 167, safety: 97, repair: 94.38, has160: true, isNew: false, isSelf: false,
+    beta: { b1: 7, b2: 8, b3: 1, b4: 1, b5: 5, b6: 1 } },
+  { id: 'lz', short: '柳州机车车辆', full: '柳州机车车辆有限公司', hist: 1853,
+    berths: 182, safety: 94, repair: 93.40, has160: true, isNew: false, isSelf: false,
+    beta: { b1: 9, b2: 2, b3: 2, b4: 5, b5: 8, b6: 2 } },
+  { id: 'cc', short: '长春中车轨道', full: '长春中车轨道车辆有限公司', hist: 1731,
+    berths: 186, safety: 100, repair: 95.16, has160: true, isNew: false, isSelf: false,
+    beta: { b1: 4, b2: 6, b3: 3, b4: 6, b5: 1, b6: 7 } },
+  { id: 'qd', short: '青岛中车四方', full: '青岛中车四方轨道车辆有限公司', hist: 1682,
+    berths: 179, safety: 58, repair: 94.60, has160: true, isNew: false, isSelf: true,
+    beta: { b1: 3, b2: 9, b3: 8, b4: 9, b5: 4, b6: 9 } },
+  { id: 'ts', short: '中车唐山', full: '中车唐山机车车辆有限公司', hist: 1533,
+    berths: 150, safety: 91, repair: 94.96, has160: true, isNew: false, isSelf: false,
+    beta: { b1: 1, b2: 1, b3: 5, b4: 2, b5: 2, b6: 3 } },
+  { id: 'pz', short: '中车南京浦镇', full: '中车南京浦镇车辆有限公司', hist: 1389,
+    berths: 143, safety: 67, repair: 94.78, has160: true, isNew: false, isSelf: false,
+    beta: { b1: 2, b2: 7, b3: 4, b4: 3, b5: 3, b6: 8 } },
+  { id: 'sy', short: '沈阳轨道客车厂', full: '中国铁路沈阳局集团有限公司沈阳轨道客车厂', hist: 1348,
+    berths: 122, safety: 100, repair: 94.12, has160: true, isNew: true, isSelf: false,
+    beta: { b1: 8, b2: 4, b3: 6, b4: 4, b5: 6, b6: 4 } },
+  { id: 'gz', short: '广州铁道车辆', full: '广州铁道车辆有限公司', hist: 1201,
+    berths: 95, safety: 94, repair: 93.96, has160: true, isNew: true, isSelf: false,
+    beta: { b1: 6, b2: 5, b3: 7, b4: 7, b5: 7, b6: 5 } },
+  { id: 'xa', short: '中车西安车辆', full: '中车西安车辆有限公司', hist: 970,
+    berths: 122, safety: 100, repair: 93.10, has160: true, isNew: true, isSelf: false,
+    beta: { b1: 5, b2: 3, b3: 9, b4: 8, b5: 9, b6: 6 } }
+];
+
+/**
+ * 判断是否为有限数值。
+ * @param {*} v 待判断值
+ * @returns {boolean} 是否为有限数字
+ */
+function isFiniteNumber(v) {
+  return typeof v === 'number' && isFinite(v);
+}
+
+/**
+ * 构造默认输入：2026 年一标数据（台位、安全质量得分、160 资质 / 未满 5 年、β1–β4 名次）
+ * + 2026 年厂修质量评价通报得分与 β5 排名 + 2026 年厂修计划兑现公示 β6 名次 + 2024–2026 累计中标量。
+ * @returns {{rows: Array.<Object>}} 输入对象
+ */
+function buildDefaultInput() {
+  var rows = [];
+  var i, c, b, betaDef;
+  for (i = 0; i < BIDDERS.length; i++) {
+    b = BIDDERS[i];
+    var beta = {};
+    for (c = 0; c < BETA_DEFS.length; c++) {
+      betaDef = BETA_DEFS[c];
+      beta[betaDef.key] = b.beta[betaDef.key];
+    }
+    rows.push({
+      hist: b.hist,
+      berths: b.berths,
+      safety: b.safety,
+      repair: b.repair,
+      has160: b.has160,
+      isNew: b.isNew,
+      beta: beta
+    });
+  }
+  return { rows: rows };
+}
+
+/**
+ * 校验基础数值输入（近三年中标量 / 台位 / 两项得分）。
+ * @param {{rows: Array.<Object>}} input 输入对象
+ * @returns {Array.<{row: number, field: string, message: string}>} 错误列表
+ */
+function checkInputs(input) {
+  var errs = [];
+  var fields = [
+    { key: 'hist', label: '近三年（2024–2026）中标量' },
+    { key: 'berths', label: '台位数量' },
+    { key: 'safety', label: '安全质量评价得分' },
+    { key: 'repair', label: '厂修质量评价得分' }
+  ];
+  var i, j, v, name;
+  for (i = 0; i < input.rows.length; i++) {
+    name = BIDDERS[i].short;
+    for (j = 0; j < fields.length; j++) {
+      v = input.rows[i][fields[j].key];
+      if (!isFiniteNumber(v)) {
+        errs.push({ row: i, field: fields[j].key, message: name + ' 的「' + fields[j].label + '」未填写或不是有效数字' });
+      } else if (v < 0) {
+        errs.push({ row: i, field: fields[j].key, message: name + ' 的「' + fields[j].label + '」不能为负数' });
+      }
+    }
+  }
+  return errs;
+}
+
+/**
+ * 校验六个 β 列是否均为 1–9 的完整排列。
+ * @param {{rows: Array.<Object>}} input 输入对象
+ * @returns {Object} 以 β key 为键的校验结果：{ok, messages, message, bad}
+ */
+function checkBeta(input) {
+  var out = {};
+  var n = input.rows.length;
+  var c, i, v;
+  for (c = 0; c < BETA_DEFS.length; c++) {
+    var def = BETA_DEFS[c];
+    var bad = {};
+    var illegal = [];
+    var counts = {};
+    for (i = 0; i < n; i++) {
+      v = input.rows[i].beta[def.key];
+      if (!isFiniteNumber(v)) {
+        illegal.push({ row: i, text: '未填写' });
+        bad[i] = true;
+        continue;
+      }
+      if (Math.floor(v) !== v) {
+        illegal.push({ row: i, text: String(v) });
+        bad[i] = true;
+        continue;
+      }
+      if (v < 1 || v > 9) {
+        illegal.push({ row: i, text: String(v) });
+        bad[i] = true;
+        continue;
+      }
+      if (!counts[v]) {
+        counts[v] = [];
+      }
+      counts[v].push(i);
+    }
+    var messages = [];
+    if (illegal.length > 0) {
+      var parts = [];
+      for (i = 0; i < illegal.length; i++) {
+        parts.push(BIDDERS[illegal[i].row].short + '「' + illegal[i].text + '」');
+      }
+      var shownText = parts.join('、');
+      if (parts.length > 4) {
+        shownText = parts.slice(0, 4).join('、') + ' 等 ' + parts.length + ' 家';
+      }
+      messages.push(def.code + ' ' + def.name + '名次非法：' + shownText + '（应为 1–9 的整数）');
+    }
+    var dupParts = [];
+    for (v = 1; v <= 9; v++) {
+      if (counts[v] && counts[v].length > 1) {
+        var names = [];
+        for (i = 0; i < counts[v].length; i++) {
+          names.push(BIDDERS[counts[v][i]].short);
+          bad[counts[v][i]] = true;
+        }
+        dupParts.push(names.join('、') + '均为第 ' + v + ' 名');
+      }
+    }
+    if (dupParts.length > 0) {
+      messages.push(def.code + ' ' + def.name + '名次有重复：' + dupParts.join('；'));
+    }
+    var missing = [];
+    for (v = 1; v <= 9; v++) {
+      if (!counts[v]) {
+        missing.push(v);
+      }
+    }
+    if (missing.length > 0 && illegal.length === 0) {
+      messages.push(def.code + ' ' + def.name + '名次缺少第 ' + missing.join('、') + ' 名');
+    }
+    out[def.key] = {
+      ok: messages.length === 0,
+      messages: messages,
+      message: messages.join('；'),
+      bad: bad
+    };
+  }
+  return out;
+}
+
+/**
+ * 最大余数法整数化：各非负浮点数向下取整后，按小数余数从大到小逐辆补足，
+ * 使合计恰为 total（余数相同按数组顺序）。
+ * @param {Array.<number>} values 非负浮点数数组
+ * @param {number} total 目标合计（整数）
+ * @returns {Array.<number>} 整数数组
+ */
+function roundToTotal(values, total) {
+  var n = values.length;
+  var i;
+  var out = [];
+  var rem = [];
+  var sumFloor = 0;
+  for (i = 0; i < n; i++) {
+    var f = Math.floor(values[i]);
+    if (f < 0) {
+      f = 0;
+    }
+    out.push(f);
+    rem.push(values[i] - f);
+    sumFloor += f;
+  }
+  var diff = total - sumFloor;
+  var order = [];
+  for (i = 0; i < n; i++) {
+    order.push(i);
+  }
+  order.sort(function (a, b) {
+    if (Math.abs(rem[b] - rem[a]) > 1e-12) {
+      return rem[b] - rem[a];
+    }
+    return a - b;
+  });
+  var guard = 0;
+  while (diff > 0 && guard < 10000) {
+    guard++;
+    var progressed = false;
+    for (i = 0; i < order.length && diff > 0; i++) {
+      out[order[i]] += 1;
+      diff -= 1;
+      progressed = true;
+    }
+    if (!progressed) {
+      break;
+    }
+  }
+  guard = 0;
+  while (diff < 0 && guard < 10000) {
+    guard++;
+    var removed = false;
+    for (i = order.length - 1; i >= 0 && diff < 0; i--) {
+      if (out[order[i]] > 0) {
+        out[order[i]] -= 1;
+        diff += 1;
+        removed = true;
+      }
+    }
+    if (!removed) {
+      break;
+    }
+  }
+  return out;
+}
+
+/**
+ * 带上限的最大余数法整数化：合计等于 total，且每项不超过 caps[i]；
+ * 补发余数时若会超过上限则跳过该项顺延至下一位。
+ * @param {Array.<number>} values 浮点配额（先按 caps 截断）
+ * @param {Array.<number>} caps 各项整数上限
+ * @param {number} total 目标合计（整数）
+ * @returns {Array.<number>} 整数数组
+ */
+function roundWithCaps(values, caps, total) {
+  var n = values.length;
+  var i;
+  var v2 = [];
+  var out = [];
+  var rem = [];
+  var sumFloor = 0;
+  for (i = 0; i < n; i++) {
+    var v = values[i];
+    if (!isFiniteNumber(v) || v < 0) {
+      v = 0;
+    }
+    if (v > caps[i]) {
+      v = caps[i];
+    }
+    v2.push(v);
+    var f = Math.floor(v);
+    if (f > caps[i]) {
+      f = caps[i];
+    }
+    out.push(f);
+    rem.push(v - f);
+    sumFloor += f;
+  }
+  var diff = total - sumFloor;
+  var order = [];
+  for (i = 0; i < n; i++) {
+    order.push(i);
+  }
+  order.sort(function (a, b) {
+    if (Math.abs(rem[b] - rem[a]) > 1e-12) {
+      return rem[b] - rem[a];
+    }
+    return a - b;
+  });
+  var guard = 0;
+  while (diff > 0 && guard < 10000) {
+    guard++;
+    var progressed = false;
+    for (i = 0; i < order.length && diff > 0; i++) {
+      var idx = order[i];
+      if (out[idx] < caps[idx]) {
+        out[idx] += 1;
+        diff -= 1;
+        progressed = true;
+      }
+    }
+    if (!progressed) {
+      break;
+    }
+  }
+  return out;
+}
+
+/**
+ * 160 km/h 配额分配：先按规则给出浮点配额，再封顶、迭代再分配，最后整数化。
+ * @param {{rows: Array.<Object>}} input 输入对象
+ * @param {Array.<Object>} rows 已计算好 rankScore / tiEff 的行数组
+ * @param {Array.<number>} roundTi 取整后的中标数量（作为各家的上限）
+ * @returns {Object} 分配结果
+ */
+function allocate160(input, rows, roundTi) {
+  var n = rows.length;
+  var i;
+  var cap = [];
+  var quotaFloat = [];
+  var capped = [];
+  for (i = 0; i < n; i++) {
+    cap.push(roundTi[i] > 0 ? roundTi[i] : 0);
+    quotaFloat.push(0);
+    capped.push(false);
+  }
+  var newIdx = [];
+  var oldIdx = [];
+  for (i = 0; i < n; i++) {
+    if (input.rows[i].has160) {
+      if (input.rows[i].isNew) {
+        newIdx.push(i);
+      } else {
+        oldIdx.push(i);
+      }
+    }
+  }
+  /* 老厂排序：安全质量×50% + 厂修质量×50% 由高到低；同分依次按 Ti 高者优先、名单顺序 */
+  oldIdx.sort(function (a, b) {
+    if (Math.abs(rows[b].rankScore - rows[a].rankScore) > 1e-9) {
+      return rows[b].rankScore - rows[a].rankScore;
+    }
+    if (Math.abs(rows[b].tiEff - rows[a].tiEff) > 1e-9) {
+      return rows[b].tiEff - rows[a].tiEff;
+    }
+    return a - b;
+  });
+
+  var baseNew = TZ160 * NEW_ENTRANT_RATE;
+  var remaining = TZ160;
+  for (i = 0; i < newIdx.length; i++) {
+    quotaFloat[newIdx[i]] = baseNew;
+    remaining -= baseNew;
+  }
+  if (remaining < 0) {
+    remaining = 0;
+  }
+
+  var slots = oldIdx.length < OLD_WEIGHTS.length ? oldIdx.length : OLD_WEIGHTS.length;
+  var wSum = 0;
+  for (i = 0; i < slots; i++) {
+    wSum += OLD_WEIGHTS[i];
+  }
+  var oldWeights = [];
+  for (i = 0; i < oldIdx.length; i++) {
+    var w = i < slots ? OLD_WEIGHTS[i] : 0;
+    var wn = wSum > 0 ? w / wSum : 0;
+    oldWeights.push(wn);
+    if (wn > 0) {
+      quotaFloat[oldIdx[i]] = remaining * wn;
+    }
+  }
+
+  /* 封顶 */
+  var overflow = 0;
+  for (i = 0; i < n; i++) {
+    if (quotaFloat[i] > cap[i] + EPS) {
+      overflow += quotaFloat[i] - cap[i];
+      quotaFloat[i] = cap[i];
+      capped[i] = true;
+    }
+  }
+
+  /* 迭代再分配：仅未封顶的老厂投标人可接收，按其取整后中标数量比例 */
+  var guard = 0;
+  while (overflow > 1e-7 && guard < 500) {
+    guard++;
+    var recips = [];
+    var totalW = 0;
+    for (i = 0; i < oldIdx.length; i++) {
+      var idx = oldIdx[i];
+      if (cap[idx] > 0 && quotaFloat[idx] < cap[idx] - 1e-7) {
+        recips.push(idx);
+        totalW += cap[idx];
+      }
+    }
+    if (recips.length === 0 || totalW <= 0) {
+      break;
+    }
+    for (i = 0; i < recips.length; i++) {
+      var ri = recips[i];
+      quotaFloat[ri] += overflow * (cap[ri] / totalW);
+    }
+    overflow = 0;
+    for (i = 0; i < n; i++) {
+      if (quotaFloat[i] > cap[i] + EPS) {
+        overflow += quotaFloat[i] - cap[i];
+        quotaFloat[i] = cap[i];
+        capped[i] = true;
+      }
+    }
+  }
+
+  var cappedCount = 0;
+  for (i = 0; i < n; i++) {
+    if (capped[i]) {
+      cappedCount++;
+    }
+  }
+
+  var targetFloat = 0;
+  for (i = 0; i < n; i++) {
+    targetFloat += quotaFloat[i];
+  }
+  if (targetFloat < 0) {
+    targetFloat = 0;
+  }
+  if (targetFloat > TZ160) {
+    targetFloat = TZ160;
+  }
+  var targetInt = Math.round(targetFloat);
+  var capsForRound = [];
+  var valsForRound = [];
+  for (i = 0; i < n; i++) {
+    if (input.rows[i].has160) {
+      capsForRound.push(cap[i]);
+      valsForRound.push(quotaFloat[i]);
+    } else {
+      capsForRound.push(0);
+      valsForRound.push(0);
+    }
+  }
+  var roundedArr = roundWithCaps(valsForRound, capsForRound, targetInt);
+  var quotaInt = [];
+  var allocated = 0;
+  for (i = 0; i < n; i++) {
+    if (input.rows[i].has160) {
+      quotaInt.push(roundedArr[i]);
+      allocated += roundedArr[i];
+    } else {
+      quotaInt.push(null);
+    }
+  }
+  var unallocated = TZ160 - allocated;
+  if (unallocated < 0) {
+    unallocated = 0;
+  }
+  return {
+    quotaFloat: quotaFloat,
+    quotaInt: quotaInt,
+    allocated: allocated,
+    unallocated: unallocated,
+    cap: cap,
+    capped: capped,
+    cappedCount: cappedCount,
+    newCount: newIdx.length,
+    oldCount: oldIdx.length,
+    oldOrder: oldIdx,
+    oldWeights: oldWeights,
+    baseNew: baseNew,
+    remainingForOld: remaining,
+    leftoverFloat: TZ160 - targetFloat
+  };
+}
+
+/**
+ * 全量测算：校验 → 份额 → 得分率/Ti → 取整 → 160 配额分配 → 汇总。
+ * @param {{rows: Array.<Object>}} input 输入对象
+ * @returns {Object} 测算结果（ok=false 时仅含 errors 等校验信息）
+ */
+function computeAll(input) {
+  var result = {
+    ok: false,
+    errors: [],
+    betaErrors: {},
+    inputBad: {},
+    rows: [],
+    totals: null,
+    notes: [],
+    warnings: [],
+    sums: null,
+    count160: 0,
+    countNoQualify: 0,
+    alloc: null,
+    TZ: TZ,
+    TZ160: TZ160
+  };
+  var i, c, def;
+  var n = BIDDERS.length;
+
+  /* 1) β 名次校验 */
+  var betaCheck = checkBeta(input);
+  for (c = 0; c < BETA_DEFS.length; c++) {
+    def = BETA_DEFS[c];
+    var bc = betaCheck[def.key];
+    result.betaErrors[def.key] = bc;
+    if (!bc.ok) {
+      for (i = 0; i < bc.messages.length; i++) {
+        result.errors.push(bc.messages[i]);
+      }
+    }
+  }
+
+  /* 2) 数值输入校验 */
+  var inputErrors = checkInputs(input);
+  for (i = 0; i < inputErrors.length; i++) {
+    result.errors.push(inputErrors[i].message);
+    result.inputBad[inputErrors[i].field + '-' + inputErrors[i].row] = true;
+  }
+  if (result.errors.length > 0) {
+    return result;
+  }
+
+  /* 3) 份额合计 */
+  var sumHist = 0;
+  var sumBerths = 0;
+  var sumSafety = 0;
+  for (i = 0; i < n; i++) {
+    sumHist += input.rows[i].hist;
+    sumBerths += input.rows[i].berths;
+    sumSafety += input.rows[i].safety;
+  }
+  result.sums = { hist: sumHist, berths: sumBerths, safety: sumSafety };
+  if (!(sumHist > 0)) {
+    result.errors.push('近三年（2024–2026）中标量合计为 0，无法计算历史份额 Ci，请填写大于 0 的数量。');
+  }
+  if (!(sumBerths > 0)) {
+    result.errors.push('台位数量合计为 0，无法计算台位份额 Ct，请填写大于 0 的台位数量。');
+  }
+  if (!(sumSafety > 0)) {
+    result.errors.push('安全质量评价得分合计为 0，无法计算安全质量份额 Cz，请填写大于 0 的得分。');
+  }
+  if (result.errors.length > 0) {
+    return result;
+  }
+
+  /* 4) 综合得分率与 Ti */
+  var rows = [];
+  var negCount = 0;
+  var count160 = 0;
+  for (i = 0; i < n; i++) {
+    var rr = input.rows[i];
+    var ci = rr.hist / sumHist;
+    var ct = rr.berths / sumBerths;
+    var cz = rr.safety / sumSafety;
+    var bvals = {};
+    var bcontrib = 0;
+    for (c = 0; c < BETA_DEFS.length; c++) {
+      def = BETA_DEFS[c];
+      var rank = rr.beta[def.key];
+      var val = (5 - rank) / 100;
+      bvals[def.key] = val;
+      bcontrib += def.weight * val;
+    }
+    var rate = W_HIST * ci + W_BERTH * ct + W_SAFETY * cz + bcontrib;
+    var tiRaw = TZ * rate;
+    var tiEff = tiRaw > 0 ? tiRaw : 0;
+    if (tiRaw < 0) {
+      negCount++;
+    }
+    if (rr.has160) {
+      count160++;
+    }
+    rows.push({
+      index: i,
+      short: BIDDERS[i].short,
+      full: BIDDERS[i].full,
+      isSelf: BIDDERS[i].isSelf,
+      ci: ci,
+      ct: ct,
+      cz: cz,
+      betaVal: bvals,
+      betaContrib: bcontrib,
+      rate: rate,
+      tiRaw: tiRaw,
+      tiEff: tiEff,
+      rankScore: 0.5 * rr.safety + 0.5 * rr.repair,
+      safety: rr.safety,
+      repair: rr.repair,
+      roundTi: 0,
+      quota160Float: 0,
+      quota160Int: null,
+      other: 0,
+      has160: rr.has160,
+      isNew: rr.isNew,
+      capped160: false
+    });
+  }
+
+  /* 5) 综合中标数量取整（最大余数法，合计 TZ） */
+  var eff = [];
+  for (i = 0; i < n; i++) {
+    eff.push(rows[i].tiEff);
+  }
+  var roundTi = roundToTotal(eff, TZ);
+  for (i = 0; i < n; i++) {
+    rows[i].roundTi = roundTi[i];
+  }
+
+  /* 6) 160 km/h 配额 */
+  var alloc = allocate160(input, rows, roundTi);
+  for (i = 0; i < n; i++) {
+    rows[i].capped160 = alloc.capped[i];
+    if (alloc.quotaInt[i] !== null) {
+      rows[i].quota160Float = alloc.quotaFloat[i];
+      rows[i].quota160Int = alloc.quotaInt[i];
+      rows[i].other = roundTi[i] - alloc.quotaInt[i];
+    } else {
+      rows[i].quota160Float = 0;
+      rows[i].quota160Int = null;
+      rows[i].other = roundTi[i];
+    }
+  }
+
+  /* 7) 汇总 */
+  var tCi = 0, tCt = 0, tCz = 0, tRate = 0, tTi = 0, tAward = 0, t160 = 0, tOther = 0;
+  for (i = 0; i < n; i++) {
+    tCi += rows[i].ci;
+    tCt += rows[i].ct;
+    tCz += rows[i].cz;
+    tRate += rows[i].rate;
+    tTi += rows[i].tiRaw;
+    tAward += rows[i].roundTi;
+    tOther += rows[i].other;
+    if (rows[i].quota160Int !== null) {
+      t160 += rows[i].quota160Int;
+    }
+  }
+
+  /* 8) 提示与口径说明 */
+  if (negCount > 0) {
+    result.warnings.push('有 ' + negCount + ' 家投标人的综合中标数量 Ti 原始计算值为负（β 名次过低或份额过小），已按 0 辆计入并进行取整，请核对输入。');
+  }
+  if (alloc.newCount > 0) {
+    result.notes.push('生产历史未满 5 年且具备 160 km/h 资质的投标人 ' + alloc.newCount + ' 家，每家先授予 160 km/h 总数量的 1%（' + alloc.baseNew.toFixed(2) + ' 辆），共 ' + (alloc.baseNew * alloc.newCount).toFixed(2) + ' 辆；剩余 ' + alloc.remainingForOld.toFixed(2) + ' 辆由生产历史超过 5 年的投标人按档分配。');
+  }
+  if (alloc.oldCount === 0) {
+    result.warnings.push('当前没有「具备 160 km/h 资质且生产历史超过 5 年」的投标人，除未满 5 年投标人 1% 外的 160 km/h 剩余量无接收方，已列为未分配。');
+  } else if (alloc.oldCount < 6) {
+    result.notes.push('具备 160 km/h 资质且生产历史超过 5 年的投标人仅 ' + alloc.oldCount + ' 家（不足 6 家），按排序取前 ' + alloc.oldCount + ' 档（22% 起）并归一化至 100% 分配剩余量。');
+  } else if (alloc.oldCount > 6) {
+    result.notes.push('具备 160 km/h 资质且生产历史超过 5 年的投标人有 ' + alloc.oldCount + ' 家（超过 6 家），仅排序前 6 家参与 22%–11% 六档基础分配，其余老厂投标人基础档为 0，仅可参与超额再分配。');
+  }
+  if (alloc.cappedCount > 0) {
+    result.notes.push('有 ' + alloc.cappedCount + ' 家投标人的 160 km/h 配额触及或超过其取整后中标数量上限，超出部分已在未封顶的老厂投标人之间按取整后中标数量比例迭代再分配。');
+  }
+  if (alloc.unallocated > 0) {
+    result.warnings.push('160 km/h 配额尚有 ' + alloc.unallocated + ' 辆未分配（可接收的超额投标人均已达中标数量上限，或没有符合条件的老厂投标人）。');
+  }
+
+  result.ok = true;
+  result.rows = rows;
+  result.totals = {
+    ci: tCi,
+    ct: tCt,
+    cz: tCz,
+    rate: tRate,
+    tiRaw: tTi,
+    award: tAward,
+    award160: t160,
+    other: tOther,
+    unallocated: alloc.unallocated
+  };
+  result.count160 = count160;
+  result.countNoQualify = n - count160;
+  result.alloc = alloc;
+  return result;
+}
+/* <<ENGINE_END>> */
+</script>
+
+<script>
+/* =====================================================================
+ * 页面交互（严格 ES5，无任何外部依赖）
+ * ===================================================================== */
+(function () {
+  'use strict';
+
+  var baseTbody = document.getElementById('base-tbody');
+  var betaTbody = document.getElementById('beta-tbody');
+  var resultTbody = document.getElementById('result-tbody');
+  var resultTfoot = document.getElementById('result-tfoot');
+  var statusArea = document.getElementById('status-area');
+  var sort160Tbody = document.getElementById('sort160-tbody');
+  var sort160Tfoot = document.getElementById('sort160-tfoot');
+  var sort160Note = document.getElementById('sort160-note');
+
+  var state = { input: null, result: null };
+
+  /** HTML 转义 */
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /** 整数千分位格式化 */
+  function fmtInt(n) {
+    var v = Math.round(n);
+    var s = String(v);
+    var neg = s.charAt(0) === '-';
+    if (neg) {
+      s = s.slice(1);
+    }
+    var out = '';
+    var c = 0;
+    for (var i = s.length - 1; i >= 0; i--) {
+      out = s.charAt(i) + out;
+      c++;
+      if (c % 3 === 0 && i > 0) {
+        out = ',' + out;
+      }
+    }
+    return (neg ? '−' : '') + out;
+  }
+
+  /** 保留 4 位小数 */
+  function fmt4(x) {
+    if (!isFiniteNumber(x)) {
+      return '—';
+    }
+    var v = Math.round(x * 10000) / 10000;
+    if (Math.abs(v) < 1e-12) {
+      v = 0;
+    }
+    return v.toFixed(4);
+  }
+
+  /** 保留 1 位小数并加千分位 */
+  function fmt1c(x) {
+    if (!isFiniteNumber(x)) {
+      return '—';
+    }
+    var neg = x < 0;
+    var s = Math.abs(x).toFixed(1);
+    if (neg && parseFloat(s) === 0) {
+      neg = false;
+    }
+    var p = s.split('.');
+    return (neg ? '−' : '') + fmtInt(parseInt(p[0], 10)) + '.' + p[1];
+  }
+
+  /** β 取值显示：+4.0% / 0.0% / −4.0% */
+  function fmtSignedPct(v) {
+    if (!isFiniteNumber(v) || Math.abs(v) < 1e-12) {
+      return '0.0%';
+    }
+    var s = (Math.abs(v) * 100).toFixed(1);
+    return (v > 0 ? '+' : '−') + s + '%';
+  }
+
+  /** 得分显示：整数原值，小数最多保留 2 位（去掉末尾 0，不丢小数） */
+  function fmtScore(x) {
+    if (!isFiniteNumber(x)) {
+      return '—';
+    }
+    var v = Math.round(x * 100) / 100;
+    if (Math.floor(v) === v) {
+      return fmtInt(v);
+    }
+    return v.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+  }
+
+  /** 排序分显示：固定 2 位小数 */
+  function fmt2(x) {
+    if (!isFiniteNumber(x)) {
+      return '—';
+    }
+    return (Math.round(x * 100) / 100).toFixed(2);
+  }
+
+  /** 构建「基础数据」表（仅一次，之后只改样式不改 DOM） */
+  function buildBaseTable() {
+    var def = buildDefaultInput();
+    var html = '';
+    var i;
+    for (i = 0; i < BIDDERS.length; i++) {
+      var b = BIDDERS[i];
+      var r = def.rows[i];
+      html += '<tr' + (b.isSelf ? ' class="row-self"' : '') + '>';
+      html += '<td class="c-idx">' + (i + 1) + '</td>';
+      html += '<td class="c-name">' + esc(b.full) + (b.isSelf ? '<span class="tag-self">本公司</span>' : '') + '</td>';
+      html += '<td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-hist-' + i + '" value="' + r.hist + '" aria-label="' + esc(b.short) + ' 近三年（2024–2026）累计中标数量，单位辆"></td>';
+      html += '<td class="c-num"><input class="inp" type="number" min="0" step="10" inputmode="decimal" id="f-berths-' + i + '" value="' + r.berths + '" aria-label="' + esc(b.short) + ' 台位数量，单位个"></td>';
+      html += '<td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-safety-' + i + '" value="' + r.safety + '" aria-label="' + esc(b.short) + ' 安全质量评价得分"></td>';
+      html += '<td class="c-num"><input class="inp" type="number" min="0" step="1" inputmode="decimal" id="f-repair-' + i + '" value="' + r.repair + '" aria-label="' + esc(b.short) + ' 厂修质量评价得分"></td>';
+      html += '<td class="c-chk"><input type="checkbox" id="f-has160-' + i + '"' + (r.has160 ? ' checked' : '') + ' aria-label="' + esc(b.short) + ' 具备 160km/h 速度等级厂修资质"></td>';
+      html += '<td class="c-chk"><input type="checkbox" id="f-isnew-' + i + '"' + (r.isNew ? ' checked' : '') + ' aria-label="' + esc(b.short) + ' 生产历史未满 5 年"></td>';
+      html += '</tr>';
+    }
+    baseTbody.innerHTML = html;
+  }
+
+  /** 构建「各项评价名次」表 */
+  function buildBetaTable() {
+    var def = buildDefaultInput();
+    var html = '';
+    var i, c;
+    for (i = 0; i < BIDDERS.length; i++) {
+      var b = BIDDERS[i];
+      html += '<tr' + (b.isSelf ? ' class="row-self"' : '') + '>';
+      html += '<td class="c-idx">' + (i + 1) + '</td>';
+      html += '<td class="c-name sticky" title="' + esc(b.full) + '"><span class="nm">' + esc(b.short) + '</span></td>';
+      for (c = 0; c < BETA_DEFS.length; c++) {
+        var d = BETA_DEFS[c];
+        html += '<td class="c-beta"><input class="inp inp-beta" type="number" min="1" max="9" step="1" inputmode="numeric" id="b-' + i + '-' + d.key + '" value="' + def.rows[i].beta[d.key] + '" aria-label="' + esc(b.short) + ' ' + d.code + ' ' + d.name + '评价名次，取值 1 到 9"></td>';
+      }
+      html += '</tr>';
+    }
+    betaTbody.innerHTML = html;
+  }
+
+  /** 读取一个输入框的数值（空 / 非法返回 NaN） */
+  function readNum(id) {
+    var el = document.getElementById(id);
+    if (!el) {
+      return NaN;
+    }
+    var raw = String(el.value).replace(/^\s+|\s+$/g, '');
+    if (raw === '') {
+      return NaN;
+    }
+    var v = Number(raw);
+    return isFinite(v) ? v : NaN;
+  }
+
+  /** 从 DOM 读取完整输入 */
+  function readInput() {
+    var rows = [];
+    var i, c;
+    for (i = 0; i < BIDDERS.length; i++) {
+      var r = { beta: {} };
+      r.hist = readNum('f-hist-' + i);
+      r.berths = readNum('f-berths-' + i);
+      r.safety = readNum('f-safety-' + i);
+      r.repair = readNum('f-repair-' + i);
+      var c160 = document.getElementById('f-has160-' + i);
+      var cNew = document.getElementById('f-isnew-' + i);
+      r.has160 = !!(c160 && c160.checked);
+      r.isNew = !!(cNew && cNew.checked);
+      for (c = 0; c < BETA_DEFS.length; c++) {
+        var key = BETA_DEFS[c].key;
+        r.beta[key] = readNum('b-' + i + '-' + key);
+      }
+      rows.push(r);
+    }
+    return { rows: rows };
+  }
+
+  /** 状态条与提示区 */
+  function renderStatus(res) {
+    var html = '';
+    var i;
+    if (!res.ok) {
+      html += '<div class="banner banner-err">';
+      html += '<div class="banner-title">输入校验未通过，结果区暂不输出数字</div>';
+      html += '<ul class="banner-list">';
+      for (i = 0; i < res.errors.length; i++) {
+        html += '<li>' + esc(res.errors[i]) + '</li>';
+      }
+      html += '</ul></div>';
+      statusArea.innerHTML = html;
+      return;
+    }
+    var t = res.totals;
+    if (t.unallocated === 0) {
+      html += '<div class="banner banner-ok"><span class="bk">✓</span><span>合计中标数量 = ' + fmtInt(t.award) + ' 辆；160km/h 配额 = ' + fmtInt(res.TZ160) + ' 辆，已全部分配</span>';
+      html += '<span class="b-sub">（具备 160 km/h 资质 ' + res.count160 + ' 家；无资质 ' + res.countNoQualify + ' 家不参与该档分配）</span></div>';
+    } else {
+      html += '<div class="banner banner-warn"><span class="bk">!</span><span>合计中标数量 = ' + fmtInt(t.award) + ' 辆；160km/h 配额已分配 ' + fmtInt(t.award160) + ' 辆，尚有 ' + fmtInt(t.unallocated) + ' 辆未分配</span>';
+      html += '<span class="b-sub">（具备 160 km/h 资质 ' + res.count160 + ' 家；无资质 ' + res.countNoQualify + ' 家不参与该档分配）</span></div>';
+    }
+    if (res.warnings.length > 0 || res.notes.length > 0) {
+      html += '<div class="notes">';
+      for (i = 0; i < res.warnings.length; i++) {
+        html += '<div class="note note-warn"><span class="nk">提示</span>' + esc(res.warnings[i]) + '</div>';
+      }
+      for (i = 0; i < res.notes.length; i++) {
+        html += '<div class="note"><span class="nk">口径</span>' + esc(res.notes[i]) + '</div>';
+      }
+      html += '</div>';
+    }
+    statusArea.innerHTML = html;
+  }
+
+  /** 结果表与合计行 */
+  function renderResultTable(res) {
+    var html = '';
+    var i, c, col;
+    if (res.ok) {
+      for (i = 0; i < res.rows.length; i++) {
+        var r = res.rows[i];
+        html += '<tr' + (r.isSelf ? ' class="row-self"' : '') + '>';
+        html += '<td class="c-name sticky">' + esc(r.short) + '</td>';
+        html += '<td>' + fmt4(r.ci) + '</td>';
+        html += '<td>' + fmt4(r.ct) + '</td>';
+        html += '<td>' + fmt4(r.cz) + '</td>';
+        for (c = 0; c < BETA_DEFS.length; c++) {
+          var key = BETA_DEFS[c].key;
+          var val = r.betaVal[key];
+          var cls = val > 0 ? 'b-pos' : (val < 0 ? 'b-neg' : 'b-zero');
+          html += '<td class="' + cls + '">' + fmtSignedPct(val) + '</td>';
+        }
+        html += '<td class="c-rate">' + fmt4(r.rate) + '</td>';
+        html += '<td>' + fmt1c(r.tiRaw) + '</td>';
+        html += '<td class="c-award">' + fmtInt(r.roundTi) + '</td>';
+        html += '<td>' + (r.quota160Int === null ? '<span class="na">—</span>' : fmtInt(r.quota160Int)) + '</td>';
+        html += '<td>' + fmtInt(r.other) + '</td>';
+        html += '</tr>';
+      }
+    } else {
+      for (i = 0; i < BIDDERS.length; i++) {
+        html += '<tr' + (BIDDERS[i].isSelf ? ' class="row-self"' : '') + '>';
+        html += '<td class="c-name sticky">' + esc(BIDDERS[i].short) + '</td>';
+        for (c = 0; c < 14; c++) {
+          html += '<td class="na">—</td>';
+        }
+        html += '</tr>';
+      }
+    }
+    resultTbody.innerHTML = html;
+
+    var foot = '';
+    if (res.ok) {
+      var t = res.totals;
+      foot += '<tr>';
+      foot += '<td class="c-name sticky">合计</td>';
+      foot += '<td>' + fmt4(t.ci) + '</td>';
+      foot += '<td>' + fmt4(t.ct) + '</td>';
+      foot += '<td>' + fmt4(t.cz) + '</td>';
+      for (c = 0; c < BETA_DEFS.length; c++) {
+        foot += '<td class="na">—</td>';
+      }
+      foot += '<td class="c-rate">' + fmt4(t.rate) + '</td>';
+      foot += '<td>' + fmt1c(t.tiRaw) + '</td>';
+      foot += '<td class="c-award">' + fmtInt(t.award) + '</td>';
+      foot += '<td>' + (t.unallocated > 0
+        ? fmtInt(t.award160) + '<small>未分配 ' + fmtInt(t.unallocated) + '</small>'
+        : fmtInt(t.award160)) + '</td>';
+      foot += '<td>' + fmtInt(t.other) + '</td>';
+      foot += '</tr>';
+    } else {
+      foot += '<tr><td class="c-name sticky">合计</td>';
+      for (col = 0; col < 14; col++) {
+        foot += '<td class="na">—</td>';
+      }
+      foot += '</tr>';
+    }
+    resultTfoot.innerHTML = foot;
+  }
+
+  /**
+   * 「160 km/h 排序依据」表与摘要：
+   * 排序分 = 0.5 × 安全质量评价得分 + 0.5 × 厂修质量评价得分（引擎 rows[i].rankScore）。
+   * 行序：老厂按 alloc.oldOrder（排序分由高到低）→ 新厂（名单顺序）→ 无资质（名单顺序）。
+   */
+  function renderSort160(res) {
+    if (!sort160Tbody || !sort160Tfoot || !sort160Note) {
+      return;
+    }
+    var body = '';
+    var foot = '';
+    var i, k;
+    if (!res || res.ok !== true || !res.alloc || !res.totals) {
+      for (i = 0; i < BIDDERS.length; i++) {
+        body += '<tr' + (BIDDERS[i].isSelf ? ' class="row-self"' : '') + '>';
+        body += '<td class="c-name sticky">' + esc(BIDDERS[i].short) + '</td>';
+        for (k = 0; k < 6; k++) {
+          body += '<td class="na">—</td>';
+        }
+        body += '</tr>';
+      }
+      sort160Tbody.innerHTML = body;
+      sort160Tfoot.innerHTML = '<tr><td class="c-name sticky">合计</td><td class="na">—</td><td class="na">—</td>' +
+        '<td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>';
+      sort160Note.innerHTML = '<b>排序摘要：</b>输入校验未通过，暂不输出 160 km/h 排序名次、档位与配额（校验详情见上方状态条）。';
+      return;
+    }
+    var alloc = res.alloc;
+    var rows = res.rows;
+    var order = alloc.oldOrder || [];
+    var weights = alloc.oldWeights || [];
+    var newIdx = [];
+    var noIdx = [];
+    for (i = 0; i < rows.length; i++) {
+      if (rows[i].has160 && rows[i].isNew) {
+        newIdx.push(i);
+      }
+      if (!rows[i].has160) {
+        noIdx.push(i);
+      }
+    }
+
+    /* a) 老厂：按 alloc.oldOrder（排序分由高到低），显示名次 / 档位 / 配额 */
+    for (k = 0; k < order.length; k++) {
+      var ro = rows[order[k]];
+      var w = isFiniteNumber(weights[k]) ? weights[k] : 0;
+      var tierHtml = w > 1e-12
+        ? '<span class="tier">' + (w * 100).toFixed(1) + '%</span>'
+        : '<span class="tier tier-zero">0.0%（非前 6 档）</span>';
+      body += '<tr' + (ro.isSelf ? ' class="row-self"' : '') + '>';
+      body += '<td class="c-name sticky" title="' + esc(ro.full) + '">' + esc(ro.short) + '<span class="cat cat-old">老厂</span></td>';
+      body += '<td class="c-score">' + fmtScore(ro.safety) + '</td>';
+      body += '<td class="c-score">' + fmtScore(ro.repair) + '</td>';
+      body += '<td class="c-sum">' + fmt2(ro.rankScore) + '</td>';
+      body += '<td class="c-rank">第 ' + (k + 1) + ' 名</td>';
+      body += '<td class="c-tier">' + tierHtml + '</td>';
+      body += '<td class="c-quota">' + (ro.quota160Int === null ? '<span class="na">—</span>' : fmtInt(ro.quota160Int)) + '</td>';
+      body += '</tr>';
+    }
+
+    /* b) 新厂（有 160 资质且生产历史未满 5 年）：每家 1%，不参与老厂排序 */
+    for (i = 0; i < newIdx.length; i++) {
+      var rn = rows[newIdx[i]];
+      body += '<tr' + (rn.isSelf ? ' class="row-self"' : '') + '>';
+      body += '<td class="c-name sticky" title="' + esc(rn.full) + '">' + esc(rn.short) + '<span class="cat cat-new">新厂</span></td>';
+      body += '<td class="c-score">' + fmtScore(rn.safety) + '</td>';
+      body += '<td class="c-score">' + fmtScore(rn.repair) + '</td>';
+      body += '<td class="c-sum" title="新厂不参与老厂排序；每家先授予 160 km/h 总数量的 1%">' + fmt2(rn.rankScore) + '</td>';
+      body += '<td class="c-rank na">—</td>';
+      body += '<td class="c-tier"><span class="tier tier-new" title="每家按 160 km/h 总量 762 辆的 1% 从总量中先授予">1%（每家 ' + alloc.baseNew.toFixed(2) + ' 辆）</span></td>';
+      body += '<td class="c-quota">' + (rn.quota160Int === null ? '<span class="na">—</span>' : fmtInt(rn.quota160Int)) + '</td>';
+      body += '</tr>';
+    }
+
+    /* c) 无 160 km/h 资质：得分照算照显示，不参与排序与分配 */
+    for (i = 0; i < noIdx.length; i++) {
+      var rx = rows[noIdx[i]];
+      body += '<tr' + (rx.isSelf ? ' class="row-self"' : '') + '>';
+      body += '<td class="c-name sticky" title="' + esc(rx.full) + '">' + esc(rx.short) + '<span class="cat cat-na">无资质</span></td>';
+      body += '<td class="c-score">' + fmtScore(rx.safety) + '</td>';
+      body += '<td class="c-score">' + fmtScore(rx.repair) + '</td>';
+      body += '<td class="c-sum" title="无 160 km/h 资质，不参与该档排序与分配">' + fmt2(rx.rankScore) + '</td>';
+      body += '<td class="c-rank na">—</td>';
+      body += '<td class="c-tier"><span class="tier tier-na">无资质，不参与</span></td>';
+      body += '<td class="c-quota"><span class="na">—</span></td>';
+      body += '</tr>';
+    }
+
+    sort160Tbody.innerHTML = body;
+
+    foot += '<tr><td class="c-name sticky">合计</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td>';
+    foot += '<td class="c-tier">老厂 ' + alloc.oldCount + ' 家｜新厂 ' + alloc.newCount + ' 家</td>';
+    foot += '<td class="c-quota">' + fmtInt(res.totals.award160) + (res.totals.unallocated > 0
+      ? '<small>未分配 ' + fmtInt(res.totals.unallocated) + '</small>'
+      : '') + '</td>';
+    foot += '</tr>';
+    sort160Tfoot.innerHTML = foot;
+
+    /* 摘要（排序链 + 新厂 + 归一/封顶 + 合计），数值全部来自计算结果 */
+    var chain = [];
+    for (k = 0; k < order.length; k++) {
+      var rc = rows[order[k]];
+      var wc = isFiniteNumber(weights[k]) ? weights[k] : 0;
+      chain.push(esc(rc.short) + ' ' + fmt2(rc.rankScore) + '（' + (wc * 100).toFixed(1) + '%）');
+    }
+    var txt = '';
+    if (chain.length > 0) {
+      txt += '<b>排序（由高到低）：</b>' + chain.join(' → ');
+    } else {
+      txt += '<b>排序：</b>没有「具备 160 km/h 资质且生产历史超过 5 年」的投标人';
+    }
+    if (alloc.newCount > 0) {
+      txt += '；新厂 ' + alloc.newCount + ' 家每家先授予 ' + alloc.baseNew.toFixed(2) + ' 辆（1%）';
+    }
+    if (alloc.oldCount > 0 && alloc.oldCount < 6) {
+      txt += '；老厂 ' + alloc.oldCount + ' 家（不足 6 家），档位已按 22% 起归一化';
+    } else if (alloc.oldCount > 6) {
+      txt += '；老厂 ' + alloc.oldCount + ' 家（超过 6 家），仅排序前 6 家参与 22%–11% 六档';
+    }
+    if (alloc.cappedCount > 0) {
+      txt += '；有 ' + alloc.cappedCount + ' 家 160 km/h 配额受取整后中标数量上限约束（封顶）';
+    }
+    txt += '；160 km/h 配额合计 ' + fmtInt(res.totals.award160) + ' 辆';
+    if (res.totals.unallocated > 0) {
+      txt += '（其中 ' + fmtInt(res.totals.unallocated) + ' 辆未分配）';
+    }
+    txt += '。同分依次按综合中标数量 Ti 高者优先、再按名单顺序；无 160 km/h 资质者不参与该档分配。';
+    sort160Note.innerHTML = txt;
+  }
+
+  /** 根据校验结果标记输入框样式 */
+  function markInputs(res) {
+    var c, i, el, th, inp;
+    for (c = 0; c < BETA_DEFS.length; c++) {
+      var def = BETA_DEFS[c];
+      var bc = res.betaErrors[def.key] || { ok: true, bad: {} };
+      th = document.getElementById('th-' + def.key);
+      if (th) {
+        th.className = bc.ok ? '' : 'th-bad';
+      }
+      for (i = 0; i < BIDDERS.length; i++) {
+        inp = document.getElementById('b-' + i + '-' + def.key);
+        if (inp) {
+          inp.className = 'inp inp-beta' + (bc.bad[i] ? ' bad' : '');
+        }
+      }
+    }
+    var numFields = ['hist', 'berths', 'safety', 'repair'];
+    for (i = 0; i < BIDDERS.length; i++) {
+      for (c = 0; c < numFields.length; c++) {
+        el = document.getElementById('f-' + numFields[c] + '-' + i);
+        if (el) {
+          el.className = 'inp' + (res.inputBad[numFields[c] + '-' + i] ? ' bad' : '');
+        }
+      }
+    }
+  }
+
+  /** 触发一次完整重算与渲染 */
+  function recompute() {
+    state.input = readInput();
+    state.result = computeAll(state.input);
+    markInputs(state.result);
+    renderStatus(state.result);
+    renderResultTable(state.result);
+    renderSort160(state.result);
+  }
+
+  /** 恢复默认值（2026 一标数据 + 2026 厂修质量评价通报 + 2026 厂修计划兑现公示名次） */
+  function resetAll() {
+    buildBaseTable();
+    buildBetaTable();
+    recompute();
+  }
+
+  /** 清空全部 β 名次（用于演示校验提示） */
+  function clearBeta() {
+    var i, c, el;
+    for (i = 0; i < BIDDERS.length; i++) {
+      for (c = 0; c < BETA_DEFS.length; c++) {
+        el = document.getElementById('b-' + i + '-' + BETA_DEFS[c].key);
+        if (el) {
+          el.value = '';
+        }
+      }
+    }
+    recompute();
+  }
+
+  /** 事件委托：任一输入变化即重算 */
+  function onAnyChange(e) {
+    var t = e.target;
+    if (!t || !t.id) {
+      return;
+    }
+    if (t.id.indexOf('f-') === 0 || t.id.indexOf('b-') === 0) {
+      recompute();
+    }
+  }
+
+  function init() {
+    /* 总体文件：base / beta 两表已静态预渲染在 HTML 中，直接沿用现有 DOM 的输入值，
+     * 只重算并刷新结果区、标红与状态条（含「160 km/h 排序依据」表），避免重复重建导致的闪烁或输入丢失。
+     * 「恢复默认值」仍会调用 buildBaseTable / buildBetaTable 重置两表。 */
+    document.addEventListener('input', onAnyChange, false);
+    document.addEventListener('change', onAnyChange, false);
+    var btnReset = document.getElementById('btn-reset');
+    var btnClear = document.getElementById('btn-clear-beta');
+    if (btnReset) {
+      btnReset.addEventListener('click', resetAll, false);
+    }
+    if (btnClear) {
+      btnClear.addEventListener('click', clearBeta, false);
+    }
+    recompute();
+  }
+
+  init();
+}());
+</script>
+</body>
+</html>
