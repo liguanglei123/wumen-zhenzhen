@@ -171,7 +171,7 @@
     <div class="terms">
       <div class="term"><b>0.60 × Ci</b><span>历史份额（近三年中标量）</span><em>+1 个百分点 ≈ +16.9 辆</em></div>
       <div class="term"><b>0.10 × Ct</b><span>台位份额</span><em>+1 个百分点 ≈ +2.8 辆</em></div>
-      <div class="term"><b>0.30 × Cz</b><span>安全质量得分份额</span><em>每 1 分 ≈ +1.05 辆</em></div>
+      <div class="term"><b>0.30 × Cz</b><span>安全质量得分份额</span><em>每 1 分 ≈ +0.96 辆</em></div>
       <div class="term"><b>0.10 × β1</b><span>价格名次系数</span><em>升 1 名 ≈ +2.81 辆</em></div>
       <div class="term"><b>0.20 × β2</b><span>质量管理名次系数</span><em>升 1 名 ≈ +5.63 辆</em></div>
       <div class="term"><b>0.20 × β3</b><span>用户满意度名次系数</span><em>升 1 名 ≈ +5.63 辆</em></div>
@@ -192,7 +192,7 @@
   <!-- ② 影响速查 -->
   <section class="card" id="impact">
     <h2><span class="n">2</span>参数影响速查</h2>
-    <p class="sub">统一按 TZ = 2,814 辆、当前默认合计（历史量 13,667 辆、台位 1,346 个、安全质量得分 801 分）折算成辆数，方便横向比较「哪个参数更值钱」。实际数会随合计变化。</p>
+    <p class="sub">统一按 TZ = 2,814 辆、当前默认合计（历史量 13,667 辆、台位 1,346 个、安全质量得分 880.5 分）折算成辆数，方便横向比较「哪个参数更值钱」。实际数会随合计变化。</p>
     <p class="sub scroll-tip">左右滑动表格可看全部列 →</p>
     <div class="scroll">
       <table>
@@ -212,7 +212,7 @@
           <tr><td><b>β1</b> 价格</td><td class="num">0.10</td><td>升 1 名 <span class="imp">+2.81 辆</span></td><td>第 9→第 1：+22.5 辆</td></tr>
           <tr><td><b>β4</b> 商务</td><td class="num">0.05</td><td>升 1 名 <span class="imp">+1.41 辆</span></td><td>第 9→第 1：+11.3 辆</td></tr>
           <tr><td><b>Ci</b> 历史份额</td><td class="num">0.60</td><td>+1 个百分点 <span class="imp">+16.9 辆</span></td><td>理论 0→100%：+1,688 辆</td></tr>
-          <tr><td><b>Cz</b> 安全质量份额</td><td class="num">0.30</td><td>+1 个百分点 +8.4 辆<br>每 1 分 <span class="imp ok">+1.05 辆</span></td><td>理论 0→100%：+844 辆</td></tr>
+          <tr><td><b>Cz</b> 安全质量份额</td><td class="num">0.30</td><td>+1 个百分点 +8.4 辆<br>每 1 分 <span class="imp ok">+0.96 辆</span></td><td>理论 0→100%：+844 辆</td></tr>
           <tr><td><b>Ct</b> 台位份额</td><td class="num">0.10</td><td>+1 个百分点 +2.8 辆<br>每 10 个台位 +2.1 辆</td><td>理论 0→100%：+281 辆</td></tr>
         </tbody>
       </table>
@@ -268,13 +268,13 @@
     <article class="param">
       <div class="p-head"><span class="p-code">Cz</span><span class="p-name">安全质量评价得分系数</span><span class="p-tag w">权重 0.30</span><span class="p-tag">份额类</span></div>
       <div class="bar"><i style="width:50%"></i></div>
-      <div class="bar-lbl"><span>权重占 50%（0.30/0.60）</span><span>每 1 分 ≈ +1.05 辆</span></div>
+      <div class="bar-lbl"><span>权重占 50%（0.30/0.60）</span><span>每 1 分 ≈ +0.96 辆</span></div>
       <div class="p-body">
-        <p><span class="lbl">算法</span><b class="k">Cz = 该投标人安全质量评价得分 ÷ 全部投标人安全质量评价得分合计</b>。当前默认合计 801 分。</p>
+        <p><span class="lbl">算法</span><b class="k">Cz = 该投标人安全质量评价得分 ÷ 全部投标人安全质量评价得分合计</b>。当前默认合计 880.5 分。</p>
         <p><span class="lbl">默认值</span></p>
-        <div class="def">成都 97｜柳州 94｜长春 100｜青岛 58｜唐山 91｜浦镇 67｜沈阳 100｜广州 94｜西安 100（合计 801 分）<br>份额 Cz：12.11%｜11.74%｜12.48%｜7.24%｜11.36%｜8.36%｜12.48%｜11.74%｜12.48%</div>
-        <p><span class="lbl">影响标注</span><span class="imp">每 +1 分 ≈ +1.05 辆</span>（2,814 × 0.30 ÷ 801）；<span class="imp">份额每 +1 个百分点 → Ti +8.4 辆</span>。仅 Cz 一项，最高 12.48%（长春/沈阳/西安）与最低青岛 7.24% 相差约 <b>44.2 辆</b>。</p>
-        <p><span class="lbl">注意</span>某家得分变化时，分子和合计（分母）同时变化，实际增量略小于按固定 801 分的线性折算。</p>
+        <div class="def">成都 100｜柳州 95.5｜长春 100｜青岛 97｜唐山 97｜浦镇 91｜沈阳 100｜广州 100｜西安 100（合计 880.5 分）<br>份额 Cz：11.36%｜10.85%｜11.36%｜11.02%｜11.02%｜10.34%｜11.36%｜11.36%｜11.36%<br>扣分依据：基础分 100 分；537 号公示 5 件责任故障——柳州（1 件全部责任 3 分＋1 件重要责任 1.5 分）扣 4.5、青岛（全部责任）扣 3、唐山（全部责任，超站停 8 分钟）扣 3、浦镇（主要责任，超站停 54 分钟按 3 件）扣 9；责任事故 0 起。</div>
+        <p><span class="lbl">影响标注</span><span class="imp">每 +1 分 ≈ +0.96 辆</span>（2,814 × 0.30 ÷ 880.5）；<span class="imp">份额每 +1 个百分点 → Ti +8.4 辆</span>。仅 Cz 一项，最高 11.36%（成都/长春/沈阳/广州/西安）与最低浦镇 10.34% 相差约 <b>8.6 辆</b>。</p>
+        <p><span class="lbl">注意</span>某家得分变化时，分子和合计（分母）同时变化，实际增量略小于按固定 880.5 分的线性折算。</p>
       </div>
     </article>
 
@@ -371,17 +371,17 @@
         </thead>
         <tbody>
           <tr><td>1</td><td>长春中车轨道</td><td class="num">100</td><td class="num">95.16</td><td class="num"><b>97.58</b></td><td class="num">22%</td><td class="num">162.61</td><td class="num">162</td></tr>
-          <tr><td>2</td><td>中车成都</td><td class="num">97</td><td class="num">94.38</td><td class="num"><b>95.69</b></td><td class="num">20%</td><td class="num">147.83</td><td class="num">148</td></tr>
-          <tr><td>3</td><td>柳州机车车辆</td><td class="num">94</td><td class="num">93.40</td><td class="num"><b>93.70</b></td><td class="num">18%</td><td class="num">133.05</td><td class="num">133</td></tr>
-          <tr><td>4</td><td>中车唐山</td><td class="num">91</td><td class="num">94.96</td><td class="num"><b>92.98</b></td><td class="num">16%</td><td class="num">118.26</td><td class="num">118</td></tr>
-          <tr><td>5</td><td>中车南京浦镇</td><td class="num">67</td><td class="num">94.78</td><td class="num"><b>80.89</b></td><td class="num">13%</td><td class="num">96.09</td><td class="num">96</td></tr>
-          <tr><td>6</td><td><b>青岛中车四方</b></td><td class="num"><b>58</b></td><td class="num"><b>94.60</b></td><td class="num"><b>76.30</b></td><td class="num">11%</td><td class="num">81.31</td><td class="num"><b>81</b></td></tr>
+          <tr><td>2</td><td>中车成都</td><td class="num">100</td><td class="num">94.38</td><td class="num"><b>97.19</b></td><td class="num">20%</td><td class="num">147.83</td><td class="num">148</td></tr>
+          <tr><td>3</td><td>中车唐山</td><td class="num">97</td><td class="num">94.96</td><td class="num"><b>95.98</b></td><td class="num">18%</td><td class="num">133.05</td><td class="num">133</td></tr>
+          <tr><td>4</td><td><b>青岛中车四方</b></td><td class="num"><b>97</b></td><td class="num"><b>94.60</b></td><td class="num"><b>95.80</b></td><td class="num">16%</td><td class="num">118.26</td><td class="num"><b>118</b></td></tr>
+          <tr><td>5</td><td>柳州机车车辆</td><td class="num">95.5</td><td class="num">93.40</td><td class="num"><b>94.45</b></td><td class="num">13%</td><td class="num">96.09</td><td class="num">96</td></tr>
+          <tr><td>6</td><td>中车南京浦镇</td><td class="num">91</td><td class="num">94.78</td><td class="num"><b>92.89</b></td><td class="num">11%</td><td class="num">81.31</td><td class="num">81</td></tr>
           <tr class="total"><td>—</td><td>3 家新厂</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">1%/家</td><td class="num">7.62×3</td><td class="num">8×3</td></tr>
         </tbody>
       </table>
     </div>
     <ul class="plain">
-      <li><b>排序分怎么影响</b>：安全质量或厂修质量每提高 1 分，排序分 +0.5 分；<span class="imp">每跨过 1 个名次，档位升 1 档 → 160 配额增加 14.8 辆</span>（16%→13% 这一跨为 22.2 辆）。例如四方从第 6 档（11%）升到第 5 档（13%）≈ <b>+14.8 辆</b>。</li>
+      <li><b>排序分怎么影响</b>：安全质量或厂修质量每提高 1 分，排序分 +0.5 分；<span class="imp">每跨过 1 个名次，档位升 1 档 → 160 配额增加 14.8 辆</span>（16%→13% 这一跨为 22.2 辆）。例如四方现在第 4 档（16%），进到第 3 档（18%）≈ <b>+14.8 辆</b>、退到第 5 档（13%）≈ <b>−14.8 辆</b>。</li>
       <li><b>封顶</b>：任何一家的 160 配额不得超过其取整后中标数量。</li>
       <li><b>再分配</b>：应授数量之和超过中标数量时，多出部分由其他<i>未封顶的老厂</i>按各自中标数量比例再分，循环直至分完；没有可接收的老厂时，剩余记为「未分配」并在测算页提示。</li>
       <li><b>资质</b>：未勾选 160 资质的不参与（配额「—」，其全部中标数量算作其余速度等级）；老厂不足 6 家时，档位从 22% 起按前 m 档归一化到 100%；老厂超过 6 家时，仅前 6 家拿 22%–11% 基础档。</li>
@@ -401,20 +401,20 @@
         <tbody>
           <tr><td>Ci 历史份额</td><td>1,682 ÷ 13,667 = 0.1231</td><td class="num">0.6×0.1231 = 0.0738</td><td class="num">207.8</td></tr>
           <tr><td>Ct 台位份额</td><td>179 ÷ 1,346 = 0.1330</td><td class="num">0.1×0.1330 = 0.0133</td><td class="num">37.4</td></tr>
-          <tr><td>Cz 安全质量份额</td><td>58 ÷ 801 = 0.0724</td><td class="num">0.3×0.0724 = 0.0217</td><td class="num">61.1</td></tr>
+          <tr><td>Cz 安全质量份额</td><td>97 ÷ 880.5 = 0.1102</td><td class="num">0.3×0.1102 = 0.0330</td><td class="num">93.0</td></tr>
           <tr><td>β1 价格 第 3 名</td><td>+2%</td><td class="num">0.1×0.02 = 0.0020</td><td class="num">+5.6</td></tr>
           <tr><td>β2 质量管理 第 9 名</td><td>−4%</td><td class="num">0.2×(−0.04) = −0.0080</td><td class="num neg">−22.5</td></tr>
           <tr><td>β3 用户满意度 第 8 名</td><td>−3%</td><td class="num">0.2×(−0.03) = −0.0060</td><td class="num neg">−16.9</td></tr>
           <tr><td>β4 商务 第 9 名</td><td>−4%</td><td class="num">0.05×(−0.04) = −0.0020</td><td class="num neg">−5.6</td></tr>
           <tr><td>β5 厂修质量 第 4 名</td><td>+1%</td><td class="num">0.2×0.01 = 0.0020</td><td class="num">+5.6</td></tr>
           <tr><td>β6 合同兑现率 第 9 名</td><td>−4%</td><td class="num">0.25×(−0.04) = −0.0100</td><td class="num neg">−28.1</td></tr>
-          <tr class="total"><td>合计</td><td>综合得分率 0.0869</td><td class="num">× 2,814</td><td class="num">244.4 → 取整 244 辆</td></tr>
+          <tr class="total"><td>合计</td><td>综合得分率 0.0982</td><td class="num">× 2,814</td><td class="num">276.3 → 取整 276 辆</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="sub">244 辆的构成：160 km/h 配额 <b>81 辆</b>（第 6 档 11%）＋ 其余速度等级（120 + 140 km/h）<b>163 辆</b>。</p>
+    <p class="sub">276 辆的构成：160 km/h 配额 <b>118 辆</b>（第 4 档 16%）＋ 其余速度等级（120 + 140 km/h）<b>158 辆</b>。</p>
     <div class="callout info">
-      <b>换个名次会怎样：</b>β6 从第 9 升到第 8 → Ti +7.0 辆；β2 从第 9 升到第 8 → +5.6 辆；β5 从第 4 升到第 3 → +5.6 辆；若 160 km/h 排序分从第 6 档升到第 5 档 → 160 配额 +14.8 辆（其余不变，中标总量不变，只是 160 与其余的结构变化）。<br>
+      <b>换个名次会怎样：</b>β6 从第 9 升到第 8 → Ti +7.0 辆；β2 从第 9 升到第 8 → +5.6 辆；β5 从第 4 升到第 3 → +5.6 辆；若 160 km/h 排序分从第 4 档（16%）进到第 3 档（18%）→ 160 配额 +14.8 辆（其余不变，中标总量不变，只是 160 与其余的结构变化）。<br>
       反过来，β6 每掉 1 名 −7.0 辆；β2 / β3 / β5 每掉 1 名 −5.6 辆。
     </div>
   </section>
@@ -424,7 +424,7 @@
     <h2><span class="n">6</span>依据、口径与提醒</h2>
     <ul class="plain">
       <li><b>公式与规则</b>：《2027 年铁路客车厂修第一次招标项目》发售稿「第三章 评标方法」——定标原则（Ti 公式与权重）、β1–β6 名次取值规则（4%、3%、2%、1%、0%、−1%、−2%、−3%、−4%）、160 km/h 配额规则（新厂 1%、老厂按安全质量 50% + 厂修质量 50% 排序分六档 22%/20%/18%/16%/13%/11%、超额再分配）。</li>
-      <li><b>默认数据</b>：台位数量、安全质量评价得分、160 资质、未满 5 年 3 家、β1–β4 名次取自《2026 年一标评标报告》；厂修质量得分与 β5 名次取自《关于 2026 年客车厂修质量评价情况的通报》（机辆动客函〔2026〕140 号）；β6 名次取自《关于 2026 年客车厂修计划兑现等有关情况的公示》（机辆动客网〔2026〕537 号）；Ci 按 2024–2026 年累计中标量 13,667 辆预填。</li>
+      <li><b>默认数据</b>：台位数量、160 资质、未满 5 年 3 家、β1–β4 名次取自《2026 年一标评标报告》；安全质量评价得分按 2027 发售稿「安全质量评价」扣分标准（基础分 100 分，责任行车设备故障每件扣 3 分、延时 20~40 分钟按 2 件、41~60 分钟按 3 件、超 60 分钟按 4 件，重要责任按 50% 核减），依据 537 号公示 2026 年 6–11 月 5 件责任故障（责任事故 0 起）逐家扣分；厂修质量得分与 β5 名次取自《关于 2026 年客车厂修质量评价情况的通报》（机辆动客函〔2026〕140 号）；β6 名次取自《关于 2026 年客车厂修计划兑现等有关情况的公示》（机辆动客网〔2026〕537 号）；Ci 按 2024–2026 年累计中标量 13,667 辆预填。</li>
       <li><b>文件未明确、由测算页约定的口径</b>：取整采用最大余数法（先取整数，余下辆数按小数余数从大到小逐辆补，使合计恰好 2,814 辆）；160 配额先浮点分配、封顶、再分配，最后带上限整数化到 762 辆；同分排序依次按 Ti 高者、名单顺序；老厂不足 6 家时档位归一化，超过 6 家时仅前 6 家拿基础档。</li>
       <li><b>本页用途</b>：学习与测算参考，不代表官方评标结果。表中影响数按 TZ = 2,814 辆与当前默认合计折算，数值会随你在测算页修改的输入变化。</li>
     </ul>
@@ -432,7 +432,7 @@
   </section>
 
   <footer>
-    <p>说明页 · 手机适配 · 单文件离线 · 无外部链接与脚本。数据基准日：2026-12-19。</p>
+    <p>说明页 · 手机适配 · 单文件离线 · 无外部链接与脚本。数据基准日：2026-12-22。</p>
     <p>测算页与数据页：2027-tender-award-total.html ｜ 2027-tender-award-calc.html ｜ railway-passenger-car-overhaul.html</p>
   </footer>
 </main>
